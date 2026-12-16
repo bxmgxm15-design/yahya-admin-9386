@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مكتبة الطلبة</title>
+  <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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" />
+  <link rel="apple-touch-icon" href="data:image/jpeg;base64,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" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Admin App Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="data:image/jpeg;base64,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" alt="شعار الصقر السوري" class="w-10 h-10 rounded-xl object-cover shrink-0 shadow-sm border border-slate-700" />
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold text-white truncate">مكتبة الطلبة</h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block truncate">التحكم الكامل بمواد وملفات تطبيق الطلبة</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="btn-open-firebase-modal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+          <span id="fb-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="fb-status-label">ربط Firebase</span>
+        </button>
+        <div class="bg-slate-800 px-3 py-1.5 rounded-xl text-center">
+          <span id="admin-stat-total" class="text-sm font-extrabold text-teal-400">0</span>
+          <span class="text-[11px] text-slate-300 mr-1">مادة</span>
+        </div>
+        <div class="bg-slate-800 px-3 py-1.5 rounded-xl text-center hidden sm:block">
+          <span id="admin-stat-pages" class="text-sm font-extrabold text-emerald-400">0</span>
+          <span class="text-[11px] text-slate-300 mr-1">صفحة</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+
+    <!-- Sync Banner -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700">
+        <i data-lucide="zap" class="w-4 h-4 text-teal-600 shrink-0"></i>
+        <span>جاهز للمزامنة الفورية عبر <strong>Firebase Firestore</strong>: عند ربط مفاتيح مشروعك، أي مادة أو تعديل تحفظه هنا يصل لهواتف الطلبة في أقل من ثانية.</span>
+      </div>
+      <button id="btn-push-cloud-now" type="button" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold border border-teal-200 transition">
+        مزامنة فورية الآن
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Add / Edit Subject Form + Designer Profile Settings -->
+      <div class="lg:col-span-5 space-y-5">
+
+        <!-- Add / Edit Subject Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="admin-form-title" class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+              <i data-lucide="plus-circle" class="w-5 h-5 text-teal-600"></i>
+              <span>إضافة مادة جديدة وتحديد فرزها</span>
+            </h2>
+            <button id="btn-cancel-edit" type="button" class="hidden text-xs font-bold text-rose-600 hover:text-rose-800">إلغاء التعديل</button>
+          </div>
+
+          <form id="admin-subject-form" class="space-y-3.5">
+            <input type="hidden" id="sub-edit-id" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">اسم المادة *</label>
+                <input id="sub-name" type="text" placeholder="مثال: أساسيات التمريض" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none" required />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">رمز المادة</label>
+                <input id="sub-code" type="text" placeholder="NUR101" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none" dir="ltr" />
+              </div>
+            </div>
+
+            <!-- Classification: Year / Semester / Section -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">السنة *</label>
+                <select id="sub-year" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                  <option value="1">السنة الأولى</option>
+                  <option value="2">السنة الثانية</option>
+                  <option value="3">السنة الثالثة</option>
+                  <option value="4">السنة الرابعة</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">الفصل *</label>
+                <select id="sub-semester" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                  <option value="1">الفصل الأول</option>
+                  <option value="2">الفصل الثاني</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">القسم *</label>
+                <select id="sub-section" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                  <option value="theoretical">قسم النظري</option>
+                  <option value="practical">قسم العملي</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">وصف مختصر للمادة</label>
+              <input id="sub-desc" type="text" placeholder="نبذة عن محاور المادة..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+            </div>
+
+            <!-- File Upload (PDF / TXT / MD) -->
+            <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 space-y-2">
+              <label class="block text-xs font-extrabold text-teal-900 flex items-center gap-1.5">
+                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                <span>رفع ملف المادة (PDF أو TXT أو MD)</span>
+              </label>
+              <input id="sub-file-input" type="file" accept=".pdf,.txt,.md" class="block w-full text-xs text-slate-600 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-teal-600 file:text-white hover:file:bg-teal-700 cursor-pointer" />
+              <p id="file-parse-status" class="text-[11px] text-slate-600">يتم استخراج النص تلقائياً صفحةً بصفحة لتمكين ميزة «اسألني» برقم الصفحة.</p>
+            </div>
+
+            <!-- Or Paste/Edit Pages Manually -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-bold text-slate-700">محتوى الصفحات (افصل بين كل صفحة بـ <code class="bg-slate-100 px-1 rounded">===</code>)</label>
+                <span id="manual-pages-badge" class="text-[11px] text-teal-700 font-bold">0 صفحات</span>
+              </div>
+              <textarea id="sub-pages-text" rows="5" placeholder="محتوى الصفحة 1...&#10;===&#10;محتوى الصفحة 2..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span id="admin-submit-label">حفظ وإضافة المادة لتطبيق الطلبة</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Designer Profile Editor -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="font-extrabold text-slate-900 text-base mb-3 flex items-center gap-2">
+            <i data-lucide="user-cog" class="w-5 h-5 text-teal-600"></i>
+            <span>تعديل بيانات قسم المصمم</span>
+          </h2>
+          <form id="admin-designer-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل</label>
+                <input id="des-input-name" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" required />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">الصفة / اللقب</label>
+                <input id="des-input-title" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" required />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الكلية / الجامعة</label>
+              <input id="des-input-college" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">نبذة تعريفية</label>
+              <textarea id="des-input-bio" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">رقم التواصل (والواتساب)</label>
+                <input id="des-input-phone" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" dir="ltr" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني</label>
+                <input id="des-input-email" type="email" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" dir="ltr" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition">
+              تحديث بيانات قسم المصمم
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Subjects Management List -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+            <i data-lucide="list-checks" class="w-5 h-5 text-teal-600"></i>
+            <span>المواد المضافة وفرزها</span>
+          </h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="admin-filter-year" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+              <option value="all">كل السنوات</option>
+              <option value="1">السنة الأولى</option>
+              <option value="2">السنة الثانية</option>
+              <option value="3">السنة الثالثة</option>
+              <option value="4">السنة الرابعة</option>
+            </select>
+            <select id="admin-filter-sem" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+              <option value="all">كل الفصول</option>
+              <option value="1">الفصل الأول</option>
+              <option value="2">الفصل الثاني</option>
+            </select>
+            <select id="admin-filter-sec" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+              <option value="all">كل الأقسام</option>
+              <option value="theoretical">قسم النظري</option>
+              <option value="practical">قسم العملي</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="admin-subjects-list" class="space-y-2.5 max-h-[720px] overflow-y-auto scrollbar-thin pr-1"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Firebase Config Modal -->
+  <div id="firebase-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="flame" class="w-5 h-5 text-amber-500"></i>
+          <span>إعدادات الربط السحابي (Firebase Firestore)</span>
+        </h3>
+        <button id="btn-close-fb-modal" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-sm">إغلاق</button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        لتفعيل المزامنة الفورية عبر الإنترنت مع تطبيق الطلبة على GitHub Pages، أنشئ مشروعاً مجانياً في <strong>Firebase Console</strong> وفعّل <strong>Firestore Database</strong>، ثم الصق مفاتيح المشروع هنا (وللنشر الدائم ضعها داخل متغير <code class="bg-slate-100 px-1 rounded">FIREBASE_CONFIG</code> في كود الملفين).
+      </p>
+
+      <form id="firebase-config-form" class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">apiKey</label>
+          <input id="fb-api-key" type="text" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl border border-slate-300" dir="ltr" required />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">projectId</label>
+          <input id="fb-project-id" type="text" placeholder="nursing-college-app" class="w-full px-3 py-2 rounded-xl border border-slate-300" dir="ltr" required />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">authDomain</label>
+            <input id="fb-auth-domain" type="text" placeholder="xxx.firebaseapp.com" class="w-full px-3 py-2 rounded-xl border border-slate-300" dir="ltr" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">appId</label>
+            <input id="fb-app-id" type="text" placeholder="1:123:web:abc" class="w-full px-3 py-2 rounded-xl border border-slate-300" dir="ltr" />
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-2">
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold transition">حفظ والاتصال بـ Firebase</button>
+          <button id="btn-clear-fb-cfg" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">فصل الاتصال</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // =========================================================================
+    // إعدادات Firebase للمزامنة الفورية (ضع بيانات مشروعك هنا عند النشر على GitHub)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBIixgiK8cTSI1ltI6VrrM5nLcJIdno-nM",
+      authDomain: "nurs-study.firebaseapp.com",
+      projectId: "nurs-study",
+      storageBucket: "nurs-study.firebasestorage.app",
+      messagingSenderId: "644479134108",
+      appId: "1:644479134108:web:af1359e12126b617fd8059"
+    };
+
+    const STORAGE_KEY = 'nursing_app_state_v2';
+    const FIREBASE_CFG_KEY = 'nursing_firebase_cfg_v1';
+    const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('nursing_app_sync') : null;
+    let firestoreDb = null;
+
+    const DEFAULT_DESIGNER = {
+      name: 'الممرض يحيى حسان نشاب',
+      title: 'ممرض ومصمم تطبيق طلبة كلية التمريض',
+      college: 'كلية التمريض',
+      bio: 'تم تصميم هذا التطبيق خصيصاً لطلبة كلية التمريض لتسهيل الدراسة والمراجعة عبر السنوات الأربع، مع توفير ميزة «اسألني» التي تجيب حصرياً من ملفات المنهج المعتمدة وتوثق رقم الصفحة.',
+      phone: '0938666608',
+      email: 'yahyanashab9@gmail.com'
+    };
+
+    const DEFAULT_SUBJECTS = [
+      {
+        id: 'sub-1',
+        name: 'أساسيات التمريض (النظري)',
+        code: 'NUR101',
+        year: 1,
+        semester: 1,
+        section: 'theoretical',
+        desc: 'المبادئ الأساسية للرعاية التمريضية والعلامات الحيوية ومكافحة العدوى.',
+        fileName: 'أساسيات_التمريض_النظري.pdf',
+        pages: [
+          { pageNumber: 1, content: 'مقدمة في التمريض: التمريض هو علم وفن يهدف إلى تقديم الرعاية الشاملة للفرد والأسرة والمجتمع في حالتي الصحة والمرض. تشمل الأدوار الأساسية للممرض: مقدم الرعاية، المعلم الصحي، المدافع عن المريض، والباحث.' },
+          { pageNumber: 2, content: 'العلامات الحيوية (Vital Signs): تتكون العلامات الحيوية الأربع الرئيسية من درجة حرارة الجسم، النبض، التنفس، وضغط الدم. المعدل الطبيعي لدرجة حرارة الجسم عن طريق الفم يتراوح بين 36.5 إلى 37.5 درجة مئوية.' },
+          { pageNumber: 3, content: 'معدل النبض الطبيعي للبالغين يتراوح بين 60 إلى 100 نبضة في الدقيقة. أما معدل التنفس الطبيعي للبالغين فيتراوح بين 12 إلى 20 نفساً في الدقيقة. ضغط الدم الطبيعي للبالغين هو حوالي 120/80 ملم زئبق.' },
+          { pageNumber: 4, content: 'مكافحة العدوى وغسل اليدين: يُعد غسل اليدين بالماء والصابون لمدة لا تقل عن 20 ثانية أهم إجراء وقائي لمنع انتقال العدوى داخل المستشفيات (Nosocomial Infections).' }
+        ]
+      },
+      {
+        id: 'sub-2',
+        name: 'مهارات التمريض السريرية (العملي)',
+        code: 'NUR102L',
+        year: 1,
+        semester: 1,
+        section: 'practical',
+        desc: 'التطبيق العملي لقياس العلامات الحيوية، الحقن، وتضميد الجروح.',
+        fileName: 'دليل_المختبر_العملي_1.pdf',
+        pages: [
+          { pageNumber: 1, content: 'إجراءات قياس ضغط الدم بالطريقة السماعية: يجب أن يكون المريض في وضع مريح مع إسناد الذراع بمستوى القلب. تُلف الكفة فوق المرفق بمسافة 2.5 سم، ويُنفخ الكف حتى يختفي النبض ثم يزداد بمقدار 30 ملم زئبق.' },
+          { pageNumber: 2, content: 'الحقن العضلي (Intramuscular Injection): يتم إدخال الإبرة بزاوية 90 درجة. أهم مواقع الحقن العضلي هي العضلة الألوية الوسطى (Ventrogluteal) والعضلة الدالية (Deltoid) والعضلة المتسعة الوحشية.' }
+        ]
+      },
+      {
+        id: 'sub-3',
+        name: 'التشريح ووظائف الأعضاء',
+        code: 'ANAT104',
+        year: 1,
+        semester: 2,
+        section: 'theoretical',
+        desc: 'دراسة أجهزة جسم الإنسان ووظائفها الفسيولوجية.',
+        fileName: 'التشريح_والفسيولوجيا.pdf',
+        pages: [
+          { pageNumber: 1, content: 'الجهاز القلبي الوعائي: يتكون القلب من أربع حجرات؛ أذينين (الأيمن والأيسر) وبطينين (الأيمن والأيسر). يضخ البطين الأيسر الدم المؤكسج إلى كافة أنحاء الجسم عبر الشريان الأبهر (Aorta).' },
+          { pageNumber: 2, content: 'الجهاز التنفسي: تبدأ عملية تبادل الغازات في الحويصلات الهوائية (Alveoli) داخل الرئتين، حيث ينتقل الأكسجين إلى الدم وينتقل ثاني أكسيد الكربون للخارج.' }
+        ]
+      },
+      {
+        id: 'sub-4',
+        name: 'تمريض الباطنية والجراحة',
+        code: 'NUR201',
+        year: 2,
+        semester: 1,
+        section: 'theoretical',
+        desc: 'الرعاية التمريضية للمرضى المصابين بأمراض باطنية وجراحية.',
+        fileName: 'التمريض_الباطني_الجراحي.pdf',
+        pages: [
+          { pageNumber: 1, content: 'العناية التمريضية لمرضى السكري: يجب مراقبة مستوى السكر في الدم بانتظام، وتثقيف المريض حول أعراض هبوط السكر (Hypoglycemia) مثل التعرق والرعشة والدوار، والتي تحدث عندما ينخفض السكر عن 70 ملغ/ديسيلتر.' },
+          { pageNumber: 2, content: 'الرعاية التمريضية بعد العمليات الجراحية: تشمل مراقبة العلامات الحيوية كل 15 دقيقة في الساعة الأولى، فحص مكان الجرح للتأكد من عدم وجود نزيف، وتشجيع تمارين التنفس العميق لمنع انخماص الرئة.' }
+        ]
+      },
+      {
+        id: 'sub-5',
+        name: 'تمريض الأمومة والطفولة',
+        code: 'NUR301',
+        year: 3,
+        semester: 1,
+        section: 'theoretical',
+        desc: 'رعاية الحامل والوليد والأطفال في المراحل العمرية المختلفة.',
+        fileName: 'تمريض_الأمومة_والطفولة.pdf',
+        pages: [
+          { pageNumber: 1, content: 'مقياس أبغار (Apgar Score): يُجرى لتقييم حالة المولود الجديد عند الدقيقة الأولى والدقيقة الخامسة بعد الولادة، ويشمل خمسة معايير: اللون، نبض القلب، الاستجابة للمنبهات، توتر العضلات، والتنفس. الدرجة الطبيعية من 7 إلى 10.' }
+        ]
+      },
+      {
+        id: 'sub-6',
+        name: 'تمريض العناية المركزة والطوارئ',
+        code: 'NUR401',
+        year: 4,
+        semester: 2,
+        section: 'practical',
+        desc: 'التعامل العملي مع الحالات الحرجة والإنعاش القلبي الرئوي.',
+        fileName: 'دليل_العناية_المركزة.pdf',
+        pages: [
+          { pageNumber: 1, content: 'الإنعاش القلبي الرئوي الأساسي (BLS): نسبة الضغطات الصدرية إلى التنفس الإنقاذي للبالغين هي 30 ضغطة صدرية مقابل نفسين (30:2)، بمعدل 100 إلى 120 ضغطة في الدقيقة وبعمق 5 إلى 6 سم.' }
+        ]
+      }
+    ];
+
+    let state = {
+      subjects: [],
+      designer: { ...DEFAULT_DESIGNER },
+      chatHistory: {},
+      pendingUploadedFileName: '',
+      adminFilterYear: 'all',
+      adminFilterSem: 'all',
+      adminFilterSec: 'all'
+    };
+
+    function getActiveFirebaseConfig() {
+      if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) return FIREBASE_CONFIG;
+      try {
+        const saved = localStorage.getItem(FIREBASE_CFG_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.apiKey && parsed.projectId) return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function updateFirebaseStatusUI(connected) {
+      const dot = document.getElementById('fb-dot');
+      const label = document.getElementById('fb-status-label');
+      if (connected) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        label.textContent = 'متصل بـ Firebase';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = 'ربط Firebase';
+      }
+    }
+
+    function initFirebase() {
+      const cfg = getActiveFirebaseConfig();
+      if (!cfg || !window.firebase) {
+        firestoreDb = null;
+        updateFirebaseStatusUI(false);
+        return;
+      }
+
+      try {
+        if (!window.firebase.apps.length) {
+          window.firebase.initializeApp(cfg);
+        }
+        firestoreDb = window.firebase.firestore();
+        updateFirebaseStatusUI(true);
+
+        firestoreDb.collection('nursing_app').doc('main_state').onSnapshot((doc) => {
+          if (doc.exists) {
+            const data = doc.data();
+            if (Array.isArray(data.subjects)) state.subjects = data.subjects;
+            if (data.designer) state.designer = { ...DEFAULT_DESIGNER, ...data.designer };
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                subjects: state.subjects,
+                designer: state.designer,
+                chatHistory: state.chatHistory
+              }));
+            } catch (e) {}
+            renderAdminApp();
+          }
+        }, () => {
+          updateFirebaseStatusUI(false);
+        });
+      } catch (e) {
+        firestoreDb = null;
+        updateFirebaseStatusUI(false);
+      }
+    }
+
+    async function pushToFirebase() {
+      if (!firestoreDb) return;
+      try {
+        await firestoreDb.collection('nursing_app').doc('main_state').set({
+          subjects: state.subjects,
+          designer: state.designer,
+          updatedAt: Date.now()
+        });
+      } catch (e) {
+        showToast('تعذرت المزامنة مع Firebase، تحقق من صلاحيات Firestore');
+      }
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.subjects = Array.isArray(parsed.subjects) && parsed.subjects.length ? parsed.subjects : JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+          state.designer = parsed.designer ? { ...DEFAULT_DESIGNER, ...parsed.designer } : { ...DEFAULT_DESIGNER };
+          state.chatHistory = parsed.chatHistory || {};
+        } else {
+          state.subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+        }
+      } catch (e) {
+        state.subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          subjects: state.subjects,
+          designer: state.designer,
+          chatHistory: state.chatHistory
+        }));
+      } catch (e) {}
+      if (bc) bc.postMessage({ type: 'updated' });
+      pushToFirebase();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function renderAdminApp() {
+      document.getElementById('admin-stat-total').textContent = state.subjects.length;
+      const totalPages = state.subjects.reduce((acc, s) => acc + (s.pages?.length || 0), 0);
+      document.getElementById('admin-stat-pages').textContent = totalPages;
+
+      document.getElementById('des-input-name').value = state.designer.name;
+      document.getElementById('des-input-title').value = state.designer.title;
+      document.getElementById('des-input-college').value = state.designer.college;
+      document.getElementById('des-input-bio').value = state.designer.bio;
+      document.getElementById('des-input-phone').value = state.designer.phone;
+      document.getElementById('des-input-email').value = state.designer.email;
+
+      const filtered = state.subjects.filter(s => {
+        if (state.adminFilterYear !== 'all' && s.year !== Number(state.adminFilterYear)) return false;
+        if (state.adminFilterSem !== 'all' && s.semester !== Number(state.adminFilterSem)) return false;
+        if (state.adminFilterSec !== 'all' && s.section !== state.adminFilterSec) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('admin-subjects-list');
+      const yearNames = ['', 'السنة 1', 'السنة 2', 'السنة 3', 'السنة 4'];
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">لا توجد مواد مطابقة للفرز المحدد.</div>`;
+      } else {
+        listEl.innerHTML = filtered.map(sub => `
+          <div class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-300 transition flex flex-wrap items-center justify-between gap-3 bg-slate-50/50">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">${yearNames[sub.year]}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[11px] font-bold">${sub.semester === 1 ? 'فصل أول' : 'فصل ثاني'}</span>
+                <span class="px-2 py-0.5 rounded ${sub.section === 'theoretical' ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-800'} text-[11px] font-bold">
+                  ${sub.section === 'theoretical' ? 'نظري' : 'عملي'}
+                </span>
+                <span class="text-[11px] text-slate-500 font-semibold">${sub.pages.length} صفحات</span>
+              </div>
+              <div class="font-extrabold text-slate-900 text-sm">${sub.name} <span class="text-xs font-normal text-slate-500">(${sub.code || 'NUR'})</span></div>
+              <div class="text-[11px] text-slate-500 mt-0.5 truncate">الملف: ${sub.fileName || 'غير مرفق'}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-edit-id="${sub.id}" class="btn-admin-edit px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 flex items-center gap-1">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                <span>تعديل</span>
+              </button>
+              <button type="button" data-del-id="${sub.id}" class="btn-admin-del px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-xs font-bold text-rose-700 flex items-center gap-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>حذف</span>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('.btn-admin-edit').forEach(btn => {
+          btn.addEventListener('click', () => startEditSubject(btn.dataset.editId));
+        });
+        listEl.querySelectorAll('.btn-admin-del').forEach(btn => {
+          btn.addEventListener('click', () => deleteSubject(btn.dataset.delId));
+        });
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function startEditSubject(id) {
+      const sub = state.subjects.find(s => s.id === id);
+      if (!sub) return;
+      document.getElementById('sub-edit-id').value = sub.id;
+      document.getElementById('sub-name').value = sub.name;
+      document.getElementById('sub-code').value = sub.code || '';
+      document.getElementById('sub-year').value = String(sub.year);
+      document.getElementById('sub-semester').value = String(sub.semester);
+      document.getElementById('sub-section').value = sub.section;
+      document.getElementById('sub-desc').value = sub.desc || '';
+      document.getElementById('sub-pages-text').value = sub.pages.map(p => p.content).join('\n===\n');
+      state.pendingUploadedFileName = sub.fileName || '';
+      document.getElementById('file-parse-status').textContent = `الملف الحالي: ${sub.fileName || 'محتوى نصي'} (${sub.pages.length} صفحات)`;
+      document.getElementById('manual-pages-badge').textContent = `${sub.pages.length} صفحات`;
+      document.getElementById('admin-form-title').innerHTML = `<i data-lucide="pencil" class="w-5 h-5 text-amber-600"></i><span>تعديل المادة: ${sub.name}</span>`;
+      document.getElementById('admin-submit-label').textContent = 'حفظ التعديلات';
+      document.getElementById('btn-cancel-edit').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function resetAdminForm() {
+      document.getElementById('admin-subject-form').reset();
+      document.getElementById('sub-edit-id').value = '';
+      state.pendingUploadedFileName = '';
+      document.getElementById('file-parse-status').textContent = 'يتم استخراج النص تلقائياً صفحةً بصفحة لتمكين ميزة «اسألني» برقم الصفحة.';
+      document.getElementById('manual-pages-badge').textContent = '0 صفحات';
+      document.getElementById('admin-form-title').innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5 text-teal-600"></i><span>إضافة مادة جديدة وتحديد فرزها</span>`;
+      document.getElementById('admin-submit-label').textContent = 'حفظ وإضافة المادة لتطبيق الطلبة';
+      document.getElementById('btn-cancel-edit').classList.add('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function deleteSubject(id) {
+      state.subjects = state.subjects.filter(s => s.id !== id);
+      saveState();
+      renderAdminApp();
+      showToast('تم حذف المادة ومزامنة التحديث');
+    }
+
+    document.getElementById('sub-file-input').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById('file-parse-status');
+      const textarea = document.getElementById('sub-pages-text');
+      state.pendingUploadedFileName = file.name;
+      statusEl.textContent = 'جاري قراءة الملف واستخراج الصفحات...';
+
+      try {
+        let extractedPages = [];
+        if (file.name.toLowerCase().endsWith('.pdf') && window.pdfjsLib) {
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const textContent = await page.getTextContent();
+            const pageText = textContent.items.map(item => item.str).join(' ').replace(/\s+/g, ' ').trim();
+            if (pageText) {
+              extractedPages.push(pageText);
+            } else {
+              extractedPages.push(`[صفحة ${i} فارغة أو صورة]`);
+            }
+          }
+        } else {
+          const text = await file.text();
+          if (text.includes('===')) {
+            extractedPages = text.split('===').map(p => p.trim()).filter(Boolean);
+          } else {
+            const chunkSize = 1000;
+            let remaining = text.trim();
+            while (remaining.length > 0) {
+              if (remaining.length <= chunkSize) {
+                extractedPages.push(remaining);
+                break;
+              }
+              let cut = remaining.lastIndexOf(' ', chunkSize);
+              if (cut < 200) cut = chunkSize;
+              extractedPages.push(remaining.slice(0, cut).trim());
+              remaining = remaining.slice(cut).trim();
+            }
+          }
+        }
+
+        textarea.value = extractedPages.join('\n===\n');
+        document.getElementById('manual-pages-badge').textContent = `${extractedPages.length} صفحات`;
+        statusEl.textContent = `تم استخراج ${extractedPages.length} صفحة بنجاح من "${file.name}"`;
+        showToast(`تمت قراءة ${extractedPages.length} صفحة من الملف`);
+      } catch (err) {
+        statusEl.textContent = 'تعذرت قراءة الملف تلقائياً، يمكنك لصق محتوى الصفحات يدوياً بالأسفل.';
+      }
+    });
+
+    document.getElementById('sub-pages-text').addEventListener('input', (e) => {
+      const count = e.target.value.split('===').map(s => s.trim()).filter(Boolean).length;
+      document.getElementById('manual-pages-badge').textContent = `${count} صفحات`;
+    });
+
+    document.getElementById('btn-cancel-edit').addEventListener('click', resetAdminForm);
+
+    document.getElementById('admin-subject-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('sub-edit-id').value;
+      const name = document.getElementById('sub-name').value.trim();
+      const code = document.getElementById('sub-code').value.trim() || 'NUR';
+      const year = Number(document.getElementById('sub-year').value);
+      const semester = Number(document.getElementById('sub-semester').value);
+      const section = document.getElementById('sub-section').value;
+      const desc = document.getElementById('sub-desc').value.trim();
+      const rawPages = document.getElementById('sub-pages-text').value
+        .split('===')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const pages = rawPages.map((content, idx) => ({
+        pageNumber: idx + 1,
+        content
+      }));
+
+      const fileName = state.pendingUploadedFileName || `${name.replace(/\s+/g, '_')}.txt`;
+
+      if (editId) {
+        const idx = state.subjects.findIndex(s => s.id === editId);
+        if (idx !== -1) {
+          state.subjects[idx] = { ...state.subjects[idx], name, code, year, semester, section, desc, fileName, pages };
+        }
+        showToast('تم تحديث المادة ومزامنتها');
+      } else {
+        state.subjects.push({
+          id: 'sub-' + Date.now(),
+          name,
+          code,
+          year,
+          semester,
+          section,
+          desc,
+          fileName,
+          pages
+        });
+        showToast('تمت إضافة المادة ومزامنتها مع تطبيق الطلبة');
+      }
+
+      saveState();
+      resetAdminForm();
+      renderAdminApp();
+    });
+
+    document.getElementById('admin-designer-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.designer = {
+        name: document.getElementById('des-input-name').value.trim(),
+        title: document.getElementById('des-input-title').value.trim(),
+        college: document.getElementById('des-input-college').value.trim(),
+        bio: document.getElementById('des-input-bio').value.trim(),
+        phone: document.getElementById('des-input-phone').value.trim(),
+        email: document.getElementById('des-input-email').value.trim()
+      };
+      saveState();
+      showToast('تم تحديث بيانات قسم المصمم ومزامنتها');
+    });
+
+    document.getElementById('admin-filter-year').addEventListener('change', (e) => {
+      state.adminFilterYear = e.target.value;
+      renderAdminApp();
+    });
+    document.getElementById('admin-filter-sem').addEventListener('change', (e) => {
+      state.adminFilterSem = e.target.value;
+      renderAdminApp();
+    });
+    document.getElementById('admin-filter-sec').addEventListener('change', (e) => {
+      state.adminFilterSec = e.target.value;
+      renderAdminApp();
+    });
+
+    // Firebase Modal Events
+    document.getElementById('btn-open-firebase-modal').addEventListener('click', () => {
+      const cfg = getActiveFirebaseConfig() || {};
+      document.getElementById('fb-api-key').value = cfg.apiKey || '';
+      document.getElementById('fb-project-id').value = cfg.projectId || '';
+      document.getElementById('fb-auth-domain').value = cfg.authDomain || '';
+      document.getElementById('fb-app-id').value = cfg.appId || '';
+      document.getElementById('firebase-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-fb-modal').addEventListener('click', () => {
+      document.getElementById('firebase-modal').classList.add('hidden');
+    });
+
+    document.getElementById('firebase-config-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cfg = {
+        apiKey: document.getElementById('fb-api-key').value.trim(),
+        projectId: document.getElementById('fb-project-id').value.trim(),
+        authDomain: document.getElementById('fb-auth-domain').value.trim(),
+        appId: document.getElementById('fb-app-id').value.trim()
+      };
+      try {
+        localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg));
+      } catch (err) {}
+      document.getElementById('firebase-modal').classList.add('hidden');
+      initFirebase();
+      await pushToFirebase();
+      showToast('تم حفظ إعدادات Firebase والاتصال بنجاح');
+    });
+
+    document.getElementById('btn-clear-fb-cfg').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(FIREBASE_CFG_KEY);
+      } catch (err) {}
+      firestoreDb = null;
+      updateFirebaseStatusUI(false);
+      document.getElementById('firebase-modal').classList.add('hidden');
+      showToast('تم فصل اتصال Firebase والعودة للوضع المحلي');
+    });
+
+    document.getElementById('btn-push-cloud-now').addEventListener('click', async () => {
+      if (!firestoreDb) {
+        document.getElementById('btn-open-firebase-modal').click();
+        return;
+      }
+      await pushToFirebase();
+      showToast('تمت مزامنة كافة البيانات مع Firebase بنجاح');
+    });
+
+    loadState();
+    renderAdminApp();
+    initFirebase();
+  </script>
+</body>
+</html>
