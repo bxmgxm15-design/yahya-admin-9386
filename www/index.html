@@ -69,9 +69,14 @@
         <i data-lucide="zap" class="w-4 h-4 text-teal-600 shrink-0"></i>
         <span>مربوط بـ <strong>Firebase Firestore</strong>: أي مادة أو ملخص أو كود تفعيل تضيفه هنا يتزامن فوراً مع تطبيق <strong>طلبة كلية التمريض</strong>.</span>
       </div>
-      <button id="btn-push-cloud-now" type="button" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold border border-teal-200 transition">
-        مزامنة فورية الآن
-      </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-disable-old-version" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 transition">
+          تعطيل النسخة القديمة الآن
+        </button>
+        <button id="btn-push-cloud-now" type="button" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold border border-teal-200 transition">
+          مزامنة فورية الآن
+        </button>
+      </div>
     </div>
 
     <!-- Admin Section Switcher -->
@@ -374,7 +379,7 @@
       appId: "1:644479134108:web:af1359e12126b617fd8059"
     };
 
-    const STORAGE_KEY = 'nursing_app_state_v3';
+    const STORAGE_KEY = 'nursing_app_state_v4';
     const CODES_STORAGE_KEY = 'nursing_activation_codes_v1';
     const FIREBASE_CFG_KEY = 'nursing_firebase_cfg_v1';
     const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('nursing_app_sync') : null;
@@ -474,7 +479,7 @@
         firestoreDb = window.firebase.firestore();
         updateFirebaseStatusUI(true);
 
-        firestoreDb.collection('nursing_app').doc('main_state').onSnapshot((doc) => {
+        firestoreDb.collection('nursing_app').doc('v2_state').onSnapshot((doc) => {
           if (doc.exists) {
             const data = doc.data();
             if (Array.isArray(data.subjects)) state.subjects = data.subjects;
@@ -501,7 +506,7 @@
     async function pushToFirebase() {
       if (!firestoreDb) return;
       try {
-        await firestoreDb.collection('nursing_app').doc('main_state').set({
+        await firestoreDb.collection('nursing_app').doc('v2_state').set({
           subjects: state.subjects,
           designer: state.designer,
           updatedAt: Date.now()
@@ -733,30 +738,44 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5">
-            <button type="button" data-copy-code="${c.code}" class="btn-copy-code px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">نسخ</button>
-            <button type="button" data-del-code="${c.code}" class="btn-del-code px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 hover:bg-rose-100">حذف</button>
+            <button type="button" data-copy-code="${c.code}" ${c.copied ? 'disabled' : ''} class="btn-copy-code px-3 py-1.5 rounded-lg border text-xs font-bold transition ${
+              c.copied
+                ? 'bg-slate-200 border-slate-300 text-slate-500 cursor-not-allowed opacity-70'
+                : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'
+            }">${c.copied ? 'تم النسخ ومقفل' : 'نسخ'}</button>
+            <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-500 cursor-not-allowed select-none" title="تم تعطيل حذف الأكواد">الحذف معطّل</span>
           </div>
         </div>`;
       }).join('');
 
       listEl.querySelectorAll('.btn-copy-code').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const code = btn.dataset.copyCode;
-          if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
-          showToast(`تم نسخ الكود: ${code}`);
-        });
-      });
-
-      listEl.querySelectorAll('.btn-del-code').forEach(btn => {
         btn.addEventListener('click', async () => {
-          const code = btn.dataset.delCode;
-          state.codes = state.codes.filter(c => c.code !== code);
+          if (btn.disabled) return;
+          const code = btn.dataset.copyCode;
+          const item = state.codes.find(c => c.code === code);
+          if (!item || item.copied) return;
+
+          // Copy safely with fallback
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).catch(() => {});
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+
+          // Mark code as copied & disable all buttons for this code permanently
+          item.copied = true;
+          item.copiedAt = Date.now();
           try { localStorage.setItem(CODES_STORAGE_KEY, JSON.stringify(state.codes)); } catch (e) {}
           if (firestoreDb) {
-            try { await firestoreDb.collection('activation_codes').doc(code).delete(); } catch (e) {}
+            try { await firestoreDb.collection('activation_codes').doc(code).update({ copied: true, copiedAt: item.copiedAt }); } catch (e) {}
           }
           renderCodesList();
-          showToast('تم حذف الكود');
+          showToast(`تم نسخ الكود وتعطيل أزراره: ${code}`);
         });
       });
     }
@@ -1016,6 +1035,30 @@
       if (!firestoreDb) { document.getElementById('btn-open-firebase-modal').click(); return; }
       await pushToFirebase();
       showToast('تمت مزامنة كافة البيانات مع Firebase بنجاح');
+    });
+
+    document.getElementById('btn-disable-old-version').addEventListener('click', async () => {
+      if (!firestoreDb) { document.getElementById('btn-open-firebase-modal').click(); return; }
+      try {
+        await firestoreDb.collection('nursing_app').doc('main_state').set({
+          subjects: [{
+            id: 'old-version-disabled',
+            name: '⚠️ هذه النسخة قديمة ومعطلة — يرجى التحديث للنسخة الجديدة',
+            code: 'OLD',
+            year: 1,
+            semester: 1,
+            section: 'theoretical',
+            desc: 'تم إيقاف هذه النسخة القديمة. تواصل مع الممرض يحيى حسان نشاب (0938666608) للحصول على التحديث الجديد.',
+            fileName: 'نسخة_معطلة.txt',
+            pages: [{ pageNumber: 1, content: 'تم إيقاف هذه النسخة القديمة. يرجى تحميل التحديث الجديد.' }]
+          }],
+          designer: state.designer,
+          updatedAt: Date.now()
+        });
+        showToast('تم تعطيل النسخة القديمة وإظهار إشعار الإيقاف للجميع');
+      } catch (e) {
+        showToast('تعذر تعطيل النسخة القديمة، تحقق من الاتصال بـ Firebase');
+      }
     });
 
     loadState();
