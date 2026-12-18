@@ -1786,25 +1786,25 @@
         listEl.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">لا توجد مواد مطابقة للفرز المحدد.</div>`;
       } else {
         listEl.innerHTML = filtered.map(sub => `
-          <div class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-300 transition flex flex-wrap items-center justify-between gap-3 bg-slate-50/50">
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold">${yearNames[sub.year]}</span>
-                <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[11px] font-bold">${sub.section === 'exams' ? 'دورات عامة' : (sub.semester === 1 ? 'فصل أول' : 'فصل ثاني')}</span>
-                <span class="px-2 py-0.5 rounded ${sub.section === 'exams' ? 'bg-rose-100 text-rose-800' : (sub.section === 'theoretical' ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-800')} text-[11px] font-bold">
+          <div class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-300 transition flex flex-col gap-3 bg-slate-50/50" style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div class="w-full min-w-0" style="width:100%;min-width:0;">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1.5" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.375rem;">
+                <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[11px] font-bold whitespace-nowrap" style="white-space:nowrap;">${yearNames[sub.year]}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[11px] font-bold whitespace-nowrap" style="white-space:nowrap;">${sub.section === 'exams' ? 'دورات عامة' : (sub.semester === 1 ? 'فصل أول' : 'فصل ثاني')}</span>
+                <span class="px-2 py-0.5 rounded ${sub.section === 'exams' ? 'bg-rose-100 text-rose-800' : (sub.section === 'theoretical' ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-800')} text-[11px] font-bold whitespace-nowrap" style="white-space:nowrap;">
                   ${sub.section === 'exams' ? 'أسئلة دورات' : (sub.section === 'theoretical' ? 'نظري' : 'عملي')}
                 </span>
-                <span class="text-[11px] text-slate-500 font-semibold">${sub.pages.length} صفحات</span>
+                <span class="text-[11px] text-slate-500 font-semibold whitespace-nowrap" style="white-space:nowrap;">${sub.pages.length} صفحات</span>
               </div>
-              <div class="font-extrabold text-slate-900 text-sm">${sub.name} <span class="text-xs font-normal text-slate-500">(${sub.code || 'NUR'})</span></div>
-              <div class="text-[11px] text-slate-500 mt-0.5 truncate">الملف: ${sub.fileName || 'غير مرفق'}</div>
+              <div class="font-extrabold text-slate-900 text-sm leading-snug break-words" style="line-height:1.5;word-break:break-word;">${sub.name} <span class="text-xs font-normal text-slate-500" style="white-space:nowrap;">(${sub.code || 'NUR'})</span></div>
+              <div class="text-[11px] text-slate-500 mt-0.5 break-all" style="word-break:break-word;">الملف: ${sub.fileName || 'غير مرفق'}</div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-toggle-hide="${sub.id}" class="btn-admin-hide px-2.5 py-1.5 rounded-lg border text-xs font-bold ${sub.hidden ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-amber-50 border-amber-200 text-amber-800'}">${sub.hidden ? 'إظهار' : 'إخفاء مؤقت'}</button>
-              <button type="button" data-edit-id="${sub.id}" class="btn-admin-edit px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 flex items-center gap-1">
+            <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/80" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.375rem;padding-top:0.5rem;border-top:1px solid rgba(226,232,240,0.9);">
+              <button type="button" data-toggle-hide="${sub.id}" class="btn-admin-hide px-2.5 py-1.5 rounded-lg border text-xs font-bold whitespace-nowrap ${sub.hidden ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-amber-50 border-amber-200 text-amber-800'}" style="white-space:nowrap;">${sub.hidden ? 'إظهار' : 'إخفاء مؤقت'}</button>
+              <button type="button" data-edit-id="${sub.id}" class="btn-admin-edit px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 flex items-center gap-1 whitespace-nowrap" style="white-space:nowrap;">
                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>تعديل</span>
               </button>
-              <button type="button" data-del-id="${sub.id}" class="btn-admin-del px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-xs font-bold text-rose-700 flex items-center gap-1">
+              <button type="button" data-del-id="${sub.id}" class="btn-admin-del px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-xs font-bold text-rose-700 flex items-center gap-1 whitespace-nowrap" style="white-space:nowrap;">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>حذف</span>
               </button>
             </div>
