@@ -12,6 +12,322 @@
   <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
   <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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" />
   <link rel="apple-touch-icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCADAAMADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+60YoHSigAooooAMCiiigAooyKKACijIoyPWgA4ooz70ZFABRRkUZFABRxRmjIoAKOKMj1oyKACiiigAooooAKQ9KWkNAAKWgUUAFNZgKHYKOTUH3x5j52dgP4qAH+Yz/cGR69qTno0o+iinhC33uB/dFPAAGAMUAQ7f+mj/AJUY/wCmkn/fNT4pDgUAQYx/y0k/75pMH+/J/wB81MTzSdaQEPP96T/vmjLf3pP++amphOTTAjy396T/AL5o3P6yf980/PvR+JoAj3Sesn/fNG6T/pp/3zTiST1pM+9ADd0mf+Wn/fNG+T/b/wC+aMk96Qtjuc0AL9oYHBb8CMVKlwOjcVX3Njk5Hoeabj+58p/unof8KANEMCKWs+KYqeeADgg9RV5HDDigB1IaWkNAAKD0paZIdqE0AV5D5s4hzx1Y+1SxjefMxx0UegqnExYXD9yRGP8AP41oqAqhR0HFAC0UUhOKAAnAppPNGe9JSASj60tMJzQAE5pKKKYCduaaTk0pOaSgBDSHmlpCcUAIxwKjpSaQ0AFJnA5pScDNM6nNADZGP+t7rw3uv/1qs20uHMZPuPpUIxkA8g8H6VXhkKNFk8glD+FAG2ORQelJGdyA0vagBRUNwcRmphUFz/qjQBQtD+6b/r5A/lWtWNZ/6o/9fI/pWwTgUABOBTD196Mk80ZoAQ0UU0nJ4pABOayvEmu2/hnwnqHiC7hllt7GE3EyxctsX7xA74GTj2rVwfQ/lXA/FfwV/wAJh4D1JF1fXbaSGzleO00+42R3LhSypJHg7wSAMe9KTaTsYYmc40pSpq8raG/pHjTwt4g1P7Boet2uo3H2dbtltW8wRxt91nI4UnsDz144Ncp8XPiRP4B8K3T/ANg6tJ9qt3htdTtgjQQTspCiT5tyYJBHGDjg1kfBT4YeJfhpYSJf6np11b6nDHcXdsICk1rcBcbVkBIkQAlSDjkZHU57zxb4O0jxrY2en68JZtPguRdSWattS5ZQQqyEclATnaMZIGeOKj35Q7M41LFV8I21yVH+H5/5nMfCP4j3Pj/wlaSv4e1WFre3SK61O4CLBNOqgOI/m3Pkgk8YHc5rqdY8aeFvD+qjTtc1u2064a3a6RbolBJGv3ihPDEd1HPTjkU3wn4Q0nwXp93pmgiWHTprlrmKzZtyWzMBuWMnkISM7T0JOOOB5/8AG34Z+JfiNYKdP1PT7aDS4ZLiztPs5ea6uCvKtISBGpA2gAHnk9sDc4w01YSliqGETS56i/H8v8z0rw5r1t4l8Jaf4gsopYre/hFxCsow2xidpI7ZGD+NaXWuH+F3gz/hD/AmnW/9sa5dGS0iZ7XUJw0duxUMyxptGwAkjFdxz/dP5VcbtK524eU5UoyqK0rajaQ4HNKeKYTmqNgzk5NJRSE0ABOKps2JD/18N/WrRNUnP70/9fDf1oA6C3OYgalPSobb/Uipu1ACjpUFz/qjU4qC5/1RoAzbPiM/9fI/pWtWRZ/cP/XyP6VrUABpKO1Qz3EUFu888ixRRqWd2OAoHc0m0ldha4l1cwWtpJc3MyQwRqWd3OAorxDxl8TdQur97bS5pba2XhURijMP7zkc8/3R0pvxB8eS6zcfYNPZltEbMcZ4Mh/vsP5D8a82kDCQ+YxZzyxPrX5/nWeSxUvY4eVoLqvtf8D8z6DA4BU1z1Fr+X/BOjsvGOvvfRRHULobmAytw+R79a+idCupr3wxp93cPvllt0d29SRya+VIZDDcxzAZKMGr6L+HmuW+p+EobMSL59qu3bnlo8/Kw/PB+lVwxieXFSpzl8S016r9bE5pS/dqUVszodX1W00TR5dSviwhixkKMkk8ACvMNR+KGsXV9jRoraK29TtkYf7xP9BXrE9vBdQ+VcwxzR5DbJFDDIOQcH3rxf4hvFcfE1vs8UcaWdskLsigb3bLEHHXAYV6/EtXE0KPtadXljorLdvXqceWwpznyyjd/wBdDsvCHje61jUxpepQxea6Fo5ohtyQMkEfTuK7avEPCdx9n8b6ZITgGcIfowK/1r24njFacMY+ri8K/bSvKLt8rInMaEaVRcismjP165ms/DGoXVu+yaK3d0b0OODXz3d+LtdS+liGoXR2sRlp3yffrXsvxC1uDTPCs1oZAJ7pdu3PKx5yzH8sD6188TSma4eYjBdi2K8XifE82KjThL4Vrr1b/Ox3ZXS/duUluz0nwh8Sr63vUtdTllubY8MrsXZR/eQnnj+6eteyQTw3VrHcW8qyxSKGR1OQwPevlOIN5g2Ntccg+9eieBPHMmky/YdQLNasfnTqYz/fUfzH41OS55LDS9jiHeD6v7P/AAPyHjcAqi56a1/M9rJpppkc0U8CTQSLJG6hldTkMD3FOzX36aaujwA+tU3/ANaR/wBPDf1q0Tk1Ub/Wn/r4b+tMDoLX/Uipj0qG1/1QqY9KAFqC5/1RqeoLn/VGgDLtPu/9vI/pWt2zWRa/+3I/pWoT+VIBJZUjiaWV1SNAWZmOAoHUk+leLeOfG9zruoxaJokUksMsgSGFB81y+eGI/u+g/E+17x54n1rWLg6Nomj6pNahsZS1kH2hh6nHCjsO/WuYW3Pg/S531B1/4SC7jxOwIJsYiP8AVqR/y0YdcdBx3r4nO8zliL0YXVJfE/5n/Kv6132R7WCwqhactZPZdvN/1+Jhazp1pod2wS++3XO0LLIMbPN/jCHuo4Ge+D2xWRLEY4Az8zSc4rrbCM6NoT65fqFvtQiZLONhn7PbHhpcf3n5VfbJ7isqfSmg0u0169lCC6DyQ223lYV4Vyfc7sD2zXytSk03K1tLtdk9l/X/AA3qwn0/pmC6FGwetaOj67f6NdpPaTSIUOVKNgr64P8ATpUM1rPBG9xdwvC0ihkWQYyrDIP0IIqq0e2ND3fkVGqfZovRrU9Rs/i9q0ipbtDayStwGeEg/jtOKwbu6mv9QnvbggzTuZHIGBk+1cvpa7NXQP2DfyreaX04pY3G4jEJQqzcku5FOhTptuCtcnhme2uoriFtskbh1OM4IORW9e/FzVUV4RFbRyjhmjhJOfbccVyrSVhagN+psF7gfyowWLr4dSjSm4p72FUoU6jTmr2J9X1u+1i7ee6mkcucsXbJb6n+nSs6NC7bR1pyxbo3I6r1q1DbTzxrcWkLzMil3VBnCqMk/QDNPVvzZpZJEUcRkhLoMSx84rX0fTrTWrkB737FclSsTnGzzf4Q57KeRntkdqIdLaXTLnW7SUOLbY81vt5MTcFwfY7QR2zmtW+jOr6MuuWSqbyxiVLyNRjz7ccLLj1XhW9sH1rWlTbala+l0u6W6/r/AIfOc+i9PTsbfgvxlcaLfSaNrMckUUblJYnHzW755IH931H4j39cWRJY1kjdXRgGVlOQQe4rw57c+LdPhewcDXrWPETEgfbYgPuEn/loo6Z6jjtXQ+CvEWraVMuk6zpeoxWxOBvtn/cN7HH3fUdutfU5JmksPy0Z3dJ/C/5X/K/T8PRo8vG4VVLzjpJbrv5r+vxPUapsf37D/p4b+tWS2enSqp4uG/6+G/rX2p4p0Vr/AKkVMelQ2v8AqRUxpgLUFz/qjU9QXP8AqjQBk2p6f9fI/pWrmsq27f8AXyP6VqGkBj+J9Xv9K0Vm0ywu769lykSQRNIFP95sdh+prxtPCWsXd5JrvjCznstJt286aO4YCa8fPCAZz8x4J7DNe9mvKfHcninxDq4sNG0G/ms7diqOY9kbv0LktgEdh+J718zn+FTtXd5yWkYpaX7v9fuPSwFVq8FZJ7s40iXxl4xeG+l8q1RTc38kfCwwJ/AvpxhQPUinSMvirxzHaXK+Rp6Dz7hV6QWsQ4Qf8BAUe5FW9TsP+EN8NHR5Zkk1K6IutSeM5Cgf6uEHv1LH1JFU7NP7L8AvfTnbe62/mH1S1jPA/wCBP+iivkHH2cnGpry+9Pzl0X42fm32PXTUlePXRenf+uwtrOuteP5NRvolNraI+oTREfKAgxHHj0zsXFZ1hZwXY1m/u4lkS0t1SMdAJ5HAUjHoA5x7VcssWPw7mvZ/luNXuSRnqLeH+hc/+O0wB7D4a2qyIRcarePdKoHzOiDZHgdTlmcilytL3tWouT9ZaL80/mx37d0vkt/1MZbG6i09NfC5tDeNa5HZgobn2IJ/KrLS+9dHrB/4R34S2fhS6gA1K8k+23MbdbdS2Vz6McAe3NcWsxKAE8jg1hjsNGlKMYvWyv5PsaUajmm3tfT0LbTe9Q/2fcvpja8y4tftYtcnu20tx7YH61WeX5SAeTXbaQx8Q/Ca78LW0AOpWMn2y3jXrOu7LY9WAJHvxVYHDRqylFvWzt5vsFao4JNbXV/QxL60htG0e/s4ljS6tyHHUedG5DE59flOPetG6mTRvHqX9lEotbtU1CGMDClXH7yPHpneuKrNvvvhzcCJWa40u8S6ZcfMiONj5HbDKuakvSLzwBBexDdPpVzz7wTf0Dj/AMerWzavHRtKS9Y6P9X8jO/fu0/R7foPTZ4Y8aSWkA8+xYedArdJ7WUcof8AgJI+opF83wj4tEFpKJbZlFxZyPys8Dj7reuRlSPUGi8Ual4Fjv4Tuu9GcH3a2kP/ALK/6NVrT7EeL/Dq6XFKiajaZudPeQ4DKf8AWRE9ufmHoc01H2klGlo5e9Dyl1X4WXml3FdJXl00fp3/AK7hJ4Y1a0u01nwpaz3mlzt50KwMDLatnlCOuVPGe4xXq3h/Vr3U9HR9Qs7mzu0+WVJYzGGP95c9j+lcV4KfxJompmw1bRb2G1nOGfy96I/QOCuRg9D+B7V6R0r7DIMKop143g3pKLWl+6/T7jyMfVbag7O2zDOKrE/6Q3/Xw39asE4qt/y8N/13b+tfSnmnSWv+pFTHpUNr/qRUx6UwFqC5/wBUanqC5/1RoAx7b7w/6+R/StUmsmD74/6+V/pWpQAZzUF7cPbafNcR28ty8aFlhiGWc9gKnphOeKUk2mkNbnjLfD7xd4k143OtiOwtZpfNnd5Q0r5PIVVzjjgZPFdPqnw0j1rW/tF5qzQWCKkUVnax4KxIMKu9jx+A6mu+pruEiZ8Z2qT+QrxaWQYOnBxknLW7u9352t3OyWPrSd07dNDAuvBPhi9ktDdaaJY7SJYYIGkbykVeR8oOD175zV3VZrDSNIm1eS0gzZQEoQihlA6Kp/hGcDiuUHxHvHktI4/B+pO94C1uqyAmUDuoxnHv0qm13dePvEzaFqSSaPYWYWS40+R8T3LdQP8Ad75Hbp6iHj8LyuOEj78tF7rWttLtpLRa97bFKhVveq/dXnfT7zze6l1TxP4jkFtE9/qVyxcrHyAPc9AoHHPAArCuofst5JbieObY20yRnKk98HuPfvXq/jO80vw1pbeEvCljHb3d4Qs/kAlyG6Jk5JLZ6Z4H1rypreSO6+yToVlUnzFPUEcY/Svh8dho4abpuXNP7T6X7eb7nuYeq6keZKy6Ibawfar2OAzxwF22iSU4UHtuPYe/aty0m1Lwz4jjE8T2Oo2zBgkgwG/HoVI444OaxktpJbr7JCheViNijqxPGP1r1PwheaX4m0xfCvimxS4u7MlYDPkPheCmRggrjpnkfSngMNHEyUFLln9l9L9vJ9hYiq6a5mrrqjv9MlsNV0qHVo7SHN5AC5KKSynqrHuM561Qt/Bnhq0e6+zaaI47qJoZoBI3lspOT8pPHI4xjFc0t3c+BPEi6DpySavZXYMlvYxvme3brt/3e+T26+pt/wDCwrpXu0fwlqKPaANcIzgGIHuwxnHv0r7dY/C8qji4+/HR+63rbWzSa1WvpueH7Cre9J+6/O2n3iaZ8OYdI1czW2qPPYSK8Utncx5LRuMMu8H8sjqK5lfAnirw9rYn0cR31tFJ5kDrIEkX2ZWxn0ODzXrYk8yNXHAIB/OjgVpVyDB1IqMU42d1Z7PyvfsKOPrRbbd+mpDbTNNZxTNBJAzqC0UgwyHuDUhNITTa9lKysziYtVx/x8t/18N/Wp+BzVcf8fTf9d2/rQB0tr/qRU56VDa/6kVMaYC9qguv9UanqC5/1RoAxYPvr/18r/StU8VlQn5x/wBfK/0rSJzQAE5+lNozQTQAlNPIx1FKTmmk0AUl0qyj199Yji23TwfZ2YdGUEEfjxj6Vi+Kr/TfDyf8JC1vHJqhiNrbbvTOSfoM8n8O9dNnFZOp+HND1m5WfVdOiu3Vdi+YzYA64wDiuLFUJyoyjh0lJ63fR99t/wBTalNKadS9v60PGNEee8v9S8YXMjSCxz5Mj/8ALW7k4U/8ByW9sCqlmqnwZqN033rjUIrdGPcRozH9WWvTvF3hTU9SsrHSfDlvYWWnw7mILeWqseM7QOcDP4msDxV4S/sD4f6bbWZa4S2meS6mxjc7gDfjsOMe3FfE4rKq9CNR8rcYRevdytdr0X5Ht0sVTqOOure3ZLb+vM5C8VR4O0y6UYaC/mt2Ydg6K4/VWq5rbzWd/p3i61cxi+A86RP+WV0nDH/gWA3vk10fhbwkdf8Ah7qNveFrdbmdJLWXGdrICN+O45x781u+E/Cuo6bY32l+IoLC8sZtrKA3mKzDjO0jjIx+Ip4XKq9eMHZqM4rXs47N+q/MVXFwg5a6p7d09/x/I0vC97puvJ/wkIt4o9TEQtrnb9QR+BxwfTjtWnJplnLr66w8e65SA26segUkk/Xrj6VDp3h/RdIuHm0vT47RnXa3ls2CM5xgnFafavtcLQnGlGOISclrddX39f1PFq1E5t072/rQb0GBwKQk9qCe1JXaYiUn1pSQKYTSACcmol/4+m/67t/WpKiQ/wClt/18N/WgDprX/UipzUNr/qRUx6UwFqG4GYzUopsgyhoA5tmKfaFH3kZZQPp/+qtbIYBlOVPIPsayb4/ZL9Z2B2H5X/3T/nNT2E4Qmxkb5kG6I/309vp/KgC92pDz9KCaaTQAGkPAozimFiaAAnJpKKTNACk0x0WSNkkVXRgVZWGQR6EUtGQBSAaqJHEqIqoigKqqMAD0AppOaC2aQmjYAppPYUhbJwKM0wCkPFBOBTSc0gEJyaTpS0hPFACrjcCxwo5J9hyaq2bNI8Jbq7NKfxP/ANekvZMj7Ehw8gzKf7idefc/yqfSl8+6MwB2fdT6CmB01sMRCpTTYxtQCnHpQACgjIoFLQBl6jaiaIjGa5lmMDC2uXaNUOYZx1jP+Fdu6bgaxtQ01ZlPy0AU4dWEZEWogRsek6jMb+5x0/lWkpV498ZDqejIdwP4iuYktbyyysDZj/55uMr/APW/CqvmKjljZSwv3a3kK0AdecnsaTB9K5M3rdPN1P8A7+//AF6T7Y3/AD21P/v7/wDXoA6s/Q0nPoa5T7a3/PXU/wDv7/8AXpPtb/8APXU/+/v/ANegDqzx2NMJYnoa5f7ZIf8Altqf/f3/AOvSfa5P+e2p/wDf3/69AHUYOOhppyT0OPpXM/a5D/y21L/v7/8AXpPtcn/PbUv+/v8A9egDpsH0NJz6H8q5r7VIf+W2pf8Af3/69IbqXH+u1L/v7/8AXoA6Q59D+VJg+h/Kub+1S/8APbUv+/v/ANej7TKf+W2pH/tqf8aAOkYFULvhFHVnO0fmaoSairMY7ACZ+87DEae4z94/pWTsEjhvsskr9mnkLVdh0+6uiFmOE/uIML/9ekAkCG4cwwMzhjmWZush/wAK6zTrQQxLxUFhpqwqPlxWzGgVaAHAYFBpaD0pgFFFFABTWQMKdRQBTms0k6rVKTSY2P3RWzSYHpQBgnR48fdFJ/Y6f3RW/tFG0UAYP9jp/dFJ/Y8ZP3RW/tFG0elAGB/Y8f8AdFH9jp/dFb20Uu0UAYP9jx/3RSf2PH12it/avpRtFAGB/Y8f92j+xo/7orf2ijaPSgDA/sdP7opRo8f90VvbRRtFAGPHpManO0VditI06LVvA9KWgBqoFHSnUUUAFIaWkoA//9k=" />
+  <style id="offline-tailwind-fallback">
+*, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; direction: rtl; }
+    body { margin: 0; font-family: 'Cairo', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #f4f7f9; color: #0f172a; line-height: 1.5; }
+    img, svg { max-width: 100%; height: auto; display: inline-block; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    button { background: transparent; border: 0; cursor: pointer; color: inherit; }
+    input, select, textarea { border: 1px solid #cbd5e1; border-radius: 0.75rem; padding: 0.5rem 0.75rem; background: #fff; color: #0f172a; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+.absolute { position:absolute; }
+.backdrop-blur-md { backdrop-filter:blur(12px); }
+.backdrop-blur-sm { backdrop-filter:blur(4px); }
+.bg-amber-100 { background-color:#fef3c7; }
+.bg-amber-400 { background-color:#fbbf24; }
+.bg-amber-50 { background-color:#fffbeb; }
+.bg-amber-500 { background-color:#f59e0b; }
+.bg-amber-600 { background-color:#d97706; }
+.bg-emerald-50 { background-color:#ecfdf5; }
+.bg-emerald-50\/70 { background-color:rgba(236,253,245,0.7); }
+.bg-emerald-600 { background-color:#059669; }
+.bg-indigo-100 { background-color:#e0e7ff; }
+.bg-indigo-50 { background-color:#eef2ff; }
+.bg-indigo-50\/70 { background-color:rgba(238,242,255,0.7); }
+.bg-indigo-600 { background-color:#4f46e5; }
+.bg-rose-100 { background-color:#ffe4e6; }
+.bg-rose-50 { background-color:#fff1f2; }
+.bg-rose-500 { background-color:#f43f5e; }
+.bg-rose-600 { background-color:#e11d48; }
+.bg-slate-100 { background-color:#f1f5f9; }
+.bg-slate-200 { background-color:#e2e8f0; }
+.bg-slate-300 { background-color:#cbd5e1; }
+.bg-slate-50 { background-color:#f8fafc; }
+.bg-slate-50\/50 { background-color:rgba(248,250,252,0.5); }
+.bg-slate-800 { background-color:#1e293b; }
+.bg-slate-900 { background-color:#0f172a; }
+.bg-slate-900\/50 { background-color:rgba(15,23,42,0.5); }
+.bg-slate-900\/60 { background-color:rgba(15,23,42,0.6); }
+.bg-slate-900\/95 { background-color:rgba(15,23,42,0.95); }
+.bg-teal-100 { background-color:#ccfbf1; }
+.bg-teal-50 { background-color:#f0fdfa; }
+.bg-teal-50\/70 { background-color:rgba(240,253,250,0.7); }
+.bg-teal-500 { background-color:#14b8a6; }
+.bg-teal-600 { background-color:#0d9488; }
+.bg-teal-700 { background-color:#0f766e; }
+.bg-white { background-color:#ffffff; }
+.block { display:block; }
+.border { border-width:1px;border-style:solid;border-color:#e2e8f0; }
+.border-amber-200 { border-color:#fde68a; }
+.border-amber-300 { border-color:#fcd34d; }
+.border-b { border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#e2e8f0; }
+.border-emerald-200 { border-color:#a7f3d0; }
+.border-emerald-300 { border-color:#6ee7b7; }
+.border-emerald-600 { border-color:#059669; }
+.border-indigo-200 { border-color:#c7d2fe; }
+.border-rose-100 { border-color:#ffe4e6; }
+.border-rose-200 { border-color:#fecdd3; }
+.border-rose-300 { border-color:#fda4af; }
+.border-sky-100 { border-color:#e0f2fe; }
+.border-slate-200 { border-color:#e2e8f0; }
+.border-slate-300 { border-color:#cbd5e1; }
+.border-slate-700 { border-color:#334155; }
+.border-slate-800 { border-color:#1e293b; }
+.border-t { border-top-width:1px;border-top-style:solid;border-top-color:#e2e8f0; }
+.border-teal-200 { border-color:#99f6e4; }
+.bottom-5 { bottom:1.25rem; }
+.col-span-2 { grid-column:span 2 / span 2; }
+.cursor-not-allowed { cursor:not-allowed; }
+.cursor-pointer { cursor:pointer; }
+.fixed { position:fixed; }
+.flex { display:flex; }
+.flex-1 { flex:1 1 0%; }
+.flex-col { flex-direction:column; }
+.flex-wrap { flex-wrap:wrap; }
+.font-black { font-weight:900; }
+.font-bold { font-weight:700; }
+.font-extrabold { font-weight:800; }
+.font-normal { font-weight:400; }
+.font-semibold { font-weight:600; }
+.gap-1 { gap:0.25rem; }
+.gap-1\.5 { gap:0.375rem; }
+.gap-2 { gap:0.5rem; }
+.gap-2\.5 { gap:0.625rem; }
+.gap-3 { gap:0.75rem; }
+.gap-6 { gap:1.5rem; }
+.grid { display:grid; }
+.grid-cols-1 { grid-template-columns:repeat(1,minmax(0,1fr)); }
+.grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.grid-cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.h-10 { height:2.5rem; }
+.h-16 { height:4rem; }
+.h-2 { height:0.5rem; }
+.h-2\.5 { height:0.625rem; }
+.h-3\.5 { height:0.875rem; }
+.h-32 { height:8rem; }
+.h-4 { height:1rem; }
+.h-5 { height:1.25rem; }
+.h-8 { height:2rem; }
+.h-full { height:100%; }
+.hidden { display:none !important; }
+.inline-flex { display:inline-flex; }
+.inset-0 { top:0;right:0;bottom:0;left:0; }
+.items-center { align-items:center; }
+.items-end { align-items:flex-end; }
+.items-start { align-items:flex-start; }
+.justify-between { justify-content:space-between; }
+.justify-center { justify-content:center; }
+.justify-end { justify-content:flex-end; }
+.justify-start { justify-content:flex-start; }
+.leading-relaxed { line-height:1.625; }
+.left-0 { left:0; }
+.left-5 { left:1.25rem; }
+.max-h-\[560px\] { max-height:560px; }
+.max-h-\[600px\] { max-height:600px; }
+.max-h-\[72vh\] { max-height:72vh; }
+.max-h-\[75vh\] { max-height:75vh; }
+.max-h-\[780px\] { max-height:780px; }
+.max-w-2xl { max-width:42rem; }
+.max-w-4xl { max-width:56rem; }
+.max-w-5xl { max-width:64rem; }
+.max-w-7xl { max-width:80rem; }
+.max-w-\[36px\] { max-width:36px; }
+.max-w-lg { max-width:32rem; }
+.max-w-md { max-width:28rem; }
+.max-w-sm { max-width:24rem; }
+.mb-0\.5 { margin-bottom:0.125rem; }
+.mb-1 { margin-bottom:0.25rem; }
+.mb-4 { margin-bottom:1rem; }
+.min-h-screen { min-height:100vh; }
+.min-w-0 { min-width:0; }
+.min-w-\[160px\] { min-width:160px; }
+.min-w-\[180px\] { min-width:180px; }
+.min-w-\[540px\] { min-width:540px; }
+.mr-1 { margin-right:0.25rem; }
+.mt-0\.5 { margin-top:0.125rem; }
+.mt-1 { margin-top:0.25rem; }
+.mt-2 { margin-top:0.5rem; }
+.mt-4 { margin-top:1rem; }
+.mx-auto { margin-left:auto;margin-right:auto; }
+.object-cover { object-fit:cover; }
+.overflow-hidden { overflow:hidden; }
+.overflow-x-auto { overflow-x:auto; }
+.overflow-y-auto { overflow-y:auto; }
+.overscroll-contain { overscroll-behavior:contain; }
+.p-1 { padding:0.25rem; }
+.p-1\.5 { padding:0.375rem; }
+.p-2 { padding:0.5rem; }
+.p-2\.5 { padding:0.625rem; }
+.p-3 { padding:0.75rem; }
+.p-3\.5 { padding:0.875rem; }
+.p-4 { padding:1rem; }
+.p-5 { padding:1.25rem; }
+.p-6 { padding:1.5rem; }
+.p-7 { padding:1.75rem; }
+.pr-1 { padding-right:0.25rem; }
+.pt-1 { padding-top:0.25rem; }
+.pt-2 { padding-top:0.5rem; }
+.pt-2\.5 { padding-top:0.625rem; }
+.pt-3 { padding-top:0.75rem; }
+.px-1 { padding-left:0.25rem;padding-right:0.25rem; }
+.px-1\.5 { padding-left:0.375rem;padding-right:0.375rem; }
+.px-2 { padding-left:0.5rem;padding-right:0.5rem; }
+.px-2\.5 { padding-left:0.625rem;padding-right:0.625rem; }
+.px-3 { padding-left:0.75rem;padding-right:0.75rem; }
+.px-3\.5 { padding-left:0.875rem;padding-right:0.875rem; }
+.px-4 { padding-left:1rem;padding-right:1rem; }
+.px-5 { padding-left:1.25rem;padding-right:1.25rem; }
+.px-6 { padding-left:1.5rem;padding-right:1.5rem; }
+.py-0\.5 { padding-top:0.125rem;padding-bottom:0.125rem; }
+.py-1 { padding-top:0.25rem;padding-bottom:0.25rem; }
+.py-1\.5 { padding-top:0.375rem;padding-bottom:0.375rem; }
+.py-2 { padding-top:0.5rem;padding-bottom:0.5rem; }
+.py-2\.5 { padding-top:0.625rem;padding-bottom:0.625rem; }
+.py-3 { padding-top:0.75rem;padding-bottom:0.75rem; }
+.py-3\.5 { padding-top:0.875rem;padding-bottom:0.875rem; }
+.py-4 { padding-top:1rem;padding-bottom:1rem; }
+.py-6 { padding-top:1.5rem;padding-bottom:1.5rem; }
+.py-8 { padding-top:2rem;padding-bottom:2rem; }
+.relative { position:relative; }
+.rounded { border-radius:0.25rem; }
+.rounded-2xl { border-radius:1rem; }
+.rounded-3xl { border-radius:1.5rem; }
+.rounded-full { border-radius:9999px; }
+.rounded-lg { border-radius:0.5rem; }
+.rounded-xl { border-radius:0.75rem; }
+.select-none { user-select:none; }
+.shadow-2xl { box-shadow:0 25px 50px -12px rgba(0,0,0,.25); }
+.shadow-lg { box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1); }
+.shadow-sm { box-shadow:0 1px 2px rgba(0,0,0,.05); }
+.shadow-xl { box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1); }
+.shrink-0 { flex-shrink:0; }
+.sticky { position:sticky; }
+.text-2xl { font-size:1.5rem;line-height:2rem; }
+.text-\[10px\] { font-size:10px; }
+.text-\[11px\] { font-size:11px; }
+.text-amber-300 { color:#fcd34d; }
+.text-amber-400 { color:#fbbf24; }
+.text-amber-500 { color:#f59e0b; }
+.text-amber-600 { color:#d97706; }
+.text-amber-700 { color:#b45309; }
+.text-amber-800 { color:#92400e; }
+.text-amber-900 { color:#78350f; }
+.text-base { font-size:1rem;line-height:1.5rem; }
+.text-center { text-align:center; }
+.text-emerald-600 { color:#059669; }
+.text-emerald-700 { color:#047857; }
+.text-emerald-800 { color:#065f46; }
+.text-emerald-900 { color:#064e3b; }
+.text-indigo-700 { color:#4338ca; }
+.text-indigo-800 { color:#3730a3; }
+.text-indigo-900 { color:#312e81; }
+.text-lg { font-size:1.125rem;line-height:1.75rem; }
+.text-right { text-align:right; }
+.text-rose-500 { color:#f43f5e; }
+.text-rose-600 { color:#e11d48; }
+.text-rose-700 { color:#be123c; }
+.text-rose-800 { color:#9f1239; }
+.text-rose-900 { color:#881337; }
+.text-sky-600 { color:#0284c7; }
+.text-slate-300 { color:#cbd5e1; }
+.text-slate-400 { color:#94a3b8; }
+.text-slate-500 { color:#64748b; }
+.text-slate-600 { color:#475569; }
+.text-slate-700 { color:#334155; }
+.text-slate-800 { color:#1e293b; }
+.text-slate-900 { color:#0f172a; }
+.text-sm { font-size:0.875rem;line-height:1.25rem; }
+.text-teal-400 { color:#2dd4bf; }
+.text-teal-600 { color:#0d9488; }
+.text-teal-700 { color:#0f766e; }
+.text-teal-800 { color:#115e59; }
+.text-teal-900 { color:#134e4a; }
+.text-white { color:#ffffff; }
+.text-xl { font-size:1.25rem;line-height:1.75rem; }
+.text-xs { font-size:0.75rem;line-height:1rem; }
+.top-0 { top:0; }
+.top-full { top:100%; }
+.tracking-wider { letter-spacing:.05em; }
+.transition { transition:all .15s ease; }
+.truncate { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.underline { text-decoration:underline; }
+.w-10 { width:2.5rem; }
+.w-16 { width:4rem; }
+.w-2 { width:0.5rem; }
+.w-2\.5 { width:0.625rem; }
+.w-28 { width:7rem; }
+.w-3\.5 { width:0.875rem; }
+.w-32 { width:8rem; }
+.w-4 { width:1rem; }
+.w-5 { width:1.25rem; }
+.w-56 { width:14rem; }
+.w-8 { width:2rem; }
+.w-full { width:100%; }
+.whitespace-nowrap { white-space:nowrap; }
+.z-40 { z-index:40; }
+.z-50 { z-index:50; }
+.z-\[100\] { z-index:100; }
+.space-y-1 > * + * { margin-top:0.25rem; }
+.space-y-1\.5 > * + * { margin-top:0.375rem; }
+.space-y-2 > * + * { margin-top:0.5rem; }
+.space-y-2\.5 > * + * { margin-top:0.625rem; }
+.space-y-3 > * + * { margin-top:0.75rem; }
+.space-y-3\.5 > * + * { margin-top:0.875rem; }
+.space-y-4 > * + * { margin-top:1rem; }
+.space-y-5 > * + * { margin-top:1.25rem; }
+.space-y-6 > * + * { margin-top:1.5rem; }
+.hover\:bg-amber-100:hover { background-color:#fef3c7; }
+.hover\:bg-amber-600:hover { background-color:#d97706; }
+.hover\:bg-amber-700:hover { background-color:#b45309; }
+.hover\:bg-emerald-100:hover { background-color:#d1fae5; }
+.hover\:bg-emerald-700:hover { background-color:#047857; }
+.hover\:bg-indigo-100:hover { background-color:#e0e7ff; }
+.hover\:bg-indigo-700:hover { background-color:#4338ca; }
+.hover\:bg-rose-100:hover { background-color:#ffe4e6; }
+.hover\:bg-rose-700:hover { background-color:#be123c; }
+.hover\:bg-slate-100:hover { background-color:#f1f5f9; }
+.hover\:bg-slate-200:hover { background-color:#e2e8f0; }
+.hover\:bg-slate-50:hover { background-color:#f8fafc; }
+.hover\:bg-slate-700:hover { background-color:#334155; }
+.hover\:bg-slate-900:hover { background-color:#0f172a; }
+.hover\:bg-teal-100:hover { background-color:#ccfbf1; }
+.hover\:bg-teal-700:hover { background-color:#0f766e; }
+.hover\:bg-white\/20:hover { background-color:rgba(255,255,255,0.2); }
+.hover\:border-teal-300:hover { border-color:#5eead4; }
+.hover\:text-rose-800:hover { color:#9f1239; }
+.hover\:text-slate-700:hover { color:#334155; }
+.hover\:underline:hover { text-decoration:underline; }
+@media (min-width:640px){
+  .sm\:block { display:block; }
+  .sm\:col-span-1 { grid-column:span 1 / span 1; }
+  .sm\:col-span-2 { grid-column:span 2 / span 2; }
+  .sm\:gap-2\.5 { gap:0.625rem; }
+  .sm\:grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .sm\:grid-cols-5 { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .sm\:inline { display:inline; }
+  .sm\:px-3 { padding-left:0.75rem;padding-right:0.75rem; }
+  .sm\:px-6 { padding-left:1.5rem;padding-right:1.5rem; }
+  .sm\:py-1\.5 { padding-top:0.375rem;padding-bottom:0.375rem; }
+  .sm\:text-base { font-size:1rem;line-height:1.5rem; }
+  .sm\:text-sm { font-size:0.875rem;line-height:1.25rem; }
+  .sm\:w-auto { width:auto; }
+}
+@media (min-width:1024px){
+  .lg\:border-r { border-right-width:1px;border-right-style:solid;border-right-color:#e2e8f0; }
+  .lg\:col-span-5 { grid-column:span 5 / span 5; }
+  .lg\:col-span-6 { grid-column:span 6 / span 6; }
+  .lg\:col-span-7 { grid-column:span 7 / span 7; }
+  .lg\:flex-row { flex-direction:row; }
+  .lg\:grid-cols-12 { grid-template-columns:repeat(12,minmax(0,1fr)); }
+  .lg\:items-center { align-items:center; }
+  .lg\:pr-3 { padding-right:0.75rem; }
+  .lg\:pt-0 { padding-top:0; }
+}
+</style>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -167,7 +483,16 @@
               <i data-lucide="user-cog" class="w-4 h-4 shrink-0"></i>
               <span>بيانات المصمم</span>
             </button>
-          </nav>
+                                        <button id="btn-nav-admin-communities" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-teal-800 hover:bg-teal-50">
+            <span>إدارة المجتمعات</span>
+          </button>
+<button id="btn-nav-targeted-notif" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-indigo-800 hover:bg-indigo-50">
+            <span>إشعارات موجّهة ذكية</span>
+          </button>
+          <button id="btn-nav-admin-json-backup" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-slate-700 hover:bg-slate-100">
+            <span>نسخة احتياطية JSON</span>
+          </button>
+        </nav>
         </div>
       </div>
     </div>
@@ -342,6 +667,7 @@
               <div class="flex items-center gap-1.5">
                 <button id="btn-auto-qa" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">توليد علمي من الملف</button>
                 <button id="btn-add-qa-item" type="button" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">+ إضافة يدوياً</button>
+                <button id="btn-import-csv-qa" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">+ استيراد CSV</button>
               </div>
             </div>
             <p class="text-[11px] text-slate-500">تُستخرج جميع الأسئلة والأجوبة (العملية والنظرية) <strong>حصرياً من داخل محتوى الملف المرفوع فقط لا غير</strong> دون أي معلومات خارجية.</p>
@@ -418,6 +744,18 @@
               <input id="code-count" type="number" min="1" max="50" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /><div class="flex gap-1 mt-1"><button type="button" data-batch-count="5" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-teal-100 text-[10px] font-black">5</button><button type="button" data-batch-count="10" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-teal-100 text-[10px] font-black">10</button><button type="button" data-batch-count="20" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-teal-100 text-[10px] font-black">20</button><button type="button" data-batch-count="50" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-teal-100 text-[10px] font-black">50</button></div>
             </div>
             <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">نوع الكود</label>
+              <select id="code-type-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-bold">
+                <option value="single">كود فردي (طالب واحد)</option>
+                <option value="friend">كود الصديق الوفي (طالبان)</option>
+                <option value="group">كود الشلّة (عدد مخصص)</option>
+              </select>
+            </div>
+            <div id="code-group-size-wrap" class="hidden">
+              <label class="block text-xs font-bold text-slate-700 mb-1">عدد أفراد الشلّة</label>
+              <input id="code-group-size" type="number" min="3" max="30" value="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+            </div>
+                        <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظة (اسم الطالب/المبلغ)</label>
               <input id="code-note" type="text" placeholder="مثال: أحمد - شام كاش" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
             </div>
@@ -571,7 +909,7 @@
             </tr>
           </thead>
           <tbody id="analytics-subjects-tbody" class="divide-y divide-slate-100">
-            <tr><td colspan="5" class="p-4 text-center text-slate-400">اضغط «تحديث الإحصائيات» لجلب البيانات.</td></tr>
+            <tr><td colspan="8" class="p-4 text-center text-slate-400">اضغط «تحديث الإحصائيات» لجلب البيانات.</td></tr>
           </tbody>
         </table>
       </div>
@@ -661,21 +999,38 @@
         </div>
       </div>
 
+      <div id="accounts-cat-filters" class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
+        <button type="button" data-acc-cat="all" class="acc-cat-btn px-3 py-1.5 rounded-full bg-teal-600 text-white border border-teal-600">الكل (<span id="acc-cnt-all">0</span>)</button>
+        <button type="button" data-acc-cat="single" class="acc-cat-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">فردية (<span id="acc-cnt-single">0</span>)</button>
+        <button type="button" data-acc-cat="friend" class="acc-cat-btn px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">الصديق الوفي (<span id="acc-cnt-friend">0</span>)</button>
+        <button type="button" data-acc-cat="group" class="acc-cat-btn px-3 py-1.5 rounded-full bg-purple-50 text-purple-800 border border-purple-200">الشلّة (<span id="acc-cnt-group">0</span>)</button>
+        <button type="button" data-acc-cat="suspicious" class="acc-cat-btn px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">مشبوهة (<span id="acc-cnt-suspicious">0</span>)</button>
+        <select id="accounts-year-filter" class="mr-auto px-2.5 py-1.5 rounded-full border border-slate-300 bg-white text-[11px] font-extrabold text-slate-700">
+          <option value="all">كل السنوات</option>
+          <option value="1">السنة 1</option>
+          <option value="2">السنة 2</option>
+          <option value="3">السنة 3</option>
+          <option value="4">السنة 4</option>
+        </select>
+      </div>
       <input id="accounts-search-input" type="text" placeholder="ابحث بالاسم الثلاثي أو رقم الهاتف..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs font-bold outline-none focus:border-teal-500" />
 
       <div class="overflow-x-auto border border-slate-200 rounded-2xl">
-        <table class="w-full min-w-[540px] text-xs text-right">
+        <table class="w-full min-w-[820px] text-xs text-right">
           <thead class="bg-slate-50 text-slate-600 font-extrabold border-b border-slate-200">
             <tr>
               <th class="px-2.5 py-2.5 whitespace-nowrap">#</th>
               <th class="px-2.5 py-2.5 whitespace-nowrap">الاسم الثلاثي</th>
               <th class="px-2.5 py-2.5 whitespace-nowrap">السنة</th>
               <th class="px-2.5 py-2.5 whitespace-nowrap">رقم الهاتف</th>
+              <th class="px-2.5 py-2.5 whitespace-nowrap">كلمة المرور</th>
+              <th class="px-2.5 py-2.5 whitespace-nowrap">التصنيف</th>
               <th class="px-2.5 py-2.5 whitespace-nowrap">آخر تحديث</th>
+              <th class="px-2.5 py-2.5 whitespace-nowrap">إجراءات</th>
             </tr>
           </thead>
           <tbody id="accounts-table-tbody" class="divide-y divide-slate-100">
-            <tr><td colspan="5" class="p-4 text-center text-slate-400">اضغط «تحديث ↻» لجلب الحسابات المسجلة.</td></tr>
+            <tr><td colspan="8" class="p-4 text-center text-slate-400">اضغط «تحديث ↻» لجلب الحسابات المسجلة.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1529,7 +1884,7 @@
         if (stFilter === 'disabled' && !isDis) return false;
         if (stFilter === 'expired' && (isDis || !isExpired)) return false;
         if (q) {
-          const hay = `${c.code || ''} ${c.note || ''} ${scopeLabel(c.scope)} ${c.usedByDevice || ''}`.toLowerCase();
+          const hay = `${c.code || ''} ${c.note || ''} ${scopeLabel(c.scope)} ${c.usedByDevice || ''} ${c.usedByName || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1559,11 +1914,12 @@
               <code class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 font-extrabold text-xs tracking-wider" dir="ltr">${codeStr}</code>
               <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${statusClass}">${statusText}</span>
               <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">${durationLabel(c.durationDays)}</span>
+              ${(c.codeType === 'friend' || c.codeType === 'group' || (Number(c.maxUses) > 1)) ? `<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200 text-[10px] font-extrabold">${c.codeType === 'friend' ? 'كود الصديق الوفي' : 'كود الشلّة'} (${Array.isArray(c.usedDevices) ? c.usedDevices.length : (c.used ? 1 : 0)}/${Number(c.maxUses) || (c.codeType === 'friend' ? 2 : 1)})</span>` : ''}
               ${remText ? `<span class="text-[10px] font-bold text-slate-600">(${remText})</span>` : ''}
               <span class="text-[11px] font-bold text-teal-700">${scopeLabel(c.scope)}</span>
             </div>
             <div class="text-[11px] text-slate-500 mt-1">
-              ${c.note ? `ملاحظة: ${c.note}` : 'بدون ملاحظة'} ${c.usedByDevice ? `• جهاز: ${c.usedByDevice}` : ''}
+              ${c.note ? `ملاحظة: ${c.note}` : 'بدون ملاحظة'} ${Array.isArray(c.usedNames) && c.usedNames.length ? `• المستخدمون: ${c.usedNames.join('، ')}` : (c.usedByName ? `• المستخدم: ${c.usedByName}` : '')} ${c.usedByDevice ? `• جهاز: ${c.usedByDevice}` : ''}
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
@@ -1949,7 +2305,9 @@
         while (state.codes.some(c => c.code === code)) {
           code = `NUR-${randPart()}-${randPart()}`;
         }
-        const record = { code, scope, durationDays, note, used: false, copied: false, usedByDevice: '', expiresAt: null, createdAt: Date.now() };
+        const codeType = document.getElementById('code-type-select')?.value || 'single';
+        const maxUses = codeType === 'friend' ? 2 : (codeType === 'group' ? Math.min(30, Math.max(3, Number(document.getElementById('code-group-size')?.value) || 4)) : 1);
+        const record = { code, scope, durationDays, note, codeType, maxUses, used: false, copied: false, usedByDevice: '', usedByName: '', usedByPhone: '', usedDevices: [], usedNames: [], usedPhones: [], usedAccounts: [], expiresAt: null, createdAt: Date.now() };
         state.codes.unshift(record);
         if (firestoreDb) {
           try { await firestoreDb.collection('activation_codes').doc(code).set(record); } catch (err) {}
@@ -2421,7 +2779,7 @@
     async function loadAdminAnalytics() {
       const tbody = document.getElementById('analytics-subjects-tbody');
       if (!firestoreDb) {
-        if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-500">لا يوجد اتصال بـ Firestore حالياً.</td></tr>';
+        if (tbody) tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-rose-500">لا يوجد اتصال بـ Firestore حالياً.</td></tr>';
         return;
       }
       try {
@@ -2439,7 +2797,7 @@
         document.getElementById('stat-an-subjects').textContent = String(rows.length);
         if (!tbody) return;
         if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">لا توجد بيانات استخدام مسجلة بعد.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-slate-400">لا توجد بيانات استخدام مسجلة بعد.</td></tr>';
           return;
         }
         tbody.innerHTML = rows.map(r => {
@@ -2453,7 +2811,7 @@
           </tr>`;
         }).join('');
       } catch (e) {
-        if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-500">تعذر جلب الإحصائيات، تحقق من قواعد Firestore.</td></tr>';
+        if (tbody) tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-rose-500">تعذر جلب الإحصائيات، تحقق من قواعد Firestore.</td></tr>';
       }
     }
 
@@ -3021,16 +3379,73 @@
     (function initAdminAccountsManager() {
       let cachedAccounts = [];
 
+      let activeAccCat = 'all';
+      function classifyAccounts(list) {
+        const phoneCounts = {};
+        list.forEach(x => {
+          const d = String(x.phone || '').replace(/\D/g, '');
+          if (d) phoneCounts[d] = (phoneCounts[d] || 0) + 1;
+        });
+        const codes = (typeof state !== 'undefined' && Array.isArray(state.codes)) ? state.codes : [];
+        return list.map(a => {
+          const dev = a.deviceId || a.id || '';
+          const pDig = String(a.phone || '').replace(/\D/g, '');
+          const normN = (v) => String(v || '').trim().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ');
+          const matchedCode = codes.find(c => {
+            if (Array.isArray(c.usedDevices) && c.usedDevices.includes(dev)) return true;
+            if (c.usedByDevice && c.usedByDevice === dev) return true;
+            if (Array.isArray(c.usedNames) && a.fullName && c.usedNames.some(n => normN(n) === normN(a.fullName))) return true;
+            return false;
+          });
+          const maxU = matchedCode ? (Number(matchedCode.maxUses) || (matchedCode.codeType === 'friend' ? 2 : 1)) : 1;
+          const isGroup = matchedCode && (matchedCode.codeType === 'group' || maxU >= 3);
+          const isFriend = matchedCode && (matchedCode.codeType === 'friend' || maxU === 2);
+          const badName = !a.fullName || !/^[\u0621-\u064A\u0671\s]+$/.test(String(a.fullName).trim()) || String(a.fullName).trim().split(/\s+/).length < 3;
+          const isSuspicious = Boolean(a.banned) || (pDig && phoneCounts[pDig] > 1) || badName;
+          let cat = 'single';
+          let badge = '<span class="inline-flex px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-bold whitespace-nowrap">فردي</span>';
+          if (isSuspicious) {
+            cat = 'suspicious';
+            badge = '<span class="inline-flex px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 text-[10px] font-extrabold whitespace-nowrap">مشبوه ⚠</span>';
+          } else if (isGroup) {
+            cat = 'group';
+            badge = '<span class="inline-flex px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200 text-[10px] font-extrabold whitespace-nowrap">الشلّة</span>';
+          } else if (isFriend) {
+            cat = 'friend';
+            badge = '<span class="inline-flex px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold whitespace-nowrap">الصديق الوفي</span>';
+          }
+          return { ...a, _cat: cat, _badge: badge, _devId: dev, _isGroup: Boolean(isGroup), _isFriend: Boolean(isFriend), _isSuspicious: Boolean(isSuspicious) };
+        });
+      }
+
       function renderAccountsTable() {
         const tbody = document.getElementById('accounts-table-tbody');
         const q = (document.getElementById('accounts-search-input')?.value || '').trim().toLowerCase();
-        const filtered = cachedAccounts.filter(a => {
-          if (!q) return true;
-          return (a.fullName || '').toLowerCase().includes(q) || (a.phone || '').toLowerCase().includes(q);
+        const yrFilter = document.getElementById('accounts-year-filter')?.value || 'all';
+        const classified = classifyAccounts(cachedAccounts);
+
+        const setCnt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setCnt('acc-cnt-all', classified.length);
+        setCnt('acc-cnt-single', classified.filter(x => x._cat === 'single').length);
+        setCnt('acc-cnt-friend', classified.filter(x => x._isFriend).length);
+        setCnt('acc-cnt-group', classified.filter(x => x._isGroup).length);
+        setCnt('acc-cnt-suspicious', classified.filter(x => x._isSuspicious).length);
+
+        const filtered = classified.filter(a => {
+          if (yrFilter !== 'all' && String(a.year || '') !== yrFilter) return false;
+          if (activeAccCat === 'single' && a._cat !== 'single') return false;
+          if (activeAccCat === 'friend' && !a._isFriend) return false;
+          if (activeAccCat === 'group' && !a._isGroup) return false;
+          if (activeAccCat === 'suspicious' && !a._isSuspicious) return false;
+          if (q) {
+            return (a.fullName || '').toLowerCase().includes(q) || (a.phone || '').toLowerCase().includes(q);
+          }
+          return true;
         });
+
         if (!tbody) return;
         if (!filtered.length) {
-          tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400 font-bold">لا توجد حسابات مطابقة.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-slate-400 font-bold">لا توجد حسابات مطابقة للتصنيف أو السنة المحددة.</td></tr>';
           return;
         }
         tbody.innerHTML = filtered.map((a, i) => {
@@ -3042,10 +3457,79 @@
             <td class="px-2.5 py-2.5 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(a.fullName || '—')}</td>
             <td class="px-2.5 py-2.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 font-bold whitespace-nowrap">السنة ${a.year || '-'}</span></td>
             <td class="px-2.5 py-2.5 font-mono font-bold text-indigo-700 whitespace-nowrap" dir="ltr"><a href="https://wa.me/${waPhone}" target="_blank" rel="noopener" class="hover:underline">${escapeHtml(a.phone || '—')}</a></td>
+            <td class="px-2.5 py-2.5 whitespace-nowrap">
+              ${a.password ? `<div class="inline-flex items-center gap-1" dir="ltr">
+                <span data-pwd-val="${escapeHtml(a.password)}" class="adm-pwd-cell font-mono font-bold text-slate-700 text-[11px]">••••••</span>
+                <button type="button" class="btn-adm-toggle-pwd px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">إظهار</button>
+                <button type="button" data-copy-pwd="${escapeHtml(a.password)}" class="btn-adm-copy-pwd px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-[10px] font-bold text-teal-800">نسخ</button>
+              </div>` : '<span class="text-slate-400 text-[10px]">—</span>'}
+            </td>
+            <td class="px-2.5 py-2.5 whitespace-nowrap">${a._badge}</td>
             <td class="px-2.5 py-2.5 text-slate-500 whitespace-nowrap">${escapeHtml(dt)}</td>
+            <td class="px-2.5 py-2.5 whitespace-nowrap">
+              <button type="button" data-del-acc-dev="${escapeHtml(a._devId)}" data-del-acc-name="${escapeHtml(a.fullName || 'الطالب')}" class="btn-adm-delete-acc px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold">مسح الحساب</button>
+            </td>
           </tr>`;
         }).join('');
       }
+
+      document.addEventListener('click', async (e) => {
+        const catBtn = e.target.closest?.('.acc-cat-btn');
+        if (catBtn) {
+          activeAccCat = catBtn.getAttribute('data-acc-cat') || 'all';
+          document.querySelectorAll('.acc-cat-btn').forEach(b => {
+            b.style.outline = b === catBtn ? '2px solid #0f766e' : 'none';
+          });
+          renderAccountsTable();
+          return;
+        }
+        const delBtn = e.target.closest?.('.btn-adm-delete-acc');
+        if (delBtn) {
+          const dev = (delBtn.getAttribute('data-del-acc-dev') || '').trim();
+          const nm = delBtn.getAttribute('data-del-acc-name') || 'الطالب';
+          if (!dev) {
+            if (typeof showToast === 'function') showToast('تعذر تحديد معرّف هذا الحساب — اضغط «تحديث ↻» ثم أعد المحاولة.');
+            return;
+          }
+          // Safe 2-tap confirmation (works even in WebViews that block native confirm())
+          if (delBtn.getAttribute('data-armed') !== '1') {
+            delBtn.setAttribute('data-armed', '1');
+            delBtn.textContent = 'تأكيد المسح؟';
+            delBtn.className = 'btn-adm-delete-acc px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold';
+            clearTimeout(delBtn._armTimer);
+            delBtn._armTimer = setTimeout(() => {
+              if (delBtn.isConnected) {
+                delBtn.removeAttribute('data-armed');
+                delBtn.textContent = 'مسح الحساب';
+                delBtn.className = 'btn-adm-delete-acc px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold';
+              }
+            }, 4000);
+            return;
+          }
+          clearTimeout(delBtn._armTimer);
+          delBtn.removeAttribute('data-armed');
+          delBtn.disabled = true;
+          delBtn.textContent = 'جارٍ المسح...';
+          try {
+            if (firestoreDb) {
+              await firestoreDb.collection('student_profiles').doc(dev).set({ deleted: true, deletedAt: Date.now() }, { merge: true }).catch(() => {});
+              await firestoreDb.collection('student_profiles').doc(dev).delete();
+              await firestoreDb.collection('account_deletion_requests').doc(dev).delete().catch(() => {});
+            }
+            if (window.logAdminAudit) window.logAdminAudit('مسح حساب مباشر', nm);
+            cachedAccounts = cachedAccounts.filter(x => (x.deviceId || x.id || '') !== dev);
+            renderAccountsTable();
+            if (typeof showToast === 'function') showToast(`تم مسح حساب «${nm}» وإخراجه من التطبيق فوراً ✓`);
+          } catch (err) {
+            alert('تعذر مسح الحساب: ' + (err.code || err.message || 'خطأ في الاتصال'));
+            delBtn.disabled = false;
+            delBtn.textContent = 'مسح الحساب';
+          }
+        }
+      });
+      document.addEventListener('change', (e) => {
+        if (e.target && e.target.id === 'accounts-year-filter') renderAccountsTable();
+      });
 
       async function loadRegisteredAccounts() {
         const btn = document.getElementById('btn-refresh-accounts');
@@ -3066,13 +3550,13 @@
       async function _loadRegisteredAccountsInner() {
         const tbody = document.getElementById('accounts-table-tbody');
         if (!firestoreDb) {
-          if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-500 font-bold">لا يوجد اتصال بـ Firestore حالياً.</td></tr>';
+          if (tbody) tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-rose-500 font-bold">لا يوجد اتصال بـ Firestore حالياً.</td></tr>';
           return;
         }
         try {
           const snap = await firestoreDb.collection('student_profiles').get();
           const rows = [];
-          snap.forEach(doc => rows.push(doc.data() || {}));
+          snap.forEach(doc => { const dd = doc.data() || {}; rows.push({ ...dd, id: doc.id, deviceId: dd.deviceId || doc.id }); });
           rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
           cachedAccounts = rows;
 
@@ -3090,7 +3574,7 @@
           renderAccountsTable();
         } catch (err) {
           const code = (err && err.code) ? ` (${err.code})` : '';
-          if (tbody) tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-rose-500 font-bold">تعذر جلب الحسابات${code}.</td></tr>`;
+          if (tbody) tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-rose-500 font-bold">تعذر جلب الحسابات${code}.</td></tr>`;
         }
       }
 
@@ -3316,7 +3800,7 @@
           const usedAt = code && code.usedAt ? new Date(code.usedAt).toLocaleDateString('ar-SY') : '';
           const expAt = code && code.expiresAt ? new Date(code.expiresAt).toLocaleDateString('ar-SY') : '';
           const rem = code && code.expiresAt ? Math.max(0, Math.ceil((code.expiresAt - now) / 86400000)) : '';
-          rows.push([a.fullName || '', a.year || '', a.phone || '', a.banned ? 'محظور' : 'نشط', code ? code.id : '', usedAt, expAt, rem]);
+          rows.push([a.fullName || '', a.year || '', a.phone || '', a.password || '', a.banned ? 'محظور' : 'نشط', code ? code.id : '', usedAt, expAt, rem]);
         });
         if (rows.length <= 1) {
           alert('لا توجد حسابات مسجلة لتصديرها حالياً.');
@@ -3501,7 +3985,7 @@
         if (!confirm(`فك ربط الكود ${codeId} عن الجهاز الحالي؟`)) return;
         b.disabled = true;
         try {
-          await firestoreDb.collection('activation_codes').doc(codeId).update({ used: false, usedByDevice: null });
+          await firestoreDb.collection('activation_codes').doc(codeId).update({ used: false, usedByDevice: null, usedByName: null, usedByPhone: null, usedDevices: [], usedNames: [], usedPhones: [], usedAccounts: [] });
           if (window.logAdminAudit) window.logAdminAudit('فك ربط جهاز', codeId);
           await refreshAccountControls();
           alert(`تم فك ربط الكود ${codeId} بنجاح ✓`);
@@ -3673,6 +4157,7 @@
         const name = (req && req.fullName) || 'هذا الطالب';
         if (!confirm(`تأكيد نهائي: حذف حساب "${name}" من مكتبة الطلبة؟`)) return;
         try {
+          await firestoreDb.collection('student_profiles').doc(dev).set({ deleted: true, deletedAt: Date.now() }, { merge: true }).catch(() => {});
           await firestoreDb.collection('student_profiles').doc(dev).delete();
           await firestoreDb.collection('account_deletion_requests').doc(dev).delete();
           unlockedDeleteDevices.delete(dev);
@@ -4009,6 +4494,491 @@
       // 3. Close modals on direct backdrop click
       if (t.id && (t.id === 'cloud-backups-modal' || t.id === 'edit-code-modal' || t.id === 'csv-export-fallback-modal')) {
         t.classList.add('hidden');
+      }
+    });
+  })();
+  </script>
+
+
+  <!-- Admin V7: Bulk CSV Question Import Modal -->
+  <div id="admin-csv-import-modal" class="hidden fixed inset-0 z-[95] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-xl w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-black text-slate-900">استيراد أسئلة دفعة واحدة (CSV)</h3>
+        <button id="btn-close-csv-import" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">إغلاق</button>
+      </div>
+      <p class="text-[11px] text-slate-600 leading-relaxed">
+        أضف سطراً لكل سؤال اختيار متعدد بالصيغة:<br/>
+        <code class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px]" dir="ltr">السؤال,خيار1,خيار2,خيار3,خيار4,رقم_الصحيح(1-4)</code>
+      </p>
+      <input id="csv-qa-file-input" type="file" accept=".csv,.txt" class="w-full text-xs border border-slate-200 rounded-xl p-2 bg-slate-50" />
+      <textarea id="csv-qa-textarea" rows="6" placeholder="ما هو المعدل الطبيعي للنبض عند البالغ؟,40-50,60-100,110-140,150-180,2" class="w-full text-xs border border-slate-300 rounded-xl p-2.5 bg-white"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btn-run-csv-import" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">استيراد إلى المادة الحالية</button>
+      </div>
+    </div>
+  </div>
+  <script id="admin-v7-enhancements">
+  (function(){
+    function parseCsvLine(line) {
+      const sep = line.includes(';') && !line.includes(',') ? ';' : ',';
+      const out = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { inQ = !inQ; continue; }
+        if (ch === sep && !inQ) { out.push(cur.trim()); cur = ''; continue; }
+        cur += ch;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#btn-import-csv-qa')) {
+        document.getElementById('admin-csv-import-modal')?.classList.remove('hidden');
+      } else if (e.target.closest('#btn-close-csv-import')) {
+        document.getElementById('admin-csv-import-modal')?.classList.add('hidden');
+      } else if (e.target.closest('#btn-run-csv-import')) {
+        const txt = (document.getElementById('csv-qa-textarea')?.value || '').trim();
+        if (!txt) return;
+        const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let added = 0;
+        if (typeof state !== 'undefined' && Array.isArray(state.draftQA)) {
+          lines.forEach(line => {
+            const cols = parseCsvLine(line);
+            if (cols.length < 5) return;
+            const q = cols[0];
+            const opts = cols.slice(1, 5);
+            const rawIdx = parseInt(cols[5] || '1', 10);
+            const correctIndex = (rawIdx >= 1 && rawIdx <= 4) ? rawIdx - 1 : 0;
+            if (!q || opts.some(o => !o)) return;
+            state.draftQA.push({ question: q, options: opts, correctIndex, page: 1 });
+            added++;
+          });
+          if (typeof renderDraftQA === 'function') renderDraftQA();
+          document.getElementById('admin-csv-import-modal')?.classList.add('hidden');
+          document.getElementById('csv-qa-textarea').value = '';
+          if (typeof showToast === 'function') showToast(`تم استيراد ${added} سؤال بنجاح ✓`);
+        }
+      }
+    });
+    document.getElementById('csv-qa-file-input')?.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const ta = document.getElementById('csv-qa-textarea');
+        if (ta) ta.value = String(r.result || '');
+      };
+      r.readAsText(f, 'utf-8');
+    });
+  })();
+  </script>
+
+
+  <script id="offline-lucide-fallback">
+  (function(){
+    const P = {
+      'bell': '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+      'bell-ring': '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M2 8c0-2.2.7-4.3 2-6M22 8a10 10 0 0 0-2-6"/>',
+      'more-vertical': '<circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>',
+      'book-open': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+      'book-open-check': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+      'book-marked': '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      'key-round': '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3"/>',
+      'lock': '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      'unlock': '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+      'shield-check': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+      'shield-lock': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2"/>',
+      'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+      'moon': '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+      'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>',
+      'user-round': '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/>',
+      'user-cog': '<circle cx="9" cy="8" r="4"/><path d="M17 21a8 8 0 1 0-14 0"/><circle cx="19" cy="11" r="2"/>',
+      'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/>',
+      'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+      'download-cloud': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+      'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+      'upload-cloud': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+      'cloud-upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+      'clipboard-check': '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+      'check-circle-2': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+      'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+      'award': '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+      'bar-chart-3': '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+      'trending-up': '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+      'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      'calculator': '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/>',
+      'file-text': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+      'file-question': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9.5 10a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5"/>',
+      'folder-open': '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+      'flame': '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+      'flask-conical': '<path d="M10 2v7.31L4.6 18.6A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.4L14 9.31V2"/><path d="M8.5 2h7"/>',
+      'graduation-cap': '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+      'list-checks': '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+      'megaphone': '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+      'message-circle': '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+      'message-square-plus': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/>',
+      'message-square-warning': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="7" x2="12" y2="11"/><line x1="12" y1="14" x2="12.01" y2="14"/>',
+      'notebook-pen': '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      'pencil': '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+      'plus-circle': '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
+      'save': '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/>',
+      'send': '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+      'sparkles': '<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
+      'stethoscope': '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
+      'syringe': '<path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2 2 0 0 1-2.8 0l-1.2-1.2a2 2 0 0 1 0-2.8L15 5M2 22l3-3"/>',
+      'trash-2': '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',
+      'volume-2': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+      'zap': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      'flag': '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+      'layers': '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      'brain': '<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>',
+      'chevron-left': '<polyline points="15 18 9 12 15 6"/>',
+      'external-link': '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+      'eye': '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+      'mail': '<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/>',
+      'phone': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>',
+      'printer': '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+      'inbox': '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+      'id-card': '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="18" y2="14"/>',
+      'wallet': '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>',
+      'bookmark': '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+      'bookmark-check': '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+      'briefcase-medical': '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M12 11v6M9 14h6"/>',
+      'building-2': '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01"/>',
+      'help-circle': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+      'image-plus': '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>'
+    };
+    function renderOfflineLucide() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') return;
+      document.querySelectorAll('i[data-lucide]').forEach(el => {
+        const name = el.getAttribute('data-lucide') || '';
+        const body = P[name] || '<circle cx="12" cy="12" r="7"/>';
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('class', el.getAttribute('class') || 'w-4 h-4');
+        svg.style.width = svg.style.width || '1em';
+        svg.style.height = svg.style.height || '1em';
+        svg.innerHTML = body;
+        el.replaceWith(svg);
+      });
+    }
+    window.renderOfflineLucideFallback = renderOfflineLucide;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(renderOfflineLucide, 600));
+    } else {
+      setTimeout(renderOfflineLucide, 600);
+    }
+    window.addEventListener('click', () => setTimeout(renderOfflineLucide, 120));
+  })();
+  </script>
+
+  <!-- Admin V9: Targeted Notifications Modal -->
+  <div id="admin-targeted-notif-modal" class="hidden fixed inset-0 z-[105] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-black text-slate-900">إشعارات موجّهة حسب حالة الاشتراك</h3>
+        <button id="btn-close-targeted-notif" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">إغلاق</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+          <div id="tgt-expiring-count" class="text-lg font-black text-amber-800">0</div>
+          <div class="text-[11px] font-bold text-amber-700">تنتهي خلال 3 أيام</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-center">
+          <div id="tgt-inactive-count" class="text-lg font-black text-rose-800">0</div>
+          <div class="text-[11px] font-bold text-rose-700">غير نشطين (+7 أيام)</div>
+        </div>
+      </div>
+      <select id="tgt-notif-group" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+        <option value="expiring">الطلبة الذين تنتهي صلاحيتهم خلال 3 أيام</option>
+        <option value="inactive">الطلبة غير النشطين منذ 7 أيام أو أكثر</option>
+      </select>
+      <input id="tgt-notif-title" type="text" placeholder="عنوان الإشعار" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+      <textarea id="tgt-notif-body" rows="3" placeholder="نص الرسالة الموجهة..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+      <button id="btn-send-targeted-notif" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">إرسال الإشعار للفئة المحددة</button>
+    </div>
+  </div>
+
+  <!-- Admin V9: Full JSON Backup / Restore Modal -->
+  <div id="admin-json-backup-modal" class="hidden fixed inset-0 z-[105] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-black text-slate-900">نسخة احتياطية كاملة (JSON)</h3>
+        <button id="btn-close-admin-json" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">إغلاق</button>
+      </div>
+      <p class="text-[11px] text-slate-500">صدّر كل المواد والأكواد والإعدادات في ملف JSON خارجي للطوارئ، أو استعدها في أي وقت.</p>
+      <button id="btn-export-admin-json" type="button" class="w-full py-2.5 rounded-xl bg-teal-600 text-white text-xs font-extrabold">تصدير نسخة احتياطية كاملة (JSON)</button>
+      <div class="border-t border-slate-200 pt-3 space-y-2">
+        <label class="text-xs font-bold text-slate-700 block">استيراد نسخة احتياطية سابقة (.json)</label>
+        <input id="admin-json-import-file" type="file" accept=".json,application/json" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-slate-50" />
+      </div>
+    </div>
+  </div>
+
+  <script id="admin-v9-features">
+  (function(){
+    let tgtExpiring = [], tgtInactive = [];
+    async function computeTargetedGroups() {
+      const now = Date.now();
+      tgtExpiring = []; tgtInactive = [];
+      try {
+        const codes = (typeof state !== 'undefined' && Array.isArray(state.codes)) ? state.codes : [];
+        codes.forEach(c => {
+          if (c.used && !c.disabled && c.usedByDevice && c.expiresAt) {
+            const diff = c.expiresAt - now;
+            if (diff > 0 && diff <= 3 * 86400000) tgtExpiring.push(c.usedByDevice);
+          }
+        });
+        tgtExpiring = Array.from(new Set(tgtExpiring));
+        if (typeof firestoreDb !== 'undefined' && firestoreDb) {
+          const snap = await firestoreDb.collection('student_profiles').get();
+          snap.forEach(doc => {
+            const d = doc.data() || {};
+            const last = d.updatedAt || d.createdAt || 0;
+            if (last && (now - last) >= 7 * 86400000) tgtInactive.push(doc.id);
+          });
+        }
+      } catch {}
+      const eEl = document.getElementById('tgt-expiring-count');
+      const iEl = document.getElementById('tgt-inactive-count');
+      if (eEl) eEl.textContent = tgtExpiring.length;
+      if (iEl) iEl.textContent = tgtInactive.length;
+    }
+
+    async function exportAdminJson() {
+      const payload = {
+        app: 'مكتبة الطلبة',
+        exportedAt: new Date().toISOString(),
+        subjects: (typeof state !== 'undefined' && state.subjects) || [],
+        codes: (typeof state !== 'undefined' && state.codes) || [],
+      };
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const fname = `nursing_admin_backup_${new Date().toISOString().slice(0,10)}.json`;
+      try {
+        const file = new File([jsonStr], fname, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: fname });
+          return;
+        }
+      } catch {}
+      try {
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (typeof showToast === 'function') showToast('تم تصدير النسخة الاحتياطية JSON ✓');
+      } catch {
+        alert('تعذر التنزيل التلقائي، جرّب من متصفح آخر.');
+      }
+    }
+
+    document.addEventListener('click', async (e) => {
+      const t = e.target;
+      if (t.closest('#btn-nav-targeted-notif')) {
+        document.getElementById('admin-nav-menu')?.classList.add('hidden');
+        document.getElementById('admin-targeted-notif-modal')?.classList.remove('hidden');
+        computeTargetedGroups();
+      } else if (t.closest('#btn-close-targeted-notif')) {
+        document.getElementById('admin-targeted-notif-modal')?.classList.add('hidden');
+      } else if (t.closest('#btn-send-targeted-notif')) {
+        const grp = document.getElementById('tgt-notif-group')?.value || 'expiring';
+        const title = (document.getElementById('tgt-notif-title')?.value || '').trim();
+        const body = (document.getElementById('tgt-notif-body')?.value || '').trim();
+        const targets = grp === 'expiring' ? tgtExpiring : tgtInactive;
+        if (!title || !body) { alert('يرجى كتابة العنوان ونص الرسالة.'); return; }
+        if (!targets.length) { alert('لا يوجد طلبة في هذه الفئة حالياً.'); return; }
+        try {
+          await firestoreDb.collection('app_notifications').add({
+            title, body, type: 'targeted', targetDeviceIds: targets, createdAt: Date.now()
+          });
+          if (window.logAdminAudit) window.logAdminAudit('إشعار موجّه', `${grp}: ${targets.length}`);
+          document.getElementById('admin-targeted-notif-modal')?.classList.add('hidden');
+          if (typeof showToast === 'function') showToast(`تم إرسال الإشعار لـ ${targets.length} طالب ✓`);
+        } catch (err) {
+          alert('تعذر الإرسال: ' + (err.code || err.message || 'خطأ'));
+        }
+      } else if (t.closest('#btn-nav-admin-json-backup')) {
+        document.getElementById('admin-nav-menu')?.classList.add('hidden');
+        document.getElementById('admin-json-backup-modal')?.classList.remove('hidden');
+      } else if (t.closest('#btn-close-admin-json')) {
+        document.getElementById('admin-json-backup-modal')?.classList.add('hidden');
+      } else if (t.closest('#btn-export-admin-json')) {
+        exportAdminJson();
+      }
+    });
+
+    document.getElementById('admin-json-import-file')?.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(String(r.result || '{}'));
+          if (typeof state !== 'undefined') {
+            if (Array.isArray(data.subjects)) state.subjects = data.subjects;
+            if (Array.isArray(data.codes)) state.codes = data.codes;
+            if (typeof saveState === 'function') saveState();
+            if (typeof renderAll === 'function') renderAll();
+          }
+          document.getElementById('admin-json-backup-modal')?.classList.add('hidden');
+          if (typeof showToast === 'function') showToast('تم استيراد النسخة الاحتياطية JSON ✓');
+        } catch {
+          alert('ملف JSON غير صالح.');
+        }
+      };
+      r.readAsText(f, 'utf-8');
+    });
+  })();
+  </script>
+
+
+  <script id="admin-v10-pwd-view">
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest('.btn-adm-toggle-pwd')) {
+      const btn = t.closest('.btn-adm-toggle-pwd');
+      const span = btn.parentElement?.querySelector('.adm-pwd-cell');
+      if (!span) return;
+      const shown = span.textContent !== '••••••';
+      span.textContent = shown ? '••••••' : (span.getAttribute('data-pwd-val') || '');
+      btn.textContent = shown ? 'إظهار' : 'إخفاء';
+    } else if (t.closest('.btn-adm-copy-pwd')) {
+      const btn = t.closest('.btn-adm-copy-pwd');
+      const val = btn.getAttribute('data-copy-pwd') || '';
+      if (!val) return;
+      try { navigator.clipboard.writeText(val); } catch {}
+      btn.textContent = '✓';
+      setTimeout(() => { btn.textContent = 'نسخ'; }, 1000);
+    }
+  });
+  </script>
+
+
+  <script id="admin-v11-shared-codes">
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'code-type-select') {
+      document.getElementById('code-group-size-wrap')?.classList.toggle('hidden', e.target.value !== 'group');
+    }
+  });
+  </script>
+
+
+  <!-- Admin V13: Communities Moderation Modal -->
+  <div id="admin-communities-modal" class="hidden fixed inset-0 z-[108] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-2xl w-full p-5 shadow-2xl max-h-[88vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-black text-slate-900">إدارة ومراقبة المجتمعات</h3>
+        <div class="flex items-center gap-2">
+          <button id="btn-adm-refresh-comms" type="button" class="px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold">تحديث ↻</button>
+          <button id="btn-close-adm-comms" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">إغلاق</button>
+        </div>
+      </div>
+      <div id="admin-comms-list" class="space-y-2 text-xs">
+        <p class="text-center text-slate-400 py-6 font-bold">اضغط «تحديث ↻» لعرض جميع المجتمعات.</p>
+      </div>
+      <div id="admin-comm-msgs-box" class="hidden border-t border-slate-200 pt-3 space-y-2 text-xs"></div>
+    </div>
+  </div>
+  <script id="admin-v13-communities">
+  (function(){
+    function esc(v) {
+      return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    async function loadAdminComms() {
+      const box = document.getElementById('admin-comms-list');
+      if (!box) return;
+      if (!firestoreDb) { box.innerHTML = '<p class="text-center text-rose-500 font-bold py-4">لا يوجد اتصال بـ Firestore.</p>'; return; }
+      box.innerHTML = '<p class="text-center text-slate-400 font-bold py-4">جارٍ التحميل...</p>';
+      try {
+        const snap = await firestoreDb.collection('communities').get();
+        const rows = [];
+        snap.forEach(d => rows.push({ id: d.id, ...(d.data() || {}) }));
+        rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (!rows.length) {
+          box.innerHTML = '<p class="text-center text-slate-400 font-bold py-6">لا توجد مجتمعات منشأة بعد.</p>';
+          return;
+        }
+        box.innerHTML = rows.map(c => `
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-slate-900">${esc(c.name || c.id)} <code class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px]" dir="ltr">${esc(c.id)}</code></div>
+              <div class="text-[11px] text-slate-500 mt-0.5">المنشئ: ${esc(c.creatorName || '—')} • الأعضاء: ${Array.isArray(c.members) ? c.members.length : 0}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-adm-view-comm="${esc(c.id)}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 text-[11px] font-bold">عرض الرسائل</button>
+              <button type="button" data-adm-del-comm="${esc(c.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold">حذف المجتمع</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        box.innerHTML = `<p class="text-center text-rose-600 font-bold py-4">تعذر الجلب: ${esc(err.code || err.message || '')}</p>`;
+      }
+    }
+    async function viewCommMessages(cid) {
+      const mBox = document.getElementById('admin-comm-msgs-box');
+      if (!mBox || !firestoreDb) return;
+      mBox.classList.remove('hidden');
+      mBox.innerHTML = '<p class="text-slate-400 font-bold">جارٍ جلب رسائل المجتمع...</p>';
+      try {
+        const snap = await firestoreDb.collection('communities').doc(cid).collection('messages').orderBy('createdAt', 'desc').limit(50).get();
+        const rows = [];
+        snap.forEach(d => rows.push({ id: d.id, ...(d.data() || {}) }));
+        if (!rows.length) {
+          mBox.innerHTML = `<div class="font-extrabold text-slate-700">رسائل ${esc(cid)}:</div><p class="text-slate-400">لا توجد رسائل.</p>`;
+          return;
+        }
+        mBox.innerHTML = `<div class="font-extrabold text-slate-800">رسائل المجتمع (${esc(cid)}):</div>` + rows.map(m => `
+          <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-2">
+            <div><span class="font-extrabold text-teal-800">${esc(m.senderName || 'طالب')}:</span> ${esc(m.text || '')}</div>
+            <button type="button" data-adm-del-cmsg="${esc(cid)}:${esc(m.id)}" class="px-2 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-bold shrink-0">حذف</button>
+          </div>
+        `).join('');
+      } catch {}
+    }
+
+    document.addEventListener('click', async (e) => {
+      const t = e.target;
+      if (t.closest('#btn-nav-admin-communities')) {
+        document.getElementById('admin-nav-menu')?.classList.add('hidden');
+        document.getElementById('admin-communities-modal')?.classList.remove('hidden');
+        loadAdminComms();
+      } else if (t.closest('#btn-close-adm-comms')) {
+        document.getElementById('admin-communities-modal')?.classList.add('hidden');
+      } else if (t.closest('#btn-adm-refresh-comms')) {
+        loadAdminComms();
+      } else if (t.closest('[data-adm-view-comm]')) {
+        viewCommMessages(t.closest('[data-adm-view-comm]').getAttribute('data-adm-view-comm'));
+      } else if (t.closest('[data-adm-del-comm]')) {
+        const b = t.closest('[data-adm-del-comm]');
+        const cid = b.getAttribute('data-adm-del-comm');
+        if (b.getAttribute('data-armed') !== '1') {
+          b.setAttribute('data-armed', '1'); b.textContent = 'تأكيد الحذف؟';
+          setTimeout(() => { if (b.isConnected) { b.removeAttribute('data-armed'); b.textContent = 'حذف المجتمع'; } }, 4000);
+          return;
+        }
+        try {
+          await firestoreDb.collection('communities').doc(cid).delete();
+          if (window.logAdminAudit) window.logAdminAudit('حذف مجتمع', cid);
+          loadAdminComms();
+          document.getElementById('admin-comm-msgs-box')?.classList.add('hidden');
+        } catch {}
+      } else if (t.closest('[data-adm-del-cmsg]')) {
+        const [cid, mid] = (t.closest('[data-adm-del-cmsg]').getAttribute('data-adm-del-cmsg') || '').split(':');
+        if (!cid || !mid) return;
+        try {
+          await firestoreDb.collection('communities').doc(cid).collection('messages').doc(mid).delete();
+          viewCommMessages(cid);
+        } catch {}
       }
     });
   })();
