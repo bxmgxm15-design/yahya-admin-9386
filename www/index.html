@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>مكتبة الطلبة</title>
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -366,6 +366,75 @@
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0d9488" />
+
+  <style id="v14-mobile-full-and-print">
+    @media (max-width: 640px) {
+      .fixed.inset-0:not(.hidden) {
+        padding: 0 !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+      }
+      .fixed.inset-0:not(.hidden) > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+      }
+    }
+    @media print {
+      body > *:not(#codes-print-sheet) { display: none !important; }
+      #codes-print-sheet { display: block !important; position: static !important; width: 100% !important; padding: 12px !important; background: #fff !important; }
+      #codes-print-sheet .no-print { display: none !important; }
+      #codes-print-sheet .print-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+      #codes-print-sheet .print-card { border: 1.5px dashed #0d9488; border-radius: 10px; padding: 10px; text-align: center; page-break-inside: avoid; }
+    }
+  </style>
+
+
+  <style id="v16-true-fullscreen">
+    html, body {
+      width: 100% !important;
+      min-height: 100dvh !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+    }
+    header {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    @media (max-width: 768px) {
+      main, main > div {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      main {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl {
+        max-width: 100% !important;
+      }
+      .fixed.inset-0:not(.hidden) {
+        padding: 0 !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+      }
+      .fixed.inset-0:not(.hidden) > div {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="instant-boot-splash" style="position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:Cairo,Tahoma,sans-serif;transition:opacity .25s ease;">
@@ -483,7 +552,13 @@
               <i data-lucide="user-cog" class="w-4 h-4 shrink-0"></i>
               <span>بيانات المصمم</span>
             </button>
-                                        <button id="btn-nav-admin-communities" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-teal-800 hover:bg-teal-50">
+                                        <button id="btn-nav-admin-cases" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-rose-800 hover:bg-rose-50">
+              <span>🩺</span><span>القصص السريرية (10,000)</span>
+            </button>
+            <button id="btn-nav-admin-tasks" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-teal-800 hover:bg-teal-50">
+              <span>✅</span><span>المهام اليومية والأسبوعية</span>
+            </button>
+            <button id="btn-nav-admin-communities" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-teal-800 hover:bg-teal-50">
             <span>إدارة المجتمعات</span>
           </button>
             <button id="btn-nav-admin-social" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-indigo-800 bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200/70">
@@ -625,19 +700,17 @@
             <input id="sub-file-input" type="file" accept=".pdf,.txt,.md" class="block w-full text-xs text-slate-600 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-teal-600 file:text-white hover:file:bg-teal-700 cursor-pointer" />
             <p id="file-parse-status" class="text-[11px] text-slate-600">يتم استخراج النص تلقائياً صفحةً بصفحة لتمكين ميزة «اسألني» برقم الصفحة.</p>
             <div class="mt-2 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-extrabold text-indigo-900">ملف ضخم عبر Firebase Storage (اختياري)</span>
-                <span id="storage-upload-status" class="text-[10px] font-bold text-indigo-700"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold text-indigo-900">رابط الملف عبر Google Drive (مجاني 100%)</span>
+                <span id="storage-upload-status" class="text-[10px] font-bold text-emerald-700"></span>
               </div>
+              <p class="text-[10px] text-indigo-800 leading-relaxed">1) ارفع الملف على Google Drive &nbsp;•&nbsp; 2) اجعل المشاركة <b>«أي شخص لديه الرابط — عارض»</b> &nbsp;•&nbsp; 3) الصق الرابط أدناه وسيُحوَّل تلقائياً إلى رابط مباشر للطلاب.</p>
               <div class="flex flex-wrap items-center gap-2">
-                <input id="sub-storage-file-input" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip,.png,.jpg,.jpeg" class="text-[11px] flex-1 min-w-[160px]" />
-                <button id="btn-upload-storage-file" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold">رفع إلى Storage</button>
-              </div>
-              <div id="storage-upload-progress-wrap" class="hidden w-full h-2 rounded-full bg-indigo-100 overflow-hidden">
-                <div id="storage-upload-progress" class="h-full bg-indigo-600 transition-all" style="width:0%"></div>
+                <input id="gdrive-raw-link" type="url" placeholder="الصق رابط مشاركة Google Drive هنا..." class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white text-[11px] flex-1 min-w-[180px]" dir="ltr" />
+                <button id="btn-convert-gdrive" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shrink-0">تحويل الرابط</button>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input id="sub-storage-url" type="url" placeholder="رابط الملف المباشر (يُملأ تلقائياً بعد الرفع)" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white text-[11px]" />
+                <input id="sub-storage-url" type="url" placeholder="الرابط المباشر للطلاب (يُملأ تلقائياً)" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white text-[11px]" dir="ltr" />
                 <input id="sub-storage-name" type="text" placeholder="اسم الملف الظاهر للطالب" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white text-[11px]" />
               </div>
             </div>
@@ -660,7 +733,8 @@
               </div>
               <button id="btn-auto-summary" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">إعادة التوليد العلمي</button>
             </div>
-            <p class="text-[11px] text-emerald-800">تم إلغاء الإدراج اليدوي للملخص. يقوم النظام بتحليل الصفحات واستخراج التعاريف، الأسباب، الأعراض، الرعاية التمريضية، والأرقام الهامة تلقائياً مع أرقام الصفحات.</p>
+            <p class="text-[11px] text-emerald-800">يمكنك كتابة الملخص يدوياً في الحقل أدناه أو استخدام زر «إعادة التوليد العلمي» لاستخراجه تلقائياً من الصفحات.</p>
+            <textarea id="manual-summary-input" rows="5" placeholder="اكتب الملخص الكتابي للمادة يدوياً هنا..." class="w-full rounded-xl border border-emerald-300 bg-white p-3 text-xs text-slate-800 leading-relaxed focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
             <div id="scientific-summary-preview" class="max-h-44 overflow-y-auto scrollbar-thin bg-white rounded-xl border border-emerald-200 p-3 text-xs text-slate-700 leading-relaxed whitespace-pre-line">ارفع ملف المادة أو أدخل الصفحات ليظهر الملخص العلمي المولّد تلقائياً هنا.</div>
           </div>
 
@@ -853,6 +927,17 @@
             <option value="expired">منتهي فقط</option>
           </select>
         </div>
+        <div id="codes-bulk-bar" class="mb-2.5 flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs">
+          <label class="flex items-center gap-2 font-extrabold text-slate-700 cursor-pointer select-none">
+            <input id="codes-select-all" type="checkbox" class="w-4 h-4 rounded accent-teal-600" />
+            <span>تحديد الكل (<span id="codes-selected-cnt">0</span>)</span>
+          </label>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-bulk-disable-codes" type="button" disabled class="px-2.5 py-1.5 rounded-lg bg-amber-500 disabled:bg-slate-300 text-white font-extrabold disabled:cursor-not-allowed">تعطيل المحدد</button>
+            <button id="btn-bulk-delete-codes" type="button" disabled class="px-2.5 py-1.5 rounded-lg bg-rose-600 disabled:bg-slate-300 text-white font-extrabold disabled:cursor-not-allowed">حذف المحدد</button>
+          </div>
+        </div>
+        <div id="codes-bulk-status" class="hidden mb-2 p-2.5 rounded-xl border text-xs font-extrabold"></div>
         <div id="admin-codes-list" class="space-y-2 max-h-[560px] overflow-y-auto scrollbar-thin pr-1"></div>
       </div>
     
@@ -1884,6 +1969,7 @@
       const q = (state.codesSearch || '').trim().toLowerCase();
       const stFilter = state.codesStatusFilter || 'all';
       const filteredCodes = state.codes.filter(c => {
+        if (c.archivedByAdmin) return false;
         const isExpired = c.expiresAt && nowTs > c.expiresAt;
         const isDis = Boolean(c.disabled);
         if (stFilter === 'available' && (isDis || c.used || isExpired)) return false;
@@ -1916,7 +2002,9 @@
           : '';
         return `
         <div class="p-3.5 rounded-xl border ${isDisabled ? 'border-rose-300 bg-rose-50/40' : 'border-slate-200 bg-slate-50/70'} flex flex-wrap items-center justify-between gap-2.5">
-          <div>
+          <div class="flex items-start gap-2.5">
+            <input type="checkbox" class="code-row-check mt-1 w-4 h-4 rounded accent-teal-600 shrink-0" data-code-select="${codeStr}" />
+            <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 font-extrabold text-xs tracking-wider" dir="ltr">${codeStr}</code>
               <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${statusClass}">${statusText}</span>
@@ -1929,7 +2017,8 @@
               ${c.note ? `ملاحظة: ${c.note}` : 'بدون ملاحظة'} ${Array.isArray(c.usedNames) && c.usedNames.length ? `• المستخدمون: ${c.usedNames.join('، ')}` : (c.usedByName ? `• المستخدم: ${c.usedByName}` : '')} ${c.usedByDevice ? `• جهاز: ${c.usedByDevice}` : ''}
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
+          </div>
+          <div class="code-row-actions flex flex-wrap items-center gap-1.5" data-code-row="${codeStr}">
             <button type="button" data-wa-code="${codeStr}" ${c.copied ? 'disabled' : ''} class="btn-wa-code px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${c.copied ? 'bg-slate-200 border-slate-300 text-slate-400 cursor-not-allowed opacity-70' : 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100'}" title="إرسال رسالة واتساب جاهزة بالكود">واتساب</button>
             <button type="button" data-copy-code="${codeStr}" ${c.copied ? 'disabled' : ''} class="btn-copy-code px-3 py-1.5 rounded-lg border text-xs font-bold transition ${
               c.copied
@@ -2718,8 +2807,13 @@
             if (statusEl) statusEl.textContent = `${pct}%`;
           },
           err => {
-            if (statusEl) statusEl.textContent = 'فشل الرفع (تحقق من قواعد Storage)';
-            if (typeof showToast === 'function') showToast('تعذر الرفع إلى Storage: تحقق من تفعيل Storage وقواعده');
+            const code = (err && err.code) ? err.code : 'unknown';
+            let hint = 'تحقق من تفعيل Firebase Storage ونشر قواعده (allow read, write: if true;)';
+            if (code.includes('unauthorized')) hint = 'صلاحية Storage مرفوضة — افتح Storage → Rules وانشر قواعد القراءة/الكتابة';
+            else if (code.includes('bucket-not-found')) hint = 'لم يتم إنشاء Storage Bucket في مشروع nurs study بعد';
+            else if (code.includes('retry-limit')) hint = 'انتهت مهلة الرفع — تحقق من سرعة الإنترنت أو حجم الملف';
+            if (statusEl) statusEl.textContent = `فشل الرفع (${code}): ${hint}`;
+            if (typeof showToast === 'function') showToast(`فشل الرفع إلى Storage (${code})`);
           },
           async () => {
             const url = await task.snapshot.ref.getDownloadURL();
@@ -3240,11 +3334,38 @@
           <button onclick="window.print()" style="padding:8px 18px;background:#0d9488;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer">طباعة / حفظ كـ PDF (${avail.length} كرت)</button>
         </div>
         <h2>كروت تفعيل تطبيق مكتبتي (${avail.length} كود متاح)</h2>
-        <div class="grid">${cardsHtml}</div>
-        </body></html>`;
-      const w = window.open('', '_blank');
-      if (w) { w.document.write(docHtml); w.document.close(); }
-      else if (typeof showToast === 'function') showToast('يرجى السماح بالنوافذ المنبثقة لطباعة الكروت');
+        <div class="grid">${cardsHtml}</div></body></html>`;
+      let sheet = document.getElementById('codes-print-sheet');
+      if (!sheet) {
+        sheet = document.createElement('div');
+        sheet.id = 'codes-print-sheet';
+        sheet.className = 'fixed inset-0 z-[9999] bg-white overflow-y-auto p-4';
+        document.body.appendChild(sheet);
+      }
+      sheet.classList.remove('hidden');
+      sheet.innerHTML = `
+        <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200 sticky top-0 bg-white">
+          <h3 class="font-black text-slate-900 text-sm">معاينة طباعة / PDF (${avail.length} كود متاح)</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-sheet-do-print" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs font-extrabold">طباعة / حفظ كـ PDF</button>
+            <button type="button" id="btn-sheet-download-html" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">تنزيل ملف للطباعة</button>
+            <button type="button" id="btn-sheet-close" class="px-3.5 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-extrabold">إغلاق</button>
+          </div>
+        </div>
+        <div class="print-grid grid grid-cols-1 sm:grid-cols-2 gap-3">${cardsHtml.replace(/class="card"/g, 'class="print-card card"')}</div>
+      `;
+      document.getElementById('btn-sheet-close')?.addEventListener('click', () => sheet.classList.add('hidden'));
+      document.getElementById('btn-sheet-do-print')?.addEventListener('click', () => { try { window.print(); } catch { showToast('استخدم زر «تنزيل ملف للطباعة» على هذا الجهاز'); } });
+      document.getElementById('btn-sheet-download-html')?.addEventListener('click', () => {
+        try {
+          const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `codes_cards_${avail.length}.html`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+        } catch { if (typeof showToast === 'function') showToast('تعذر تنزيل الملف'); }
+      });
     });
 
   
@@ -4591,8 +4712,11 @@
         const dev = b.getAttribute('data-toggle-verify');
         const val = b.getAttribute('data-ver-val') === '1';
         const nm = b.getAttribute('data-ver-name') || dev;
-        await firestoreDb.collection('student_profiles').doc(dev).set({ verified: val }, { merge: true });
+        b.disabled = true;
+        b.textContent = val ? 'تم التوثيق ✓' : 'جارٍ الإلغاء...';
+        await firestoreDb.collection('student_profiles').doc(dev).set({ verified: val, verifiedAt: val ? Date.now() : null }, { merge: true });
         window.logAdminAudit(val ? 'توثيق حساب' : 'إلغاء توثيق', nm);
+        if (typeof showToast === 'function') showToast(val ? `تم توثيق حساب «${nm}» لحظياً ✓` : `تم إلغاء توثيق حساب «${nm}»`);
         renderVerifyAndDupPanel();
 
       } else if (t.closest('[data-exec-del-account]')) {
@@ -5480,6 +5604,711 @@
           switchTab('chats');
           loadChats();
         } catch { setSt('تعذر حذف المحادثة.', true); }
+      }
+    });
+  })();
+  </script>
+
+
+<script id="admin-v14-fixes">
+  (function(){
+    // Fast global [data-close-modal] handler (fixes #admin-social-modal close button instantly)
+    document.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-close-modal]') : null;
+      if (!btn) return;
+      const mid = btn.getAttribute('data-close-modal');
+      if (mid) {
+        const el = document.getElementById(mid);
+        if (el) el.classList.add('hidden');
+      }
+    }, true);
+
+    // Back button returns to main screen (browser + Android Capacitor)
+    function closeTopModalOrHome() {
+      const openModals = Array.from(document.querySelectorAll('.fixed.inset-0')).filter(el => !el.classList.contains('hidden') && el.id && !el.id.includes('pin'));
+      if (openModals.length) {
+        const top = openModals[openModals.length - 1];
+        top.classList.add('hidden');
+        return true;
+      }
+      const navMenu = document.getElementById('admin-nav-menu');
+      if (navMenu && !navMenu.classList.contains('hidden')) {
+        navMenu.classList.add('hidden');
+        return true;
+      }
+      const mainTab = document.getElementById('tab-admin-subjects');
+      if (mainTab) { mainTab.click(); return true; }
+      return false;
+    }
+    try {
+      history.pushState({ appHome: true }, '');
+      window.addEventListener('popstate', () => {
+        if (closeTopModalOrHome()) {
+          try { history.pushState({ appHome: true }, ''); } catch {}
+        }
+      });
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+        window.Capacitor.Plugins.App.addListener('backButton', () => {
+          closeTopModalOrHome();
+        });
+      }
+    } catch {}
+
+    // Manual summary sync with #scientific-summary-preview & state
+    const manualSumEl = document.getElementById('manual-summary-input');
+    const sumPrevEl = document.getElementById('scientific-summary-preview');
+    if (manualSumEl) {
+      manualSumEl.addEventListener('input', () => {
+        const val = manualSumEl.value.trim();
+        if (sumPrevEl && val) sumPrevEl.textContent = val;
+        try { if (typeof state !== 'undefined') state.manualSummaryOverride = val; } catch {}
+      });
+    }
+
+    // (14) Mutual button lock inside a code row when clicking any action button
+    document.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('.code-row-actions button') : null;
+      if (!btn || btn.disabled) return;
+      const row = btn.closest('.code-row-actions');
+      if (!row) return;
+      // Disable all other buttons in the same row right after click
+      setTimeout(() => {
+        row.querySelectorAll('button').forEach(b => {
+          if (b !== btn) {
+            b.disabled = true;
+            b.classList.add('opacity-50', 'cursor-not-allowed', 'bg-slate-200', 'text-slate-400', 'border-slate-300');
+          }
+        });
+        // If it's a copy/wa share action, lock sharing buttons persistently
+        if (btn.matches('[data-wa-code], [data-copy-code]')) {
+          btn.disabled = true;
+          btn.classList.add('opacity-60', 'cursor-not-allowed');
+        }
+      }, 30);
+    });
+
+    // (15) Bulk selection & bulk disable/delete codes
+    function getSelectedCodes() {
+      return Array.from(document.querySelectorAll('.code-row-check:checked')).map(cb => cb.getAttribute('data-code-select')).filter(Boolean);
+    }
+    function updateBulkBar() {
+      const sel = getSelectedCodes();
+      const cnt = document.getElementById('codes-selected-cnt');
+      const bDis = document.getElementById('btn-bulk-disable-codes');
+      const bDel = document.getElementById('btn-bulk-delete-codes');
+      if (cnt) cnt.textContent = sel.length;
+      if (bDis) bDis.disabled = sel.length === 0;
+      if (bDel) bDel.disabled = sel.length === 0;
+    }
+    function setBulkStatus(msg, isErr) {
+      const el = document.getElementById('codes-bulk-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'mb-2 p-2.5 rounded-xl border text-xs font-extrabold ' + (isErr ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-800');
+      el.classList.remove('hidden');
+    }
+    document.addEventListener('change', (e) => {
+      if (e.target && e.target.id === 'codes-select-all') {
+        const checked = e.target.checked;
+        document.querySelectorAll('.code-row-check').forEach(cb => { cb.checked = checked; });
+        updateBulkBar();
+      } else if (e.target && e.target.classList && e.target.classList.contains('code-row-check')) {
+        updateBulkBar();
+      }
+    });
+    document.addEventListener('click', async (e) => {
+      const bDis = e.target && e.target.closest ? e.target.closest('#btn-bulk-disable-codes') : null;
+      const bDel = e.target && e.target.closest ? e.target.closest('#btn-bulk-delete-codes') : null;
+      if (!bDis && !bDel) return;
+      const sel = getSelectedCodes();
+      if (!sel.length) return;
+      const btn = bDis || bDel;
+      if (btn.getAttribute('data-armed') !== '1') {
+        btn.setAttribute('data-armed', '1');
+        btn.textContent = bDis ? `تأكيد تعطيل (${sel.length})؟` : `تأكيد حذف (${sel.length})؟`;
+        setTimeout(() => {
+          if (btn.isConnected) {
+            btn.removeAttribute('data-armed');
+            btn.textContent = bDis ? 'تعطيل المحدد' : 'حذف المحدد';
+          }
+        }, 4000);
+        return;
+      }
+      btn.removeAttribute('data-armed');
+      btn.textContent = bDis ? 'تعطيل المحدد' : 'حذف المحدد';
+      btn.disabled = true;
+
+      let archivedFallback = 0;
+      let done = 0;
+      for (const code of sel) {
+        try {
+          if (bDis) {
+            if (typeof firestoreDb !== 'undefined' && firestoreDb) {
+              await firestoreDb.collection('activation_codes').doc(code).update({ disabled: true, disabledAt: Date.now(), disabledReason: 'bulk_disabled' });
+            }
+            const cObj = (typeof state !== 'undefined' && Array.isArray(state.codes)) ? state.codes.find(x => (x.code || x.docId) === code) : null;
+            if (cObj) cObj.disabled = true;
+            done++;
+          } else {
+            let hardDeleted = false;
+            if (typeof firestoreDb !== 'undefined' && firestoreDb) {
+              try {
+                await firestoreDb.collection('activation_codes').doc(code).delete();
+                hardDeleted = true;
+              } catch {
+                await firestoreDb.collection('activation_codes').doc(code).update({ disabled: true, archivedByAdmin: true, archivedAt: Date.now() });
+                archivedFallback++;
+              }
+            }
+            if (typeof state !== 'undefined' && Array.isArray(state.codes)) {
+              if (hardDeleted) state.codes = state.codes.filter(x => (x.code || x.docId) !== code);
+              else {
+                const cObj = state.codes.find(x => (x.code || x.docId) === code);
+                if (cObj) { cObj.disabled = true; cObj.archivedByAdmin = true; }
+              }
+            }
+            done++;
+          }
+        } catch {}
+      }
+      try { if (typeof renderCodesList === 'function') renderCodesList(); } catch {}
+      updateBulkBar();
+      const sa = document.getElementById('codes-select-all'); if (sa) sa.checked = false;
+      if (bDis) setBulkStatus(`تم تعطيل ${done} كود بنجاح ✓`, false);
+      else if (archivedFallback > 0) setBulkStatus(`تم تعطيل وإخفاء ${done} كود بنجاح (ملاحظة: قواعد Firestore تمنع الحذف النهائي لـ activation_codes).`, false);
+      else setBulkStatus(`تم حذف ${done} كود بنجاح ✓`, false);
+    });
+  })();
+  </script>
+
+  <script id="admin-gdrive-helper">
+  (function(){
+    function extractDriveId(raw) {
+      const s = String(raw || '').trim();
+      let m = s.match(/\/file\/d\/([a-zA-Z0-9_-]{15,})/);
+      if (m) return m[1];
+      m = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+      if (m) return m[1];
+      m = s.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+      if (m) return m[1];
+      return '';
+    }
+    function convertLink() {
+      const rawEl = document.getElementById('gdrive-raw-link');
+      const urlEl = document.getElementById('sub-storage-url');
+      const stEl = document.getElementById('storage-upload-status');
+      const raw = (rawEl?.value || '').trim();
+      if (!raw) {
+        if (stEl) { stEl.textContent = 'الصق رابط Google Drive أولاً.'; stEl.className = 'text-[10px] font-bold text-rose-600'; }
+        return;
+      }
+      const id = extractDriveId(raw);
+      if (id) {
+        const direct = `https://drive.google.com/uc?export=download&id=${id}`;
+        if (urlEl) urlEl.value = direct;
+        if (stEl) { stEl.textContent = 'تم تحويل الرابط بنجاح ✓'; stEl.className = 'text-[10px] font-bold text-emerald-700'; }
+        if (typeof showToast === 'function') showToast('تم تحويل رابط Google Drive إلى رابط مباشر ✓');
+      } else if (/^https?:\/\//i.test(raw)) {
+        if (urlEl) urlEl.value = raw;
+        if (stEl) { stEl.textContent = 'تم اعتماد الرابط المباشر ✓'; stEl.className = 'text-[10px] font-bold text-emerald-700'; }
+      } else {
+        if (stEl) { stEl.textContent = 'الرابط غير صالح — تأكد من نسخه كاملاً.'; stEl.className = 'text-[10px] font-bold text-rose-600'; }
+      }
+    }
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('#btn-convert-gdrive')) convertLink();
+    });
+    document.addEventListener('paste', (e) => {
+      if (e.target && e.target.id === 'gdrive-raw-link') setTimeout(convertLink, 60);
+    });
+  })();
+  </script>
+
+
+  <div id="admin-tasks-modal" class="hidden fixed inset-0 z-[9993] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 bg-gradient-to-l from-teal-600 to-emerald-700 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm font-black">✅ إدارة المهام (بنك 1,000 يومية + 1,000 أسبوعية)</h3>
+          <p class="text-[10px] text-teal-100 font-bold">أي تعديل هنا يظهر لحظياً عند جميع الطلاب</p>
+        </div>
+        <button type="button" data-close-modal="admin-tasks-modal" class="p-1.5 rounded-lg hover:bg-white/20 font-black">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5 p-2 bg-slate-100 border-b border-slate-200 shrink-0 text-xs font-extrabold">
+        <button type="button" data-adm-task-tab="daily" class="adm-task-tab py-2 rounded-xl bg-white text-teal-700 shadow-sm">المهام اليومية (1,000)</button>
+        <button type="button" data-adm-task-tab="weekly" class="adm-task-tab py-2 rounded-xl text-slate-600">المهام الأسبوعية (1,000)</button>
+      </div>
+      <div class="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-2 shrink-0 text-xs">
+        <input id="adm-task-title-inp" type="text" placeholder="اكتب نص المهمة الجديدة..." class="flex-1 min-w-[160px] px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold" />
+        <input id="adm-task-xp-inp" type="number" min="0" value="10" placeholder="نقاط" class="w-20 px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold text-center" />
+        <button id="btn-adm-add-task" type="button" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold shrink-0">+ إضافة</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2 p-3 bg-teal-50/70 border-b border-teal-200 text-center shrink-0 text-xs">
+        <div class="p-2 rounded-xl bg-white border border-teal-200"><div class="text-[10px] text-slate-500 font-bold">إجمالي البنك</div><div id="adm-tasks-total" class="text-base font-black text-teal-700">1,000</div></div>
+        <div class="p-2 rounded-xl bg-white border border-teal-200"><div id="adm-tasks-shown-lbl" class="text-[10px] text-slate-500 font-bold">المعروض حتى اليوم</div><div id="adm-tasks-shown" class="text-base font-black text-indigo-700">6</div></div>
+        <div class="p-2 rounded-xl bg-white border border-teal-200"><div class="text-[10px] text-slate-500 font-bold">المتبقي</div><div id="adm-tasks-rem" class="text-base font-black text-emerald-700">994</div></div>
+      </div>
+      <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 shrink-0 text-[11px] flex flex-wrap items-center justify-between gap-2">
+        <div id="adm-tasks-cycle-sub" class="font-bold text-slate-600">يعرض 6 مهام جديدة يومياً بلا تكرار</div>
+        <div class="flex items-center gap-1.5 font-bold text-slate-700">
+          <span>يومي: <input id="adm-tasks-daily-count" type="number" min="1" max="30" value="6" class="w-11 px-1 py-0.5 rounded-lg border border-teal-300 bg-white text-center font-extrabold" /></span>
+          <span>أسبوعي: <input id="adm-tasks-weekly-count" type="number" min="1" max="30" value="5" class="w-11 px-1 py-0.5 rounded-lg border border-teal-300 bg-white text-center font-extrabold" /></span>
+          <button id="btn-adm-rotate-now" type="button" class="px-2 py-1 rounded-lg bg-white border border-teal-300 text-teal-800 hover:bg-teal-100 font-extrabold">تدوير الآن</button>
+          <button id="btn-adm-reset-tasks-cycle" type="button" class="px-2 py-1 rounded-lg bg-white border border-rose-300 text-rose-700 hover:bg-rose-50 font-extrabold">إعادة ضبط الدورة</button>
+        </div>
+      </div>
+      <div id="adm-tasks-status" class="hidden mx-3 mt-2 p-2 rounded-xl border text-xs font-extrabold"></div>
+      <div id="adm-tasks-list" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs"></div>
+      <div class="p-3 bg-slate-100 border-t border-slate-200 shrink-0">
+        <button id="btn-adm-save-tasks" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">💾 حفظ ونشر المهام لحظياً للطلاب</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script id="admin-v15-tasks">
+  (function(){
+
+    const TOTAL_DAILY_BANK = 1000;
+    const TOTAL_WEEKLY_BANK = 1000;
+    const TASK_TOPICS = [
+      'التمريض الباطني', 'التمريض الجراحي', 'تمريض العناية المركزة', 'تمريض الطوارئ والإسعاف',
+      'تمريض الأطفال', 'تمريض النساء والتوليد', 'تمريض الصحة النفسية', 'تمريض صحة المجتمع',
+      'علم الأدوية السريري', 'علم التشريح', 'علم وظائف الأعضاء', 'علم الأمراض',
+      'الأحياء الدقيقة والعدوى', 'التغذية السريرية', 'أساسيات التمريض', 'أخلاقيات المهنة',
+      'تمريض القلب والأوعية', 'تمريض الجهاز التنفسي', 'تمريض الكلى والمسالك', 'تمريض الجهاز العصبي',
+      'تمريض الجهاز الهضمي', 'تمريض الغدد الصماء', 'تمريض العظام والكسور', 'تمريض الأورام',
+      'العلامات الحيوية', 'الإنعاش القلبي الرئوي (BLS/ACLS)', 'الوقاية ومكافحة العدوى', 'رعاية الجروح والحروق',
+      'المحاليل الوريدية والشوارد', 'غازات الدم الشرياني (ABG)', 'تخطيط القلب الكهربائي (ECG)', 'أدوية الإسعاف والحرجة',
+      'جرعات الأطفال بالوزن', 'التثقيف الصحي للمريض', 'التواصل العلاجي', 'إدارة الألم والتسكين',
+      'سلامة المريض والمنشآت', 'التمريض المسنّي', 'الإسعافات الأولية', 'مهارات الفحص السريري'
+    ]; // 40 topics
+
+    const DAILY_TEMPLATES = [
+      { t: (x) => `حل 10 أسئلة متنوعة في ${x}`, xp: 10 },
+      { t: (x) => `حل 15 سؤالاً تدريبياً في ${x}`, xp: 15 },
+      { t: (x) => `قراءة ملخص كتابي مركز حول ${x}`, xp: 10 },
+      { t: (x) => `مراجعة 8 بطاقات تعليمية (Flashcards) في ${x}`, xp: 10 },
+      { t: (x) => `حفظ 10 مصطلحات طبية مرتبطة بـ ${x}`, xp: 10 },
+      { t: (x) => `حل 3 قصص سريرية تطبيقية تخص ${x}`, xp: 15 },
+      { t: (x) => `مراجعة 4 أسئلة من بنك الأخطاء في ${x}`, xp: 15 },
+      { t: (x) => `تدوين ملاحظة أو قاعدة ذهبية حول ${x} في ملاحظاتي`, xp: 10 },
+      { t: (x) => `الاطلاع على سؤال محفوظ من موضوع ${x}`, xp: 5 },
+      { t: (x) => `الإجابة عن السؤال العشوائي اليومي مع ربطه بـ ${x}`, xp: 10 },
+      { t: (x) => `مراجعة 3 قيم مخبرية مرتبطة بمجال ${x}`, xp: 10 },
+      { t: (x) => `مراجعة دواءَين شائعَين في ${x}`, xp: 10 },
+      { t: (x) => `استعراض خطوات مهارة سريرية واحدة في ${x}`, xp: 10 },
+      { t: (x) => `إجراء تمرين واحد في الحاسبات التمريضية يخص ${x}`, xp: 10 },
+      { t: (x) => `إنشاء اختبار سريع من 8 أسئلة حول ${x}`, xp: 15 },
+      { t: (x) => `تلخيص أهم 3 نقاط امتحانياً في ${x}`, xp: 10 },
+      { t: (x) => `تقليب 12 بطاقة مراجعة سريعة متعلقة بـ ${x}`, xp: 10 },
+      { t: (x) => `تحليل قصة سريرية من دفعة اليوم ومقارنتها بـ ${x}`, xp: 15 },
+      { t: (x) => `مشاركة فائدة سريعة حول ${x} مع مجتمعك الدراسي`, xp: 10 },
+      { t: (x) => `تشجيع زميل في تبويب الأصدقاء بعد مراجعة ${x}`, xp: 5 },
+      { t: (x) => `مراجعة شريط إتقانك في ${x} وتحديد نقطة ضعف واحدة`, xp: 5 },
+      { t: (x) => `حفظ 6 مصطلحات إنكليزية–عربية من القاموس عن ${x}`, xp: 10 },
+      { t: (x) => `تصحيح خطأين قديمين في بنك الأخطاء حول ${x}`, xp: 10 },
+      { t: (x) => `التحقق من تعليل 5 أسئلة امتحانياً في ${x}`, xp: 10 },
+      { t: (x) => `اختبار نفسك شفوياً في أبرز مفاهيم ${x}`, xp: 10 }
+    ]; // 25 templates * 40 topics = 1,000 unique daily tasks!
+
+    const WEEKLY_TEMPLATES = [
+      { t: (x) => `إكمال اختبار تجريبي شامل يتضمن محور ${x}`, xp: 40 },
+      { t: (x) => `حل 50 سؤالاً إجمالياً في ${x} خلال هذا الأسبوع`, xp: 35 },
+      { t: (x) => `إتقان مهارتين سريريتين مرتبطتين بـ ${x}`, xp: 25 },
+      { t: (x) => `إنجاز 15 قصة سريرية متنوعة تغطي ${x}`, xp: 30 },
+      { t: (x) => `حفظ 35 مصطلحاً طبياً جديداً في مجال ${x}`, xp: 25 },
+      { t: (x) => `قراءة ومراجعة ملخصات كاملة لوحدات ${x}`, xp: 30 },
+      { t: (x) => `مراجعة 40 بطاقة تعليمية (Flashcards) في ${x}`, xp: 30 },
+      { t: (x) => `تقليص بنك الأخطاء بمراجعة 15 سؤالاً عن ${x}`, xp: 25 },
+      { t: (x) => `إتمام جلسة مراجعة آخر 24 ساعة لموضوع ${x}`, xp: 25 },
+      { t: (x) => `إنشاء وحل 3 اختبارات سريعة مخصصة حول ${x}`, xp: 30 },
+      { t: (x) => `تدوين 4 خلاصات وملاحظات امتحانياً حول ${x}`, xp: 20 },
+      { t: (x) => `مراجعة جميع القيم المخبرية المرتبطة بـ ${x}`, xp: 20 },
+      { t: (x) => `دراسة الأدوية الأساسية والإسعافية الخاصة بـ ${x}`, xp: 25 },
+      { t: (x) => `إجراء 3 تمارين في الحاسبات التمريضية وجرعة الطفل لـ ${x}`, xp: 20 },
+      { t: (x) => `تنظيم ومراجعة الأسئلة المحفوظة المتعلقة بـ ${x}`, xp: 15 },
+      { t: (x) => `مشاركة إنجازك يدوياً أو تشجيع 3 زملاء خلال أسبوع ${x}`, xp: 15 },
+      { t: (x) => `مناقشة سؤال سريري واحد داخل مجتمعك الدراسي عن ${x}`, xp: 20 },
+      { t: (x) => `حفظ نسخة احتياطية لتقدمك بعد أسبوع دراسة ${x}`, xp: 10 },
+      { t: (x) => `رفع نسبة الإتقان في ${x} بمقدار 10% خلال الأسبوع`, xp: 35 },
+      { t: (x) => `حل 30 سؤالاً متتالياً دون خطأ كبير في ${x}`, xp: 30 },
+      { t: (x) => `كتابة مقارنة سريرية سريعة لأهم حالتَين في ${x}`, xp: 25 },
+      { t: (x) => `مراجعة التدخلات التمريضية ذات الأولوية في ${x}`, xp: 25 },
+      { t: (x) => `تثبيت 25 مصطلحاً من القاموس الطبي مع أمثلة في ${x}`, xp: 20 },
+      { t: (x) => `إنجاز 20 بطاقة صعبة عبر التكرار المتباعد في ${x}`, xp: 25 },
+      { t: (x) => `إجراء مراجعة أسبوعية شاملة لأخطاء ${x} السابقة`, xp: 25 }
+    ]; // 25 templates * 40 topics = 1,000 unique weekly tasks!
+
+    function getLocalDayIndex() {
+      const d = new Date();
+      return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    }
+    function getLocalWeekIndex() {
+      return Math.floor((getLocalDayIndex() + 3) / 7);
+    }
+    // Coprime LCG permutation visits every index 0..999 once without repeating
+    function getTaskByBankIndex(tab, logicalIdx, seed) {
+      const s = Math.abs(Number(seed) || 0);
+      if (tab === 'daily') {
+        const idx = ((logicalIdx + s * 37) * 7919 + 104729) % TOTAL_DAILY_BANK;
+        const tIdx = Math.floor(idx / TASK_TOPICS.length);
+        const topIdx = idx % TASK_TOPICS.length;
+        const tpl = DAILY_TEMPLATES[tIdx];
+        return { id: `bd_${idx}`, title: tpl.t(TASK_TOPICS[topIdx]), xp: tpl.xp, isBank: true, bankNo: idx + 1 };
+      } else {
+        const idx = ((logicalIdx + s * 29) * 613 + 73819) % TOTAL_WEEKLY_BANK;
+        const tIdx = Math.floor(idx / TASK_TOPICS.length);
+        const topIdx = idx % TASK_TOPICS.length;
+        const tpl = WEEKLY_TEMPLATES[tIdx];
+        return { id: `bw_${idx}`, title: tpl.t(TASK_TOPICS[topIdx]), xp: tpl.xp, isBank: true, bankNo: idx + 1 };
+      }
+    }
+    function getCycleStats(tab, cfg) {
+      const per = Math.max(1, Number(tab === 'daily' ? (cfg.dailyPerDay || 6) : (cfg.weeklyPerWeek || 5)));
+      const customLen = Array.isArray(tab === 'daily' ? cfg.customDaily : cfg.customWeekly) ? (tab === 'daily' ? cfg.customDaily : cfg.customWeekly).length : 0;
+      const bankTotal = tab === 'daily' ? TOTAL_DAILY_BANK : TOTAL_WEEKLY_BANK;
+      const nowIdx = tab === 'daily' ? getLocalDayIndex() : getLocalWeekIndex();
+      const startIdx = Number(tab === 'daily' ? (cfg.cycleStartDay || nowIdx) : (cfg.cycleStartWeek || nowIdx));
+      const elapsedPeriods = Math.max(0, nowIdx - startIdx);
+      const cyclePos = (elapsedPeriods * per) % bankTotal;
+      const shown = Math.min(bankTotal, cyclePos + per);
+      const remaining = Math.max(0, bankTotal - shown);
+      const totalPeriods = Math.ceil(bankTotal / per);
+      return { bankTotal, customLen, total: bankTotal + customLen, per, shown, remaining, elapsedPeriods, cyclePos, totalPeriods };
+    }
+    function getActiveTasksForPeriod(tab, cfg) {
+      const st = getCycleStats(tab, cfg);
+      const customList = Array.isArray(tab === 'daily' ? cfg.customDaily : cfg.customWeekly) ? (tab === 'daily' ? cfg.customDaily : cfg.customWeekly) : [];
+      const bankTotal = st.bankTotal;
+      const seed = Number(cfg.rotateSeed || 0);
+      const items = [];
+      // Always include active bank tasks for today / this week
+      for (let i = 0; i < st.per; i++) {
+        items.push(getTaskByBankIndex(tab, (st.cyclePos + i) % bankTotal, seed));
+      }
+      // Also include any custom admin tasks at the top so admin additions appear immediately
+      return [...customList, ...items];
+    }
+
+    let data = {
+      customDaily: [],
+      customWeekly: [],
+      autoRotate: true,
+      dailyPerDay: 6,
+      weeklyPerWeek: 5,
+      rotateSeed: 0,
+      cycleStartDay: getLocalDayIndex(),
+      cycleStartWeek: getLocalWeekIndex()
+    };
+    let stats = { dailyCounts: {}, weeklyCounts: {} };
+    let activeTab = 'daily';
+    function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function setSt(msg, isErr) {
+      const el = document.getElementById('adm-tasks-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'mx-3 mt-2 p-2 rounded-xl border text-xs font-extrabold ' + (isErr ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-800');
+      el.classList.remove('hidden');
+    }
+    function updateCounters() {
+      const st = getCycleStats(activeTab, data);
+      const tEl = document.getElementById('adm-tasks-total');
+      const sEl = document.getElementById('adm-tasks-shown');
+      const rEl = document.getElementById('adm-tasks-rem');
+      const sLbl = document.getElementById('adm-tasks-shown-lbl');
+      const subEl = document.getElementById('adm-tasks-cycle-sub');
+      if (tEl) tEl.textContent = st.total.toLocaleString('en-US');
+      if (sEl) sEl.textContent = st.shown.toLocaleString('en-US');
+      if (rEl) rEl.textContent = st.remaining.toLocaleString('en-US');
+      if (sLbl) sLbl.textContent = activeTab === 'daily' ? 'المعروض حتى اليوم' : 'المعروض حتى هذا الأسبوع';
+      if (subEl) {
+        subEl.textContent = activeTab === 'daily'
+          ? `يعرض ${st.per} مهام جديدة يومياً بلا تكرار (${st.totalPeriods} يوماً كاملة) • المهام المخصّصة: ${st.customLen}`
+          : `يعرض ${st.per} مهام جديدة أسبوعياً بلا تكرار (${st.totalPeriods} أسبوعاً كاملة) • المهام المخصّصة: ${st.customLen}`;
+      }
+      const dInp = document.getElementById('adm-tasks-daily-count');
+      const wInp = document.getElementById('adm-tasks-weekly-count');
+      if (dInp) dInp.value = String(data.dailyPerDay || 6);
+      if (wInp) wInp.value = String(data.weeklyPerWeek || 5);
+    }
+    function renderAdmTasks() {
+      const list = document.getElementById('adm-tasks-list');
+      if (!list) return;
+      updateCounters();
+      const customList = activeTab === 'daily' ? (data.customDaily || []) : (data.customWeekly || []);
+      const cMap = activeTab === 'daily' ? (stats.dailyCounts || {}) : (stats.weeklyCounts || {});
+      const activeBatch = getActiveTasksForPeriod(activeTab, data).filter(x => x.isBank);
+
+      let html = '';
+      if (customList.length) {
+        html += `<div class="text-[11px] font-black text-teal-800 px-1 pt-1">★ مهامك المخصّصة (تظهر فوق المهام التلقائية)</div>`;
+        html += customList.map((it, idx) => {
+          const key = String(it.id || '').replace(/[^a-zA-Z0-9_-]/g, '_');
+          const cnt = Math.max(0, Number(cMap[key] || 0));
+          return `<div class="p-2.5 rounded-xl bg-white border border-teal-300 space-y-1.5">
+            <div class="flex items-center gap-2">
+              <input type="text" data-adm-edit-task-title="${idx}" value="${esc(it.title)}" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold text-slate-800" />
+              <input type="number" min="0" data-adm-edit-task-xp="${idx}" value="${Number(it.xp || 0)}" class="w-16 px-2 py-1.5 rounded-lg border border-slate-200 font-bold text-center text-amber-700" />
+              <button type="button" data-adm-del-task="${idx}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-extrabold shrink-0">حذف</button>
+            </div>
+            <div class="text-[10px] font-extrabold text-teal-700 px-1">👥 أنجزها: ${cnt} طالب</div>
+          </div>`;
+        }).join('');
+      }
+      html += `<div class="text-[11px] font-black text-slate-700 px-1 pt-2">${activeTab === 'daily' ? '🔄 دفعة اليوم التلقائية من بنك 1,000 مهمة' : '🔄 دفعة هذا الأسبوع التلقائية من بنك 1,000 مهمة'}</div>`;
+      html += activeBatch.map(it => {
+        const key = String(it.id || '').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const cnt = Math.max(0, Number(cMap[key] || 0));
+        return `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-800 leading-snug">${esc(it.title)}</div>
+            <div class="text-[10px] font-bold text-slate-500 mt-0.5">#${it.bankNo} من 1,000 • 👥 أنجزها: ${cnt} طالب</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200 shrink-0">+${it.xp} نقطة</span>
+        </div>`;
+      }).join('');
+      list.innerHTML = html;
+    }
+    async function loadAdmTasks() {
+      if (typeof firestoreDb !== 'undefined' && firestoreDb) {
+        try {
+          const doc = await firestoreDb.collection('app_config').doc('tasks_config').get();
+          if (doc.exists) {
+            const d = doc.data() || {};
+            if (Array.isArray(d.customDaily)) data.customDaily = d.customDaily;
+            if (Array.isArray(d.customWeekly)) data.customWeekly = d.customWeekly;
+            data.dailyPerDay = Math.max(1, Number(d.dailyPerDay || 6));
+            data.weeklyPerWeek = Math.max(1, Number(d.weeklyPerWeek || 5));
+            data.rotateSeed = Number(d.rotateSeed || 0);
+            if (d.cycleStartDay) data.cycleStartDay = Number(d.cycleStartDay);
+            if (d.cycleStartWeek) data.cycleStartWeek = Number(d.cycleStartWeek);
+          }
+          const sDoc = await firestoreDb.collection('app_config').doc('tasks_stats').get();
+          if (sDoc.exists) {
+            const sd = sDoc.data() || {};
+            stats.dailyCounts = sd.dailyCounts || {};
+            stats.weeklyCounts = sd.weeklyCounts || {};
+          }
+        } catch {}
+      }
+      renderAdmTasks();
+    }
+    async function saveAdmTasks(auditNote) {
+      if (typeof firestoreDb === 'undefined' || !firestoreDb) return setSt('لا يوجد اتصال بـ Firestore.', true);
+      try {
+        await firestoreDb.collection('app_config').doc('tasks_config').set({
+          customDaily: data.customDaily,
+          customWeekly: data.customWeekly,
+          autoRotate: true,
+          dailyPerDay: Math.max(1, Number(data.dailyPerDay || 6)),
+          weeklyPerWeek: Math.max(1, Number(data.weeklyPerWeek || 5)),
+          rotateSeed: Number(data.rotateSeed || 0),
+          cycleStartDay: Number(data.cycleStartDay || getLocalDayIndex()),
+          cycleStartWeek: Number(data.cycleStartWeek || getLocalWeekIndex()),
+          poolVersion: 3,
+          updatedAt: Date.now()
+        }, { merge: true });
+        if (window.logAdminAudit) window.logAdminAudit(auditNote || 'تحديث بنك المهام (1,000/1,000)', `يومي/يوم: ${data.dailyPerDay} | أسبوعي/أسبوع: ${data.weeklyPerWeek} | مخصّص يومي: ${data.customDaily.length} | مخصّص أسبوعي: ${data.customWeekly.length}`);
+        setSt('تم حفظ ونشر إعدادات بنك المهام لحظياً لجميع الطلاب ✓', false);
+      } catch (err) {
+        setSt('تعذر الحفظ: ' + (err.code || err.message || ''), true);
+      }
+    }
+    document.addEventListener('change', (e) => {
+      if (e.target.id === 'adm-tasks-daily-count') {
+        data.dailyPerDay = Math.max(1, Math.min(30, Number(e.target.value || 6)));
+        renderAdmTasks();
+      } else if (e.target.id === 'adm-tasks-weekly-count') {
+        data.weeklyPerWeek = Math.max(1, Math.min(30, Number(e.target.value || 5)));
+        renderAdmTasks();
+      }
+    });
+    document.addEventListener('input', (e) => {
+      const list = activeTab === 'daily' ? data.customDaily : data.customWeekly;
+      if (e.target.hasAttribute && e.target.hasAttribute('data-adm-edit-task-title')) {
+        const i = Number(e.target.getAttribute('data-adm-edit-task-title'));
+        if (list[i]) list[i].title = e.target.value;
+      } else if (e.target.hasAttribute && e.target.hasAttribute('data-adm-edit-task-xp')) {
+        const i = Number(e.target.getAttribute('data-adm-edit-task-xp'));
+        if (list[i]) list[i].xp = Number(e.target.value || 0);
+      }
+    });
+    document.addEventListener('click', async (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#btn-nav-admin-tasks')) {
+        document.getElementById('admin-nav-menu')?.classList.add('hidden');
+        document.getElementById('admin-tasks-modal')?.classList.remove('hidden');
+        loadAdmTasks();
+      } else if (t.closest('[data-adm-task-tab]')) {
+        activeTab = t.closest('[data-adm-task-tab]').getAttribute('data-adm-task-tab') || 'daily';
+        document.querySelectorAll('.adm-task-tab').forEach(b => {
+          const on = b.getAttribute('data-adm-task-tab') === activeTab;
+          b.className = 'adm-task-tab py-2 rounded-xl ' + (on ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-600');
+        });
+        renderAdmTasks();
+      } else if (t.closest('#btn-adm-add-task')) {
+        const ti = document.getElementById('adm-task-title-inp');
+        const xi = document.getElementById('adm-task-xp-inp');
+        const title = (ti?.value || '').trim();
+        if (!title) return setSt('اكتب نص المهمة أولاً.', true);
+        const xp = Math.max(0, Number(xi?.value || 0));
+        const list = activeTab === 'daily' ? data.customDaily : data.customWeekly;
+        list.unshift({ id: 'c_' + activeTab[0] + '_' + Date.now(), title, xp });
+        if (ti) ti.value = '';
+        renderAdmTasks();
+        setSt('أُضيفت المهمة المخصّصة — اضغط «حفظ ونشر المهام لحظياً للطلاب» لاعتمادها.', false);
+      } else if (t.closest('#btn-adm-rotate-now')) {
+        data.rotateSeed = Number(data.rotateSeed || 0) + 1;
+        renderAdmTasks();
+        await saveAdmTasks('تدوير استثنائي لبنك المهام');
+      } else if (t.closest('#btn-adm-reset-tasks-cycle')) {
+        data.cycleStartDay = getLocalDayIndex();
+        data.cycleStartWeek = getLocalWeekIndex();
+        data.rotateSeed = Number(data.rotateSeed || 0) + 1;
+        renderAdmTasks();
+        await saveAdmTasks('إعادة ضبط دورة بنك المهام (1,000/1,000)');
+      } else if (t.closest('[data-adm-del-task]')) {
+        const b = t.closest('[data-adm-del-task]');
+        const i = Number(b.getAttribute('data-adm-del-task'));
+        if (b.getAttribute('data-armed') !== '1') {
+          b.setAttribute('data-armed', '1'); b.textContent = 'تأكيد؟';
+          setTimeout(() => { if (b.isConnected) { b.removeAttribute('data-armed'); b.textContent = 'حذف'; } }, 3500);
+          return;
+        }
+        const list = activeTab === 'daily' ? data.customDaily : data.customWeekly;
+        list.splice(i, 1);
+        renderAdmTasks();
+      } else if (t.closest('#btn-adm-save-tasks')) {
+        await saveAdmTasks();
+      }
+    });
+  })();
+  </script>
+
+
+  <div id="admin-cases-modal" class="hidden fixed inset-0 z-[9994] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 bg-gradient-to-l from-rose-600 to-pink-700 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm font-black">🩺 إدارة القصص السريرية (بنك 10,000 قصة)</h3>
+          <p class="text-[10px] text-rose-100 font-bold">20 قصة جديدة يومياً بدون تكرار (500 يوم كامل)</p>
+        </div>
+        <button type="button" data-close-modal="admin-cases-modal" class="p-1.5 rounded-lg hover:bg-white/20 font-black">✕</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2 p-3 bg-rose-50/70 border-b border-rose-200 text-center shrink-0 text-xs">
+        <div class="p-2 rounded-xl bg-white border border-rose-200"><div class="text-[10px] text-slate-500 font-bold">إجمالي البنك</div><div class="text-base font-black text-rose-700">10,000</div></div>
+        <div class="p-2 rounded-xl bg-white border border-rose-200"><div class="text-[10px] text-slate-500 font-bold">المعروض حتى اليوم</div><div id="adm-cases-shown" class="text-base font-black text-indigo-700">20</div></div>
+        <div class="p-2 rounded-xl bg-white border border-rose-200"><div class="text-[10px] text-slate-500 font-bold">المتبقي</div><div id="adm-cases-rem" class="text-base font-black text-emerald-700">9,980</div></div>
+      </div>
+      <div id="adm-cases-status" class="hidden mx-3 mt-2 p-2 rounded-xl border text-xs font-extrabold"></div>
+      <div class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-black text-slate-900">إضافة / تعديل قصة سريرية (تظهر لحظياً عند الطلاب)</div>
+          <input id="adm-case-id" type="text" placeholder="معرّف القصة (مثال: CASE-00001 أو اتركه فارغاً لإضافة جديدة)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold" dir="ltr" />
+          <input id="adm-case-title" type="text" placeholder="عنوان القصة السريرية..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold" />
+          <input id="adm-case-vitals" type="text" placeholder="العلامات الحيوية (مثال: BP 90/60 • HR 120)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold" dir="ltr" />
+          <textarea id="adm-case-desc" rows="2" placeholder="وصف حالة المريض..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold"></textarea>
+          <input id="adm-case-opt-ok" type="text" placeholder="الإجابة الصحيحة (التدخل التمريضي الصحيح)" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/40 font-bold" />
+          <input id="adm-case-opt-w1" type="text" placeholder="خيار خاطئ 1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold" />
+          <input id="adm-case-opt-w2" type="text" placeholder="خيار خاطئ 2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold" />
+          <input id="adm-case-why" type="text" placeholder="التفسير العلمي المختصر" class="w-full px-3 py-2 rounded-xl border border-teal-300 bg-teal-50/40 font-bold" />
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-adm-save-case" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold">💾 حفظ القصة ونشرها لحظياً</button>
+            <button id="btn-adm-reset-cases-cycle" type="button" class="px-3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold">إعادة الدورة من اليوم 1</button>
+          </div>
+        </div>
+        <div id="adm-custom-cases-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script id="admin-v18-cases">
+  (function(){
+    const TOTAL = 10000, BATCH = 20;
+    let cfg = { startDate: new Date().toISOString().slice(0,10), customCases: [], editedCases: {} };
+    function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function setSt(msg, isErr) {
+      const el = document.getElementById('adm-cases-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'mx-3 mt-2 p-2 rounded-xl border text-xs font-extrabold ' + (isErr ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-800');
+      el.classList.remove('hidden');
+    }
+    function renderStats() {
+      const today = new Date().toISOString().slice(0,10);
+      const a = new Date((cfg.startDate || today) + 'T00:00:00Z').getTime();
+      const b = new Date(today + 'T00:00:00Z').getTime();
+      const dayIdx = Math.max(0, Math.floor((b - a) / 86400000));
+      const shown = Math.min(TOTAL, (dayIdx + 1) * BATCH);
+      const rem = Math.max(0, TOTAL - shown);
+      const sEl = document.getElementById('adm-cases-shown');
+      const rEl = document.getElementById('adm-cases-rem');
+      if (sEl) sEl.textContent = shown.toLocaleString('en-US');
+      if (rEl) rEl.textContent = rem.toLocaleString('en-US');
+      const list = document.getElementById('adm-custom-cases-list');
+      if (list) {
+        const edits = Object.keys(cfg.editedCases || {});
+        const customs = cfg.customCases || [];
+        const rows = [
+          ...customs.map((c, i) => `<div class="p-2.5 rounded-xl bg-white border border-rose-200 flex items-center justify-between gap-2"><div><span class="font-black text-rose-800">${esc(c.title)}</span> <span class="text-[10px] text-slate-500">(${esc(c.id || 'مخصّصة')})</span></div><button type="button" data-adm-del-custom-case="${i}" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-[10px] font-extrabold">حذف</button></div>`),
+          ...edits.map(k => `<div class="p-2.5 rounded-xl bg-white border border-indigo-200"><div><span class="font-black text-indigo-800">معدّلة: ${esc(k)}</span> — ${esc(cfg.editedCases[k].title || '')}</div></div>`)
+        ];
+        list.innerHTML = rows.length ? rows.join('') : '<p class="text-center text-slate-400 font-bold py-2">لا توجد قصص معدّلة أو مضافة يدوياً بعد.</p>';
+      }
+    }
+    async function loadCfg() {
+      if (typeof firestoreDb !== 'undefined' && firestoreDb) {
+        try {
+          const doc = await firestoreDb.collection('app_config').doc('clinical_cases_config').get();
+          if (doc.exists) {
+            const d = doc.data() || {};
+            if (d.startDate) cfg.startDate = d.startDate;
+            if (Array.isArray(d.customCases)) cfg.customCases = d.customCases;
+            if (d.editedCases && typeof d.editedCases === 'object') cfg.editedCases = d.editedCases;
+          }
+        } catch {}
+      }
+      renderStats();
+    }
+    document.addEventListener('click', async (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#btn-nav-admin-cases')) {
+        document.getElementById('admin-nav-menu')?.classList.add('hidden');
+        document.getElementById('admin-cases-modal')?.classList.remove('hidden');
+        loadCfg();
+      } else if (t.closest('#btn-adm-save-case')) {
+        const cid = (document.getElementById('adm-case-id')?.value || '').trim().toUpperCase();
+        const title = (document.getElementById('adm-case-title')?.value || '').trim();
+        const vitals = (document.getElementById('adm-case-vitals')?.value || '').trim();
+        const desc = (document.getElementById('adm-case-desc')?.value || '').trim();
+        const ok = (document.getElementById('adm-case-opt-ok')?.value || '').trim();
+        const w1 = (document.getElementById('adm-case-opt-w1')?.value || '').trim();
+        const w2 = (document.getElementById('adm-case-opt-w2')?.value || '').trim();
+        const why = (document.getElementById('adm-case-why')?.value || '').trim();
+        if (!title || !desc || !ok) return setSt('يرجى إدخال عنوان القصة والوصف والإجابة الصحيحة.', true);
+        const obj = { id: cid || ('CUST-' + Date.now().toString().slice(-5)), title, vitals, desc, opts: [ok, w1 || 'انتظار بدون تدخل', w2 || 'تأجيل الإجراء'].filter(Boolean), ans: 0, why: why || 'تدخّل تمريضي أولوي.' };
+        if (cid && cid.startsWith('CASE-')) cfg.editedCases[cid] = obj;
+        else cfg.customCases.unshift(obj);
+        try {
+          await firestoreDb.collection('app_config').doc('clinical_cases_config').set(cfg, { merge: true });
+          setSt('تم حفظ القصة ونشرها لحظياً للطلاب ✓', false);
+          renderStats();
+        } catch (err) { setSt('تعذر الحفظ: ' + (err.code || err.message || ''), true); }
+      } else if (t.closest('#btn-adm-reset-cases-cycle')) {
+        cfg.startDate = new Date().toISOString().slice(0,10);
+        try {
+          await firestoreDb.collection('app_config').doc('clinical_cases_config').set({ startDate: cfg.startDate }, { merge: true });
+          setSt('تمت إعادة دورة الـ 10,000 قصة من اليوم الأول ✓', false);
+          renderStats();
+        } catch {}
+      } else if (t.closest('[data-adm-del-custom-case]')) {
+        const i = Number(t.closest('[data-adm-del-custom-case]').getAttribute('data-adm-del-custom-case'));
+        cfg.customCases.splice(i, 1);
+        try { await firestoreDb.collection('app_config').doc('clinical_cases_config').set(cfg, { merge: true }); } catch {}
+        renderStats();
       }
     });
   })();
