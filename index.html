@@ -399,7 +399,7 @@
       min-height: 100dvh !important;
       margin: 0 !important;
       padding: 0 !important;
-      overflow-x: hidden !important;
+      overflow-x: clip !important;
     }
     header {
       padding-top: env(safe-area-inset-top, 0px);
@@ -580,7 +580,8 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6 w-full">
 
-    <!-- Sync Banner -->
+    <div id="admin-home-pinned-banner" class="sticky top-[56px] z-30 space-y-3 bg-slate-50/95 backdrop-blur-sm pb-2">
+<!-- Sync Banner -->
     <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
       <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700">
         <i data-lucide="zap" class="w-4 h-4 text-teal-600 shrink-0"></i>
@@ -633,6 +634,8 @@
           <input id="input-import-backup" type="file" accept=".json" class="hidden" />
         </label>
       </div>
+    </div>
+
     </div>
 
     <section id="panel-admin-subjects" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -6311,6 +6314,202 @@
         renderStats();
       }
     });
+  })();
+  </script>
+
+
+  <div id="admin-edit-student-modal" class="hidden fixed inset-0 z-[9996] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-4 py-3.5 bg-gradient-to-l from-indigo-600 to-sky-700 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-black">✏️ تعديل بيانات حساب الطالب</h3>
+          <p class="text-[10px] text-sky-100 font-bold">صلاحية الإدارة بدون قيد زمني</p>
+        </div>
+        <button type="button" data-close-modal="admin-edit-student-modal" class="p-1.5 rounded-lg hover:bg-white/20 font-black">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <input type="hidden" id="adm-edit-stu-dev" />
+        <div>
+          <label class="block font-extrabold text-slate-700 mb-1">الاسم الكامل</label>
+          <input id="adm-edit-stu-name" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-extrabold text-slate-700 mb-1">السنة الدراسية</label>
+            <select id="adm-edit-stu-year" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold bg-white">
+              <option value="1">السنة الأولى</option>
+              <option value="2">السنة الثانية</option>
+              <option value="3">السنة الثالثة</option>
+              <option value="4">السنة الرابعة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-extrabold text-slate-700 mb-1">رقم الهاتف</label>
+            <input id="adm-edit-stu-phone" type="text" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-extrabold text-slate-700 mb-1">معرّف الطالب الفريد (ID)</label>
+          <input id="adm-edit-stu-id" type="text" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-sky-50 font-mono font-black text-sky-900" />
+        </div>
+        <label class="flex items-center gap-2 font-extrabold text-slate-700 cursor-pointer">
+          <input id="adm-edit-stu-reset-lock" type="checkbox" class="w-4 h-4 accent-indigo-600 rounded" />
+          <span>إعادة فتح حق التعديل للطالب (تصفير قيد السنة)</span>
+        </label>
+        <div id="adm-edit-stu-status" class="hidden p-2 rounded-xl border text-[11px] font-extrabold"></div>
+        <button id="btn-adm-save-stu-edit" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black shadow">حفظ التعديلات لحظياً للطالب</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script id="admin-v23-upgrade">
+  (function(){
+    function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function genSid(seed) {
+      const s = String(seed || Date.now());
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+      return 'NRS-' + String((h % 899999) + 100000);
+    }
+
+    // 1) Show #admin-home-pinned-banner ONLY on main screen (#panel-admin-subjects), hide on other sub-views
+    function syncAdminPinnedBanner() {
+      const banner = document.getElementById('admin-home-pinned-banner');
+      const home = document.getElementById('panel-admin-subjects');
+      if (!banner || !home) return;
+      const onHome = !home.classList.contains('hidden');
+      banner.classList.toggle('hidden', !onHome);
+    }
+
+    // Observe all main admin panels for hidden class changes
+    function watchAdminPanels() {
+      const panels = Array.from(document.querySelectorAll('main > section[id^="panel-admin-"]'));
+      const obs = new MutationObserver(syncAdminPinnedBanner);
+      panels.forEach(p => obs.observe(p, { attributes: true, attributeFilter: ['class'] }));
+      syncAdminPinnedBanner();
+    }
+
+    // 2) Strict Back Button Handler (ALWAYS returns to main screen, never exits app)
+    function admCloseTopOrHome() {
+      const navMenu = document.getElementById('admin-nav-menu');
+      if (navMenu && !navMenu.classList.contains('hidden')) { navMenu.classList.add('hidden'); return true; }
+      const modals = Array.from(document.querySelectorAll('div[id*="modal"].fixed, div[id*="modal"]:not(.hidden)')).filter(m =>
+        m.id && m.id.includes('modal') && !m.classList.contains('hidden') && m.offsetParent !== null
+      );
+      if (modals.length) {
+        const top = modals[modals.length - 1];
+        const closeBtn = top.querySelector('[data-close-modal], button[id*="close"]');
+        if (closeBtn) closeBtn.click();
+        else top.classList.add('hidden');
+        return true;
+      }
+      const home = document.getElementById('panel-admin-subjects');
+      if (home && home.classList.contains('hidden')) {
+        const tabHome = document.getElementById('tab-admin-subjects');
+        if (tabHome) tabHome.click();
+        syncAdminPinnedBanner();
+        return true;
+      }
+      return false;
+    }
+
+    try {
+      history.pushState({ admV23Root: true }, '');
+      window.addEventListener('popstate', () => {
+        admCloseTopOrHome();
+        try { history.pushState({ admV23Root: true }, ''); } catch {}
+      });
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+        window.Capacitor.Plugins.App.addListener('backButton', () => {
+          admCloseTopOrHome();
+        });
+      }
+    } catch {}
+
+    // 3) Inject "تعديل البيانات" + Student ID badge into every row of the Admin Accounts list
+    function decorateAdminAccountRows() {
+      const rows = document.querySelectorAll('[data-toggle-verify-dev]');
+      rows.forEach((btn) => {
+        const dev = btn.getAttribute('data-toggle-verify-dev');
+        if (!dev) return;
+        const card = btn.closest('.rounded-2xl, .rounded-xl, .border');
+        if (!card || card.getAttribute('data-v23-adm-row') === '1') return;
+        card.setAttribute('data-v23-adm-row', '1');
+        const actions = btn.parentElement;
+        if (!actions) return;
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.setAttribute('data-adm-open-edit-stu', dev);
+        editBtn.className = 'px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[11px] font-black shrink-0';
+        editBtn.textContent = '✏️ تعديل';
+        actions.appendChild(editBtn);
+      });
+    }
+
+    const accObserver = new MutationObserver(() => {
+      clearTimeout(window.__admV23T);
+      window.__admV23T = setTimeout(decorateAdminAccountRows, 100);
+    });
+
+    async function openEditStudentModal(dev) {
+      document.getElementById('adm-edit-stu-dev').value = dev;
+      const st = document.getElementById('adm-edit-stu-status');
+      if (st) st.classList.add('hidden');
+      document.getElementById('adm-edit-stu-reset-lock').checked = false;
+      document.getElementById('admin-edit-student-modal')?.classList.remove('hidden');
+      if (typeof firestoreDb === 'undefined' || !firestoreDb) return;
+      try {
+        const doc = await firestoreDb.collection('student_profiles').doc(dev).get();
+        const d = doc.exists ? (doc.data() || {}) : {};
+        document.getElementById('adm-edit-stu-name').value = d.fullName || d.name || '';
+        document.getElementById('adm-edit-stu-year').value = String(d.year || '1');
+        document.getElementById('adm-edit-stu-phone').value = d.phone || '';
+        const sid = d.studentId || genSid(dev);
+        document.getElementById('adm-edit-stu-id').value = sid;
+        if (!d.studentId) {
+          firestoreDb.collection('student_profiles').doc(dev).set({ studentId: sid }, { merge: true }).catch(() => {});
+        }
+      } catch {}
+    }
+
+    document.addEventListener('click', async (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-adm-open-edit-stu]')) {
+        openEditStudentModal(t.closest('[data-adm-open-edit-stu]').getAttribute('data-adm-open-edit-stu'));
+      } else if (t.closest('#btn-adm-save-stu-edit')) {
+        const dev = document.getElementById('adm-edit-stu-dev')?.value;
+        const fullName = (document.getElementById('adm-edit-stu-name')?.value || '').trim();
+        const year = (document.getElementById('adm-edit-stu-year')?.value || '1').trim();
+        const phone = (document.getElementById('adm-edit-stu-phone')?.value || '').trim();
+        const studentId = (document.getElementById('adm-edit-stu-id')?.value || '').trim() || genSid(dev);
+        const resetLock = !!document.getElementById('adm-edit-stu-reset-lock')?.checked;
+        const st = document.getElementById('adm-edit-stu-status');
+        if (!dev || !fullName) {
+          if (st) { st.textContent = 'يرجى إدخال اسم الطالب.'; st.className = 'p-2 rounded-xl border bg-rose-50 border-rose-200 text-rose-700 text-[11px] font-extrabold'; st.classList.remove('hidden'); }
+          return;
+        }
+        try {
+          const payload = { fullName, year, phone, studentId, updatedAt: Date.now() };
+          if (resetLock) payload.lastProfileEditAt = 0;
+          await firestoreDb.collection('student_profiles').doc(dev).set(payload, { merge: true });
+          if (window.logAdminAudit) window.logAdminAudit('تعديل بيانات طالب', `${fullName} (${studentId})`);
+          if (st) { st.textContent = 'تم حفظ تعديلات الطالب لحظياً ✓'; st.className = 'p-2 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800 text-[11px] font-extrabold'; st.classList.remove('hidden'); }
+        } catch (err) {
+          if (st) { st.textContent = 'تعذر الحفظ: ' + (err.code || err.message || ''); st.className = 'p-2 rounded-xl border bg-rose-50 border-rose-200 text-rose-700 text-[11px] font-extrabold'; st.classList.remove('hidden'); }
+        }
+      } else if (t.closest('[id^="tab-admin-"]')) {
+        setTimeout(syncAdminPinnedBanner, 60);
+      }
+    });
+
+    setTimeout(() => {
+      watchAdminPanels();
+      const accPanel = document.getElementById('panel-admin-accounts') || document.body;
+      accObserver.observe(accPanel, { childList: true, subtree: true });
+      decorateAdminAccountRows();
+    }, 600);
   })();
   </script>
 
