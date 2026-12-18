@@ -2,7 +2,7 @@
   "name": "مكتبة الطلبة - الإدارة",
   "short_name": "المكتبة",
   "start_url": "./index.html",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#f8fafc",
   "theme_color": "#0d9488",
   "lang": "ar",
