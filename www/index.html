@@ -486,6 +486,10 @@
                                         <button id="btn-nav-admin-communities" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-teal-800 hover:bg-teal-50">
             <span>إدارة المجتمعات</span>
           </button>
+            <button id="btn-nav-admin-social" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-indigo-800 bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200/70">
+              <i data-lucide="messages-square" class="w-4 h-4 shrink-0 text-indigo-600"></i>
+              <span>إنجازات الأصدقاء والدردشات</span>
+            </button>
 <button id="btn-nav-targeted-notif" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-indigo-800 hover:bg-indigo-50">
             <span>إشعارات موجّهة ذكية</span>
           </button>
@@ -1005,6 +1009,7 @@
         <button type="button" data-acc-cat="friend" class="acc-cat-btn px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">الصديق الوفي (<span id="acc-cnt-friend">0</span>)</button>
         <button type="button" data-acc-cat="group" class="acc-cat-btn px-3 py-1.5 rounded-full bg-purple-50 text-purple-800 border border-purple-200">الشلّة (<span id="acc-cnt-group">0</span>)</button>
         <button type="button" data-acc-cat="suspicious" class="acc-cat-btn px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">مشبوهة (<span id="acc-cnt-suspicious">0</span>)</button>
+        <button type="button" data-acc-cat="deleted" class="acc-cat-btn px-3 py-1.5 rounded-full bg-slate-800 text-white border border-slate-800">محذوفة (<span id="acc-cnt-deleted">0</span>)</button>
         <select id="accounts-year-filter" class="mr-auto px-2.5 py-1.5 rounded-full border border-slate-300 bg-white text-[11px] font-extrabold text-slate-700">
           <option value="all">كل السنوات</option>
           <option value="1">السنة 1</option>
@@ -1013,6 +1018,7 @@
           <option value="4">السنة 4</option>
         </select>
       </div>
+      <div id="accounts-action-status" class="hidden rounded-xl border px-3.5 py-2.5 text-xs font-extrabold"></div>
       <input id="accounts-search-input" type="text" placeholder="ابحث بالاسم الثلاثي أو رقم الهاتف..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs font-bold outline-none focus:border-teal-500" />
 
       <div class="overflow-x-auto border border-slate-200 rounded-2xl">
@@ -1026,11 +1032,12 @@
               <th class="px-2.5 py-2.5 whitespace-nowrap">كلمة المرور</th>
               <th class="px-2.5 py-2.5 whitespace-nowrap">التصنيف</th>
               <th class="px-2.5 py-2.5 whitespace-nowrap">آخر تحديث</th>
+              <th class="px-2.5 py-2.5 whitespace-nowrap">الحالة</th>
               <th class="px-2.5 py-2.5 whitespace-nowrap">إجراءات</th>
             </tr>
           </thead>
           <tbody id="accounts-table-tbody" class="divide-y divide-slate-100">
-            <tr><td colspan="8" class="p-4 text-center text-slate-400">اضغط «تحديث ↻» لجلب الحسابات المسجلة.</td></tr>
+            <tr><td colspan="9" class="p-4 text-center text-slate-400">اضغط «تحديث ↻» لجلب الحسابات المسجلة.</td></tr>
           </tbody>
         </table>
       </div>
@@ -3378,6 +3385,7 @@
     // =========================================================================
     (function initAdminAccountsManager() {
       let cachedAccounts = [];
+      let cachedDeletedAccounts = [];
 
       let activeAccCat = 'all';
       function classifyAccounts(list) {
@@ -3423,6 +3431,14 @@
         const q = (document.getElementById('accounts-search-input')?.value || '').trim().toLowerCase();
         const yrFilter = document.getElementById('accounts-year-filter')?.value || 'all';
         const classified = classifyAccounts(cachedAccounts);
+        const deletedList = (cachedDeletedAccounts || []).map(d => ({
+          ...(d.profile || {}),
+          _devId: d.deviceId || d.id || '',
+          _deleted: true,
+          _deletedAt: d.deletedAt || 0,
+          _codesCount: Array.isArray(d.codesSnapshot) ? d.codesSnapshot.length : 0,
+          _badge: '<span class="inline-flex px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 border border-slate-300 text-[10px] font-extrabold whitespace-nowrap">محذوف</span>'
+        }));
 
         const setCnt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
         setCnt('acc-cnt-all', classified.length);
@@ -3430,13 +3446,19 @@
         setCnt('acc-cnt-friend', classified.filter(x => x._isFriend).length);
         setCnt('acc-cnt-group', classified.filter(x => x._isGroup).length);
         setCnt('acc-cnt-suspicious', classified.filter(x => x._isSuspicious).length);
+        setCnt('acc-cnt-deleted', deletedList.length);
 
-        const filtered = classified.filter(a => {
+        const sourceList = activeAccCat === 'deleted'
+          ? deletedList
+          : (activeAccCat === 'all' ? [...classified, ...deletedList] : classified);
+        const filtered = sourceList.filter(a => {
           if (yrFilter !== 'all' && String(a.year || '') !== yrFilter) return false;
-          if (activeAccCat === 'single' && a._cat !== 'single') return false;
-          if (activeAccCat === 'friend' && !a._isFriend) return false;
-          if (activeAccCat === 'group' && !a._isGroup) return false;
-          if (activeAccCat === 'suspicious' && !a._isSuspicious) return false;
+          if (activeAccCat !== 'deleted' && activeAccCat !== 'all') {
+            if (activeAccCat === 'single' && a._cat !== 'single') return false;
+            if (activeAccCat === 'friend' && !a._isFriend) return false;
+            if (activeAccCat === 'group' && !a._isGroup) return false;
+            if (activeAccCat === 'suspicious' && !a._isSuspicious) return false;
+          }
           if (q) {
             return (a.fullName || '').toLowerCase().includes(q) || (a.phone || '').toLowerCase().includes(q);
           }
@@ -3445,14 +3467,21 @@
 
         if (!tbody) return;
         if (!filtered.length) {
-          tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-slate-400 font-bold">لا توجد حسابات مطابقة للتصنيف أو السنة المحددة.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="9" class="p-4 text-center text-slate-400 font-bold">لا توجد حسابات مطابقة للتصنيف أو السنة المحددة.</td></tr>';
           return;
         }
         tbody.innerHTML = filtered.map((a, i) => {
-          const dt = a.updatedAt ? new Date(a.updatedAt).toLocaleDateString('ar-SY') : '—';
+          const ts = a._deleted ? a._deletedAt : a.updatedAt;
+          const dt = ts ? new Date(ts).toLocaleDateString('ar-SY') : '—';
           const phoneDigits = String(a.phone || '').replace(/\D/g, '');
           const waPhone = phoneDigits.startsWith('9630') ? '963' + phoneDigits.slice(4) : (phoneDigits.startsWith('0') ? '963' + phoneDigits.slice(1) : (phoneDigits.startsWith('963') ? phoneDigits : '963' + phoneDigits));
-          return `<tr class="hover:bg-slate-50">
+          const statusCell = a._deleted
+            ? '<span class="inline-flex px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 text-[10px] font-extrabold whitespace-nowrap">محذوف 🗑</span>'
+            : '<span class="inline-flex px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold whitespace-nowrap">نشط ✓</span>';
+          const actionCell = a._deleted
+            ? `<button type="button" data-restore-acc-dev="${escapeHtml(a._devId)}" data-restore-acc-name="${escapeHtml(a.fullName || 'الطالب')}" class="btn-adm-restore-acc px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold whitespace-nowrap">إرجاع الحساب</button>`
+            : `<button type="button" data-del-acc-dev="${escapeHtml(a._devId)}" data-del-acc-name="${escapeHtml(a.fullName || 'الطالب')}" class="btn-adm-delete-acc px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold whitespace-nowrap">مسح الحساب</button>`;
+          return `<tr class="${a._deleted ? 'bg-rose-50/40' : 'hover:bg-slate-50'}">
             <td class="px-2.5 py-2.5 font-bold text-slate-500 whitespace-nowrap">${i + 1}</td>
             <td class="px-2.5 py-2.5 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(a.fullName || '—')}</td>
             <td class="px-2.5 py-2.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 font-bold whitespace-nowrap">السنة ${a.year || '-'}</span></td>
@@ -3466,9 +3495,8 @@
             </td>
             <td class="px-2.5 py-2.5 whitespace-nowrap">${a._badge}</td>
             <td class="px-2.5 py-2.5 text-slate-500 whitespace-nowrap">${escapeHtml(dt)}</td>
-            <td class="px-2.5 py-2.5 whitespace-nowrap">
-              <button type="button" data-del-acc-dev="${escapeHtml(a._devId)}" data-del-acc-name="${escapeHtml(a.fullName || 'الطالب')}" class="btn-adm-delete-acc px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold">مسح الحساب</button>
-            </td>
+            <td class="px-2.5 py-2.5 whitespace-nowrap">${statusCell}</td>
+            <td class="px-2.5 py-2.5 whitespace-nowrap">${actionCell}</td>
           </tr>`;
         }).join('');
       }
@@ -3511,19 +3539,206 @@
           delBtn.disabled = true;
           delBtn.textContent = 'جارٍ المسح...';
           try {
+            const normN = (x) => String(x || '').trim().replace(/\s+/g, ' ');
+            const normP = (x) => String(x || '').replace(/\D/g, '').slice(-9);
+            const accObj = cachedAccounts.find(x => (x.deviceId || x.id || '') === dev) || { deviceId: dev, fullName: nm };
+            const codesSnapshot = [];
+            const leaderboardSnapshot = [];
+            let giftSnapshot = null;
+
             if (firestoreDb) {
-              await firestoreDb.collection('student_profiles').doc(dev).set({ deleted: true, deletedAt: Date.now() }, { merge: true }).catch(() => {});
+              // 1) Snapshot profile (prefer live Firestore doc)
+              let liveProfile = { ...accObj };
+              try {
+                const pDoc = await firestoreDb.collection('student_profiles').doc(dev).get();
+                if (pDoc.exists) liveProfile = { ...liveProfile, ...(pDoc.data() || {}) };
+              } catch {}
+
+              // 2) Snapshot & unlink/disable linked activation codes (never delete code doc)
+              try {
+                const cSnap = await firestoreDb.collection('activation_codes').get();
+                const accPhone = normP(liveProfile.phone || '');
+                const accName = normN(liveProfile.fullName || '');
+                for (const cd of cSnap.docs) {
+                  const c = cd.data() || {};
+                  const matchesDev = (c.usedByDevice === dev) || (Array.isArray(c.usedDevices) && c.usedDevices.includes(dev));
+                  const matchesName = accName && ((c.usedByName && normN(c.usedByName) === accName) || (Array.isArray(c.usedNames) && c.usedNames.some(n => normN(n) === accName)));
+                  const matchesPhone = accPhone && ((c.usedByPhone && normP(c.usedByPhone) === accPhone) || (Array.isArray(c.usedPhones) && c.usedPhones.some(p => normP(p) === accPhone)));
+                  if (matchesDev || matchesName || matchesPhone) {
+                    codesSnapshot.push({
+                      id: cd.id,
+                      previous: {
+                        used: Boolean(c.used),
+                        disabled: Boolean(c.disabled),
+                        usedByDevice: c.usedByDevice || null,
+                        usedByName: c.usedByName || null,
+                        usedByPhone: c.usedByPhone || null,
+                        usedDevices: Array.isArray(c.usedDevices) ? c.usedDevices : [],
+                        usedNames: Array.isArray(c.usedNames) ? c.usedNames : [],
+                        usedPhones: Array.isArray(c.usedPhones) ? c.usedPhones : [],
+                        usedAccounts: Array.isArray(c.usedAccounts) ? c.usedAccounts : []
+                      }
+                    });
+                    const newDevices = (Array.isArray(c.usedDevices) ? c.usedDevices : []).filter(x => x !== dev);
+                    const newNames = (Array.isArray(c.usedNames) ? c.usedNames : []).filter(x => !accName || normN(x) !== accName);
+                    const newPhones = (Array.isArray(c.usedPhones) ? c.usedPhones : []).filter(x => !accPhone || normP(x) !== accPhone);
+                    const newAccs = (Array.isArray(c.usedAccounts) ? c.usedAccounts : []).filter(x => x && x.deviceId !== dev && (!accName || normN(x.fullName) !== accName));
+                    const maxU = Number(c.maxUses) || (c.codeType === 'friend' ? 2 : 1);
+                    const isShared = maxU > 1 && (newDevices.length > 0 || newAccs.length > 0);
+                    await firestoreDb.collection('activation_codes').doc(cd.id).update(
+                      isShared
+                        ? { usedDevices: newDevices, usedNames: newNames, usedPhones: newPhones, usedAccounts: newAccs }
+                        : { disabled: true, disabledReason: 'account_deleted', used: false, usedByDevice: null, usedByName: null, usedByPhone: null, usedDevices: [], usedNames: [], usedPhones: [], usedAccounts: [] }
+                    ).catch(() => {});
+                  }
+                }
+              } catch {}
+
+              // 3) Snapshot & delete weekly_leaderboard entries for this device
+              try {
+                const lbSnap = await firestoreDb.collection('weekly_leaderboard').get();
+                for (const ld of lbSnap.docs) {
+                  const ldata = ld.data() || {};
+                  if (ldata.deviceId === dev || ld.id.endsWith('_' + dev)) {
+                    leaderboardSnapshot.push({ id: ld.id, data: ldata });
+                    await firestoreDb.collection('weekly_leaderboard').doc(ld.id).delete().catch(() => {});
+                  }
+                }
+              } catch {}
+
+              // 4) Snapshot & delete gift_rewards for this device
+              try {
+                const gDoc = await firestoreDb.collection('gift_rewards').doc(dev).get();
+                if (gDoc.exists) {
+                  giftSnapshot = gDoc.data() || null;
+                  await firestoreDb.collection('gift_rewards').doc(dev).delete().catch(() => {});
+                }
+              } catch {}
+
+              // 5) Save full backup in deleted_accounts for restore
+              const deletedAt = Date.now();
+              const backupRec = {
+                deviceId: dev,
+                deletedAt,
+                profile: liveProfile,
+                codesSnapshot,
+                leaderboardSnapshot,
+                giftSnapshot
+              };
+              try {
+                await firestoreDb.collection('deleted_accounts').doc(dev).set(backupRec);
+              } catch (bkErr) {
+                const st = document.getElementById('accounts-action-status');
+                if (st) {
+                  st.className = 'rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-3.5 py-2.5 text-xs font-extrabold';
+                  st.textContent = '⚠ تنبيه: تعذّر حفظ نسخة الاسترجاع في Firebase (تأكد من إضافة قاعدة deleted_accounts في Firestore Rules ثم Publish).';
+                  st.classList.remove('hidden');
+                }
+              }
+
+              // 6) Signal live deletion to student app & remove profile + deletion request
+              await firestoreDb.collection('student_profiles').doc(dev).set({ deleted: true, deletedAt }, { merge: true }).catch(() => {});
               await firestoreDb.collection('student_profiles').doc(dev).delete();
               await firestoreDb.collection('account_deletion_requests').doc(dev).delete().catch(() => {});
+
+              cachedDeletedAccounts = [{ id: dev, ...backupRec }, ...cachedDeletedAccounts.filter(x => (x.deviceId || x.id) !== dev)];
+            } else {
+              cachedDeletedAccounts = [{ id: dev, deviceId: dev, deletedAt: Date.now(), profile: { ...accObj }, codesSnapshot: [], leaderboardSnapshot: [], giftSnapshot: null }, ...cachedDeletedAccounts.filter(x => (x.deviceId || x.id) !== dev)];
             }
-            if (window.logAdminAudit) window.logAdminAudit('مسح حساب مباشر', nm);
+            if (window.logAdminAudit) window.logAdminAudit('مسح حساب شامل', `${nm} (${codesSnapshot.length} كود)`);
             cachedAccounts = cachedAccounts.filter(x => (x.deviceId || x.id || '') !== dev);
             renderAccountsTable();
-            if (typeof showToast === 'function') showToast(`تم مسح حساب «${nm}» وإخراجه من التطبيق فوراً ✓`);
+            const okMsg = `تم مسح حساب «${nm}» بنجاح ✓ — يمكنك إرجاعه الآن من زر «إرجاع الحساب».`;
+            const stEl = document.getElementById('accounts-action-status');
+            if (stEl) {
+              stEl.className = 'rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 px-3.5 py-2.5 text-xs font-extrabold';
+              stEl.textContent = okMsg;
+              stEl.classList.remove('hidden');
+            }
+            if (typeof showToast === 'function') showToast(okMsg);
           } catch (err) {
             alert('تعذر مسح الحساب: ' + (err.code || err.message || 'خطأ في الاتصال'));
             delBtn.disabled = false;
             delBtn.textContent = 'مسح الحساب';
+          }
+          return;
+        }
+
+        const resBtn = e.target.closest?.('.btn-adm-restore-acc');
+        if (resBtn) {
+          const dev = (resBtn.getAttribute('data-restore-acc-dev') || '').trim();
+          const nm = resBtn.getAttribute('data-restore-acc-name') || 'الطالب';
+          if (!dev) return;
+          if (resBtn.getAttribute('data-armed') !== '1') {
+            resBtn.setAttribute('data-armed', '1');
+            resBtn.textContent = 'تأكيد الإرجاع؟';
+            resBtn.className = 'btn-adm-restore-acc px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold whitespace-nowrap';
+            clearTimeout(resBtn._armTimer);
+            resBtn._armTimer = setTimeout(() => {
+              if (resBtn.isConnected) {
+                resBtn.removeAttribute('data-armed');
+                resBtn.textContent = 'إرجاع الحساب';
+                resBtn.className = 'btn-adm-restore-acc px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold whitespace-nowrap';
+              }
+            }, 4000);
+            return;
+          }
+          clearTimeout(resBtn._armTimer);
+          resBtn.removeAttribute('data-armed');
+          resBtn.disabled = true;
+          resBtn.textContent = 'جارٍ الإرجاع...';
+          try {
+            const rec = cachedDeletedAccounts.find(x => (x.deviceId || x.id) === dev);
+            if (!rec) throw new Error('لم يُعثر على نسخة الحساب المحذوف');
+            if (firestoreDb) {
+              const prof = { ...(rec.profile || {}) };
+              delete prof.deleted;
+              delete prof.deletedAt;
+              prof.restoredAt = Date.now();
+              prof.updatedAt = Date.now();
+              prof.sessionActive = false;
+              prof.activeDeviceId = '';
+              await firestoreDb.collection('student_profiles').doc(dev).set(prof, { merge: false });
+
+              for (const cs of (rec.codesSnapshot || [])) {
+                if (cs && cs.id && cs.previous) {
+                  await firestoreDb.collection('activation_codes').doc(cs.id).update({
+                    ...cs.previous,
+                    disabledReason: null
+                  }).catch(() => {});
+                }
+              }
+              for (const ls of (rec.leaderboardSnapshot || [])) {
+                if (ls && ls.id && ls.data) {
+                  await firestoreDb.collection('weekly_leaderboard').doc(ls.id).set(ls.data, { merge: true }).catch(() => {});
+                }
+              }
+              if (rec.giftSnapshot) {
+                await firestoreDb.collection('gift_rewards').doc(dev).set(rec.giftSnapshot, { merge: true }).catch(() => {});
+              }
+              await firestoreDb.collection('deleted_accounts').doc(dev).delete();
+              if (window.logAdminAudit) window.logAdminAudit('إرجاع حساب محذوف', nm);
+              await _loadRegisteredAccountsInner();
+            } else {
+              const prof = { ...(rec.profile || {}) };
+              delete prof.deleted; delete prof.deletedAt;
+              prof.updatedAt = Date.now();
+              cachedAccounts = [{ ...prof, id: dev, deviceId: dev }, ...cachedAccounts.filter(x => (x.deviceId || x.id) !== dev)];
+              cachedDeletedAccounts = cachedDeletedAccounts.filter(x => (x.deviceId || x.id) !== dev);
+              renderAccountsTable();
+            }
+            const rMsg = `تم إرجاع حساب «${nm}» مع الكود وبياناته بنجاح ✓`;
+            const stEl = document.getElementById('accounts-action-status');
+            if (stEl) {
+              stEl.className = 'rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 px-3.5 py-2.5 text-xs font-extrabold';
+              stEl.textContent = rMsg;
+              stEl.classList.remove('hidden');
+            }
+            if (typeof showToast === 'function') showToast(rMsg);
+          } catch (err) {
+            alert('تعذر إرجاع الحساب: ' + (err.code || err.message || 'خطأ في الاتصال'));
+            resBtn.disabled = false;
+            resBtn.textContent = 'إرجاع الحساب';
           }
         }
       });
@@ -3550,15 +3765,25 @@
       async function _loadRegisteredAccountsInner() {
         const tbody = document.getElementById('accounts-table-tbody');
         if (!firestoreDb) {
-          if (tbody) tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-rose-500 font-bold">لا يوجد اتصال بـ Firestore حالياً.</td></tr>';
+          if (tbody) tbody.innerHTML = '<tr><td colspan="9" class="p-4 text-center text-rose-500 font-bold">لا يوجد اتصال بـ Firestore حالياً.</td></tr>';
           return;
         }
         try {
-          const snap = await firestoreDb.collection('student_profiles').get();
+          const [snap, delSnap] = await Promise.all([
+            firestoreDb.collection('student_profiles').get(),
+            firestoreDb.collection('deleted_accounts').get().catch(() => null)
+          ]);
           const rows = [];
           snap.forEach(doc => { const dd = doc.data() || {}; rows.push({ ...dd, id: doc.id, deviceId: dd.deviceId || doc.id }); });
           rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
           cachedAccounts = rows;
+
+          const delRows = [];
+          if (delSnap) {
+            delSnap.forEach(doc => { const dd = doc.data() || {}; delRows.push({ ...dd, id: doc.id, deviceId: dd.deviceId || doc.id }); });
+            delRows.sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+          }
+          cachedDeletedAccounts = delRows;
 
           const total = rows.length;
           const byY = { 1: 0, 2: 0, 3: 0, 4: 0 };
@@ -3574,7 +3799,7 @@
           renderAccountsTable();
         } catch (err) {
           const code = (err && err.code) ? ` (${err.code})` : '';
-          if (tbody) tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-rose-500 font-bold">تعذر جلب الحسابات${code}.</td></tr>`;
+          if (tbody) tbody.innerHTML = `<tr><td colspan="9" class="p-4 text-center text-rose-500 font-bold">تعذر جلب الحسابات${code}.</td></tr>`;
         }
       }
 
@@ -3995,23 +4220,56 @@
         }
       } else if (t.closest('[data-reset-score]')) {
         const b = t.closest('[data-reset-score]');
-        const dev = b.getAttribute('data-reset-score');
-        if (!confirm('تصفير نقاط هذا الطالب في الدورة الحالية؟')) return;
+        const dev = (b.getAttribute('data-reset-score') || '').trim();
+        if (!dev) return;
+        if (b.getAttribute('data-armed') !== '1') {
+          b.setAttribute('data-armed', '1');
+          b.dataset.origLabel = b.textContent;
+          b.textContent = 'تأكيد التصفير؟';
+          clearTimeout(b._armTimer);
+          b._armTimer = setTimeout(() => {
+            if (b.isConnected) {
+              b.removeAttribute('data-armed');
+              b.textContent = b.dataset.origLabel || 'تصفير النقاط';
+            }
+          }, 4000);
+          return;
+        }
+        clearTimeout(b._armTimer);
+        b.removeAttribute('data-armed');
         b.disabled = true;
+        b.textContent = 'جارٍ التصفير...';
         try {
+          const now = Date.now();
           const wk = (() => {
             const x = new Date();
             const mon = new Date(x);
             mon.setDate(x.getDate() - ((x.getDay() + 6) % 7));
             return mon.toISOString().slice(0, 10);
           })();
-          await firestoreDb.collection('weekly_leaderboard').doc(`${wk}_${dev}`).set({ correct: 0, updatedAt: Date.now() }, { merge: true });
+          // 1) Zero current week doc + ALL historical leaderboard docs for this device
+          await firestoreDb.collection('weekly_leaderboard').doc(`${wk}_${dev}`).set({ deviceId: dev, weekId: wk, correct: 0, score: 0, updatedAt: now }, { merge: true });
+          const lbSnap = await firestoreDb.collection('weekly_leaderboard').get().catch(() => null);
+          if (lbSnap) {
+            const jobs = [];
+            lbSnap.forEach(doc => {
+              const d = doc.data() || {};
+              if (d.deviceId === dev || doc.id.endsWith('_' + dev)) {
+                jobs.push(firestoreDb.collection('weekly_leaderboard').doc(doc.id).set({ correct: 0, score: 0, updatedAt: now }, { merge: true }).catch(() => {}));
+              }
+            });
+            await Promise.all(jobs);
+          }
+          // 2) Signal student app to clear its local score counters immediately
+          await firestoreDb.collection('student_profiles').doc(dev).set({ resetScoreAt: now, updatedAt: now }, { merge: true }).catch(() => {});
           if (window.logAdminAudit) window.logAdminAudit('تصفير نقاط', dev);
-          alert('تم تصفير نقاط الطالب ✓');
+          if (typeof showToast === 'function') showToast('تم تصفير نقاط الطالب بالكامل ✓');
+          await refreshAccountControls();
         } catch (err) {
           alert('تعذر تصفير النقاط: ' + (err.code || err.message || 'خطأ في الاتصال'));
         } finally {
           b.disabled = false;
+          b.textContent = b.dataset.origLabel || 'تصفير النقاط';
         }
       } else if (t.closest('[id^="tab-admin-"]:not(#tab-admin-requests)')) {
         document.getElementById('panel-admin-requests')?.classList.add('hidden');
@@ -4908,18 +5166,23 @@
           box.innerHTML = '<p class="text-center text-slate-400 font-bold py-6">لا توجد مجتمعات منشأة بعد.</p>';
           return;
         }
-        box.innerHTML = rows.map(c => `
+        box.innerHTML = rows.map(c => {
+          const memCnt = Array.isArray(c.members) ? c.members.length : 0;
+          const maxM = Number(c.maxMembers) || 10;
+          const isFull = memCnt >= maxM;
+          return `
           <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-extrabold text-slate-900">${esc(c.name || c.id)} <code class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px]" dir="ltr">${esc(c.id)}</code></div>
-              <div class="text-[11px] text-slate-500 mt-0.5">المنشئ: ${esc(c.creatorName || '—')} • الأعضاء: ${Array.isArray(c.members) ? c.members.length : 0}</div>
+              <div class="font-extrabold text-slate-900">${esc(c.name || c.id)} <code class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px]" dir="ltr">${esc(c.id)}</code>${isFull ? ' <span class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold">مكتمل</span>' : ''}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">المنشئ: ${esc(c.creatorName || '—')} • الأعضاء: <span class="${isFull ? 'font-extrabold text-rose-600' : 'font-bold text-slate-700'}">${memCnt}/${maxM}</span></div>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" data-adm-view-comm="${esc(c.id)}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 text-[11px] font-bold">عرض الرسائل</button>
               <button type="button" data-adm-del-comm="${esc(c.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold">حذف المجتمع</button>
             </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
       } catch (err) {
         box.innerHTML = `<p class="text-center text-rose-600 font-bold py-4">تعذر الجلب: ${esc(err.code || err.message || '')}</p>`;
       }
@@ -4979,6 +5242,244 @@
           await firestoreDb.collection('communities').doc(cid).collection('messages').doc(mid).delete();
           viewCommMessages(cid);
         } catch {}
+      }
+    });
+  })();
+  </script>
+
+
+  <!-- Admin Social Feed & Private Chats Moderation Modal -->
+  <div id="admin-social-modal" class="hidden fixed inset-0 z-[9992] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 bg-gradient-to-l from-indigo-700 to-violet-800 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm font-black">🛡️ إدارة إنجازات الأصدقاء والمحادثات الخاصة</h3>
+          <p class="text-[10px] text-indigo-100 font-bold">مراقبة، حذف منشورات ورسائل، حظر أو حذف أي محادثة</p>
+        </div>
+        <button type="button" data-close-modal="admin-social-modal" class="p-1.5 rounded-lg hover:bg-white/20 font-black">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 p-2 bg-slate-100 border-b border-slate-200 shrink-0 text-xs font-extrabold">
+        <button type="button" data-adm-soc-tab="posts" class="adm-soc-tab py-2 rounded-xl bg-white text-indigo-700 shadow-sm">المنشورات (<span id="adm-soc-posts-cnt">0</span>)</button>
+        <button type="button" data-adm-soc-tab="chats" class="adm-soc-tab py-2 rounded-xl text-slate-600">المحادثات الخاصة (<span id="adm-soc-chats-cnt">0</span>)</button>
+      </div>
+
+      <div id="adm-soc-status" class="hidden mx-3 mt-2 rounded-xl border px-3 py-2 text-xs font-extrabold"></div>
+
+      <div id="adm-soc-panel-posts" class="flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50/70 text-xs"></div>
+      <div id="adm-soc-panel-chats" class="hidden flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50/70 text-xs"></div>
+      <div id="adm-soc-panel-msgs" class="hidden flex-1 flex flex-col overflow-hidden bg-slate-50 text-xs">
+        <div class="px-3 py-2 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <button id="btn-adm-soc-back" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-black">رجوع</button>
+            <div id="adm-soc-msgs-title" class="font-black text-slate-900 truncate">—</div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button id="btn-adm-soc-toggle-block" type="button" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold">حظر</button>
+            <button id="btn-adm-soc-del-chat" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold">حذف المحادثة</button>
+          </div>
+        </div>
+        <div id="adm-soc-msgs-list" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script id="admin-social-moderation-script">
+  (function () {
+    let activeChatId = '';
+    let activeChatStatus = 'accepted';
+
+    function esc(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function setSt(msg, isErr) {
+      const el = document.getElementById('adm-soc-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'mx-3 mt-2 rounded-xl border px-3 py-2 text-xs font-extrabold ' + (isErr ? 'border-rose-200 bg-rose-50 text-rose-700' : 'border-emerald-200 bg-emerald-50 text-emerald-800');
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    function switchTab(tab) {
+      ['posts', 'chats', 'msgs'].forEach(p => {
+        document.getElementById('adm-soc-panel-' + p)?.classList.toggle('hidden', p !== tab);
+      });
+      document.querySelectorAll('.adm-soc-tab').forEach(b => {
+        const active = b.getAttribute('data-adm-soc-tab') === tab;
+        b.className = 'adm-soc-tab py-2 rounded-xl ' + (active ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600');
+      });
+    }
+
+    async function loadPosts() {
+      const box = document.getElementById('adm-soc-panel-posts');
+      if (!box) return;
+      if (!firestoreDb) { box.innerHTML = '<div class="text-center text-rose-500 font-bold py-6">لا يوجد اتصال بـ Firestore.</div>'; return; }
+      box.innerHTML = '<div class="text-center text-slate-400 font-bold py-6">جارٍ التحميل...</div>';
+      try {
+        const snap = await firestoreDb.collection('social_posts').orderBy('createdAt', 'desc').limit(80).get();
+        const cntEl = document.getElementById('adm-soc-posts-cnt');
+        if (cntEl) cntEl.textContent = String(snap.size);
+        if (snap.empty) { box.innerHTML = '<div class="text-center text-slate-400 font-bold py-6">لا توجد منشورات حالياً.</div>'; return; }
+        const rows = [];
+        snap.forEach(d => {
+          const p = d.data() || {};
+          const dt = p.createdAt ? new Date(p.createdAt).toLocaleDateString('ar-SY') : '';
+          rows.push(
+            '<div class="p-3 rounded-2xl bg-white border border-slate-200 flex items-start justify-between gap-2">'
+            + '<div class="min-w-0 flex-1 space-y-1">'
+            + '<div class="font-black text-slate-900">' + esc(p.authorName || 'طالب') + ' <span class="text-[10px] font-bold text-slate-400">· السنة ' + esc(p.authorYear || '-') + (dt ? ' · ' + esc(dt) : '') + '</span></div>'
+            + '<div class="text-slate-700 font-bold whitespace-pre-wrap break-words">' + esc(p.text || '') + '</div>'
+            + (p.communityId ? '<div class="text-[10px] font-mono font-black text-violet-700" dir="ltr">' + esc(p.communityId) + '</div>' : '')
+            + '</div>'
+            + '<button type="button" data-adm-del-post="' + esc(d.id) + '" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold shrink-0">حذف</button>'
+            + '</div>'
+          );
+        });
+        box.innerHTML = rows.join('');
+      } catch {
+        box.innerHTML = '<div class="text-center text-rose-500 font-bold py-6">تعذر تحميل المنشورات (تأكد من قواعد social_posts).</div>';
+      }
+    }
+
+    async function loadChats() {
+      const box = document.getElementById('adm-soc-panel-chats');
+      if (!box) return;
+      if (!firestoreDb) { box.innerHTML = '<div class="text-center text-rose-500 font-bold py-6">لا يوجد اتصال بـ Firestore.</div>'; return; }
+      box.innerHTML = '<div class="text-center text-slate-400 font-bold py-6">جارٍ التحميل...</div>';
+      try {
+        const snap = await firestoreDb.collection('private_chats').get();
+        const cntEl = document.getElementById('adm-soc-chats-cnt');
+        if (cntEl) cntEl.textContent = String(snap.size);
+        if (snap.empty) { box.innerHTML = '<div class="text-center text-slate-400 font-bold py-6">لا توجد محادثات خاصة حالياً.</div>'; return; }
+        const items = [];
+        snap.forEach(d => items.push({ id: d.id, ...(d.data() || {}) }));
+        items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        box.innerHTML = items.map(c => {
+          const names = c.participantNames ? Object.values(c.participantNames).join(' ↔ ') : 'طالبان';
+          const badge = c.status === 'accepted'
+            ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">نشطة</span>'
+            : (c.status === 'blocked'
+              ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">محظورة</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">طلب معلّق</span>');
+          return '<div class="p-3 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-2">'
+            + '<div class="min-w-0 flex-1 space-y-0.5">'
+            + '<div class="flex items-center gap-1.5 flex-wrap"><span class="font-black text-slate-900">' + esc(names) + '</span>' + badge + '</div>'
+            + '<div class="text-[10px] font-bold text-slate-500 truncate">' + esc(c.lastMessage || 'لا توجد رسائل بعد') + '</div>'
+            + '</div>'
+            + '<button type="button" data-adm-open-chat="' + esc(c.id) + '" data-adm-chat-names="' + esc(names) + '" data-adm-chat-status="' + esc(c.status || 'pending') + '" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white text-[10px] font-black shrink-0">مراقبة</button>'
+            + '</div>';
+        }).join('');
+      } catch {
+        box.innerHTML = '<div class="text-center text-rose-500 font-bold py-6">تعذر تحميل المحادثات (تأكد من قواعد private_chats).</div>';
+      }
+    }
+
+    async function openChatMsgs(chatId, names, status) {
+      activeChatId = chatId;
+      activeChatStatus = status || 'accepted';
+      document.getElementById('adm-soc-msgs-title').textContent = names || 'محادثة';
+      const blkBtn = document.getElementById('btn-adm-soc-toggle-block');
+      if (blkBtn) blkBtn.textContent = activeChatStatus === 'blocked' ? 'فك الحظر' : 'حظر';
+      switchTab('msgs');
+      const box = document.getElementById('adm-soc-msgs-list');
+      if (!box) return;
+      box.innerHTML = '<div class="text-center text-slate-400 font-bold py-6">جارٍ تحميل الرسائل...</div>';
+      try {
+        const snap = await firestoreDb.collection('private_chats').doc(chatId).collection('messages').orderBy('createdAt', 'asc').get();
+        if (snap.empty) { box.innerHTML = '<div class="text-center text-slate-400 font-bold py-6">لا توجد رسائل داخل هذه المحادثة.</div>'; return; }
+        const rows = [];
+        snap.forEach(d => {
+          const m = d.data() || {};
+          rows.push(
+            '<div class="p-2.5 rounded-2xl bg-white border border-slate-200 flex items-start justify-between gap-2">'
+            + '<div class="min-w-0 flex-1">'
+            + '<div class="text-[10px] font-black text-indigo-700">' + esc(m.senderName || 'طالب') + '</div>'
+            + '<div class="text-slate-800 font-bold whitespace-pre-wrap break-words">' + esc(m.text || '') + '</div>'
+            + '</div>'
+            + '<button type="button" data-adm-del-msg="' + esc(d.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-black shrink-0">حذف</button>'
+            + '</div>'
+          );
+        });
+        box.innerHTML = rows.join('');
+      } catch {
+        box.innerHTML = '<div class="text-center text-rose-500 font-bold py-6">تعذر تحميل الرسائل.</div>';
+      }
+    }
+
+    function armButton(btn, confirmTxt, origTxt) {
+      if (btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1'; btn.textContent = confirmTxt;
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => { if (btn.isConnected) { btn.dataset.armed = '0'; btn.textContent = origTxt; } }, 3500);
+        return false;
+      }
+      clearTimeout(btn._t); btn.dataset.armed = '0'; btn.textContent = origTxt;
+      return true;
+    }
+
+    document.addEventListener('click', async (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#btn-nav-admin-social')) {
+        document.getElementById('admin-nav-menu')?.classList.add('hidden');
+        switchTab('posts');
+        document.getElementById('admin-social-modal')?.classList.remove('hidden');
+        loadPosts();
+        loadChats();
+      } else if (t.closest('.adm-soc-tab')) {
+        const tab = t.closest('.adm-soc-tab').getAttribute('data-adm-soc-tab');
+        switchTab(tab);
+        if (tab === 'posts') loadPosts();
+        else if (tab === 'chats') loadChats();
+      } else if (t.closest('[data-adm-del-post]')) {
+        const b = t.closest('[data-adm-del-post]');
+        if (!armButton(b, 'تأكيد؟', 'حذف')) return;
+        const pid = b.getAttribute('data-adm-del-post');
+        try {
+          await firestoreDb.collection('social_posts').doc(pid).delete();
+          setSt('تم حذف المنشور بنجاح ✓', false);
+          loadPosts();
+        } catch { setSt('تعذر حذف المنشور.', true); }
+      } else if (t.closest('[data-adm-open-chat]')) {
+        const b = t.closest('[data-adm-open-chat]');
+        openChatMsgs(b.getAttribute('data-adm-open-chat'), b.getAttribute('data-adm-chat-names'), b.getAttribute('data-adm-chat-status'));
+      } else if (t.closest('#btn-adm-soc-back')) {
+        switchTab('chats');
+        loadChats();
+      } else if (t.closest('[data-adm-del-msg]')) {
+        const b = t.closest('[data-adm-del-msg]');
+        if (!armButton(b, 'تأكيد؟', 'حذف')) return;
+        const mid = b.getAttribute('data-adm-del-msg');
+        try {
+          await firestoreDb.collection('private_chats').doc(activeChatId).collection('messages').doc(mid).delete();
+          setSt('تم حذف الرسالة ✓', false);
+          openChatMsgs(activeChatId, document.getElementById('adm-soc-msgs-title')?.textContent || '', activeChatStatus);
+        } catch { setSt('تعذر حذف الرسالة.', true); }
+      } else if (t.closest('#btn-adm-soc-toggle-block')) {
+        if (!activeChatId || !firestoreDb) return;
+        const nextStatus = activeChatStatus === 'blocked' ? 'accepted' : 'blocked';
+        try {
+          await firestoreDb.collection('private_chats').doc(activeChatId).update({ status: nextStatus, updatedAt: Date.now() });
+          activeChatStatus = nextStatus;
+          t.closest('#btn-adm-soc-toggle-block').textContent = nextStatus === 'blocked' ? 'فك الحظر' : 'حظر';
+          setSt(nextStatus === 'blocked' ? 'تم حظر المحادثة ✓' : 'تم فك الحظر عن المحادثة ✓', false);
+        } catch { setSt('تعذر تحديث حالة المحادثة.', true); }
+      } else if (t.closest('#btn-adm-soc-del-chat')) {
+        const b = t.closest('#btn-adm-soc-del-chat');
+        if (!armButton(b, 'تأكيد الحذف؟', 'حذف المحادثة')) return;
+        if (!activeChatId || !firestoreDb) return;
+        try {
+          const snap = await firestoreDb.collection('private_chats').doc(activeChatId).collection('messages').get();
+          await Promise.all(snap.docs.map(d => d.ref.delete().catch(() => {})));
+          await firestoreDb.collection('private_chats').doc(activeChatId).delete();
+          setSt('تم حذف المحادثة وجميع رسائلها ✓', false);
+          switchTab('chats');
+          loadChats();
+        } catch { setSt('تعذر حذف المحادثة.', true); }
       }
     });
   })();
