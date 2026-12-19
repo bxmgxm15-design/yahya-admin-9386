@@ -558,6 +558,9 @@
             <button id="btn-nav-admin-greetings" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-pink-800 hover:bg-pink-50">
               <span>👋</span><span>إدارة التحيات اليومية</span>
             </button>
+            <button id="btn-nav-admin-dq" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-amber-800 hover:bg-amber-50">
+              <span>💡</span><span>إدارة الأسئلة اليومية</span>
+            </button>
             <button id="btn-nav-admin-tasks" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-teal-800 hover:bg-teal-50">
               <span>✅</span><span>المهام اليومية والأسبوعية</span>
             </button>
@@ -3607,7 +3610,7 @@
             : '<span class="inline-flex px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold whitespace-nowrap">نشط ✓</span>';
           const actionCell = a._deleted
             ? `<button type="button" data-restore-acc-dev="${escapeHtml(a._devId)}" data-restore-acc-name="${escapeHtml(a.fullName || 'الطالب')}" class="btn-adm-restore-acc px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold whitespace-nowrap">إرجاع الحساب</button>`
-            : `<button type="button" data-del-acc-dev="${escapeHtml(a._devId)}" data-del-acc-name="${escapeHtml(a.fullName || 'الطالب')}" class="btn-adm-delete-acc px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold whitespace-nowrap">مسح الحساب</button>`;
+            : `<div class="inline-flex items-center gap-1.5 whitespace-nowrap"><button type="button" data-adm-open-edit-stu="${escapeHtml(a._devId)}" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold whitespace-nowrap">✏️ تعديل الحساب</button><button type="button" data-del-acc-dev="${escapeHtml(a._devId)}" data-del-acc-name="${escapeHtml(a.fullName || 'الطالب')}" class="btn-adm-delete-acc px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-extrabold whitespace-nowrap">مسح الحساب</button></div>`;
           return `<tr class="${a._deleted ? 'bg-rose-50/40' : 'hover:bg-slate-50'}">
             <td class="px-2.5 py-2.5 font-bold text-slate-500 whitespace-nowrap">${i + 1}</td>
             <td class="px-2.5 py-2.5 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(a.fullName || '—')}</td>
@@ -6321,7 +6324,7 @@
   </script>
 
 
-  <div id="admin-edit-student-modal" class="hidden fixed inset-0 z-[9996] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3">
+  <div id="admin-edit-student-modal" class="hidden fixed inset-0 z-[9996] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto overscroll-contain">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-4 py-3.5 bg-gradient-to-l from-indigo-600 to-sky-700 text-white flex items-center justify-between">
         <div>
@@ -6431,24 +6434,7 @@
     } catch {}
 
     // 3) Inject "تعديل البيانات" + Student ID badge into every row of the Admin Accounts list
-    function decorateAdminAccountRows() {
-      const rows = document.querySelectorAll('[data-toggle-verify-dev]');
-      rows.forEach((btn) => {
-        const dev = btn.getAttribute('data-toggle-verify-dev');
-        if (!dev) return;
-        const card = btn.closest('.rounded-2xl, .rounded-xl, .border');
-        if (!card || card.getAttribute('data-v23-adm-row') === '1') return;
-        card.setAttribute('data-v23-adm-row', '1');
-        const actions = btn.parentElement;
-        if (!actions) return;
-        const editBtn = document.createElement('button');
-        editBtn.type = 'button';
-        editBtn.setAttribute('data-adm-open-edit-stu', dev);
-        editBtn.className = 'px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[11px] font-black shrink-0';
-        editBtn.textContent = '✏️ تعديل';
-        actions.appendChild(editBtn);
-      });
-    }
+    function decorateAdminAccountRows() { /* Edit button now rendered natively inside renderAccountsTable() */ }
 
     const accObserver = new MutationObserver(() => {
       clearTimeout(window.__admV23T);
@@ -6497,6 +6483,14 @@
           const payload = { fullName, year, phone, studentId, updatedAt: Date.now() };
           if (resetLock) payload.lastProfileEditAt = 0;
           await firestoreDb.collection('student_profiles').doc(dev).set(payload, { merge: true });
+        try {
+          await firestoreDb.collection('public_profiles').doc(dev).set({
+            fullName: payload.fullName,
+            studentId: payload.studentId,
+            year: payload.year,
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch {}
           if (window.logAdminAudit) window.logAdminAudit('تعديل بيانات طالب', `${fullName} (${studentId})`);
           if (st) { st.textContent = 'تم حفظ تعديلات الطالب لحظياً ✓'; st.className = 'p-2 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800 text-[11px] font-extrabold'; st.classList.remove('hidden'); }
         } catch (err) {
@@ -6868,6 +6862,127 @@
       } else if (t.closest('#btn-adm-gr-reset')) {
         resetCfg();
       }
+    });
+  })();
+  </script>
+
+  <!-- Admin Daily Questions Manager Modal -->
+  <div id="admin-dq-modal" class="hidden fixed inset-0 z-[9995] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto overscroll-contain">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden my-auto">
+      <div class="px-4 py-3.5 bg-gradient-to-l from-amber-500 to-orange-600 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm font-black">💡 إدارة الأسئلة اليومية (مكتبتي)</h3>
+          <p class="text-[10px] text-amber-100 font-bold mt-0.5">أضف أو عدّل أسئلة اختيار من متعدد (4 خيارات) — تتزامن فورياً</p>
+        </div>
+        <button id="btn-close-adm-dq" type="button" class="p-1.5 rounded-lg hover:bg-white/20 font-black">✕</button>
+      </div>
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-3 text-xs">
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
+          <label class="block font-black text-amber-900">وضع العرض للطلاب:</label>
+          <select id="adm-dq-mode" class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white font-bold text-slate-800 outline-none">
+            <option value="blend">دمج الأسئلة المخصّصة مع الأسئلة اليومية التلقائية</option>
+            <option value="custom">عرض الأسئلة المخصّصة أدناه فقط</option>
+          </select>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-black text-slate-800">➕ إضافة سؤال يومي جديد (4 خيارات)</div>
+          <textarea id="adm-dq-q" rows="2" placeholder="نص السؤال..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 outline-none"></textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            <input id="adm-dq-o0" type="text" placeholder="الخيار 1" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 outline-none" />
+            <input id="adm-dq-o1" type="text" placeholder="الخيار 2" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 outline-none" />
+            <input id="adm-dq-o2" type="text" placeholder="الخيار 3" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 outline-none" />
+            <input id="adm-dq-o3" type="text" placeholder="الخيار 4" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 outline-none" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            <select id="adm-dq-ans" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 outline-none">
+              <option value="0">الإجابة الصحيحة: الخيار 1</option>
+              <option value="1">الإجابة الصحيحة: الخيار 2</option>
+              <option value="2">الإجابة الصحيحة: الخيار 3</option>
+              <option value="3">الإجابة الصحيحة: الخيار 4</option>
+            </select>
+            <input id="adm-dq-why" type="text" placeholder="التعليل السريري (اختياري)" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 outline-none" />
+          </div>
+          <button id="btn-adm-dq-add" type="button" class="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black">➕ إضافة وحفظ السؤال</button>
+        </div>
+        <div id="adm-dq-list" class="space-y-2"></div>
+        <p id="adm-dq-status" class="hidden text-[11px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2"></p>
+      </div>
+      <div class="px-4 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
+        <button id="btn-adm-dq-save-mode" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-l from-amber-500 to-orange-600 text-white text-xs font-black shadow-sm">💾 حفظ الوضع ومزامنة</button>
+        <button id="btn-close-adm-dq-footer" type="button" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-black">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="admin-dq-manager-js">
+  (function(){
+    let dqItems = [];
+    function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function st(msg, err) {
+      const el = document.getElementById('adm-dq-status'); if (!el) return;
+      el.textContent = msg;
+      el.className = 'text-[11px] font-black rounded-xl px-3 py-2 ' + (err ? 'text-rose-700 bg-rose-50 border border-rose-200' : 'text-emerald-700 bg-emerald-50 border border-emerald-200');
+      el.classList.remove('hidden');
+    }
+    function renderList() {
+      const box = document.getElementById('adm-dq-list'); if (!box) return;
+      if (!dqItems.length) {
+        box.innerHTML = '<div class="text-slate-400 font-bold text-center py-3">لا توجد أسئلة مخصّصة بعد — يعمل التطبيق بالأسئلة التلقائية.</div>';
+        return;
+      }
+      box.innerHTML = dqItems.map((it, i) => `
+        <div class="p-2.5 rounded-2xl bg-white border border-slate-200 flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-black text-slate-900">${esc(it.q)}</div>
+            <div class="text-[10px] font-bold text-emerald-700 mt-0.5">✓ ${esc((it.opts || [])[it.ans] || '')}</div>
+          </div>
+          <button type="button" data-adm-dq-del="${i}" class="px-2 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-black shrink-0">حذف</button>
+        </div>`).join('');
+    }
+    async function load() {
+      document.getElementById('adm-dq-status')?.classList.add('hidden');
+      try {
+        if (typeof firestoreDb === 'undefined' || !firestoreDb) return;
+        const snap = await firestoreDb.collection('app_config').doc('daily_questions_config').get();
+        if (snap.exists) {
+          const d = snap.data() || {};
+          dqItems = Array.isArray(d.items) ? d.items : [];
+          const m = document.getElementById('adm-dq-mode'); if (m) m.value = d.mode || 'blend';
+        }
+        renderList();
+      } catch { st('تعذّر جلب الأسئلة اليومية حالياً.', true); }
+    }
+    async function save() {
+      const mode = (document.getElementById('adm-dq-mode') || {}).value || 'blend';
+      try {
+        if (typeof firestoreDb === 'undefined' || !firestoreDb) throw new Error('no-db');
+        await firestoreDb.collection('app_config').doc('daily_questions_config').set({ mode, items: dqItems, updatedAt: Date.now() }, { merge: true });
+        st('تم حفظ الأسئلة اليومية ومزامنتها مع تطبيق مكتبتي ✅', false);
+      } catch { st('تعذّر الحفظ في Firestore — تأكد من الاتصال.', true); }
+    }
+    document.addEventListener('click', (e) => {
+      const t = e.target; if (!t || !t.closest) return;
+      if (t.closest('#btn-nav-admin-dq')) {
+        document.getElementById('admin-dq-modal')?.classList.remove('hidden'); load(); return;
+      }
+      if (t.closest('#btn-close-adm-dq') || t.closest('#btn-close-adm-dq-footer')) {
+        document.getElementById('admin-dq-modal')?.classList.add('hidden'); return;
+      }
+      if (t.closest('#btn-adm-dq-add')) {
+        const q = (document.getElementById('adm-dq-q') || {}).value?.trim() || '';
+        const opts = [0,1,2,3].map(i => (document.getElementById('adm-dq-o'+i) || {}).value?.trim() || '');
+        const ans = Number((document.getElementById('adm-dq-ans') || {}).value || 0);
+        const why = (document.getElementById('adm-dq-why') || {}).value?.trim() || '';
+        if (!q || opts.some(o => !o)) { st('يرجى إدخال نص السؤال والخيارات الأربعة كاملة.', true); return; }
+        dqItems.unshift({ q, opts, ans, why });
+        ['adm-dq-q','adm-dq-o0','adm-dq-o1','adm-dq-o2','adm-dq-o3','adm-dq-why'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+        renderList(); save(); return;
+      }
+      const del = t.closest('[data-adm-dq-del]');
+      if (del) {
+        dqItems.splice(Number(del.dataset.admDqDel), 1); renderList(); save(); return;
+      }
+      if (t.closest('#btn-adm-dq-save-mode')) { save(); }
     });
   })();
   </script>
