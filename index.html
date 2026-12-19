@@ -654,8 +654,16 @@
           <span class="adm-tile-icon">🔑</span>
         </button>
         <button type="button" data-adm-home-go="#tab-admin-accounts" class="adm-home-tile">
-          <div class="min-w-0"><div class="adm-tile-title">الحسابات</div><div class="adm-tile-sub">عرض، تعديل، وحظر الطلبة</div></div>
+          <div class="min-w-0"><div class="adm-tile-title">الحسابات</div><div class="adm-tile-sub">الحسابات النشطة فقط</div></div>
           <span class="adm-tile-icon">👥</span>
+        </button>
+        <button type="button" data-adm-home-go="#btn-nav-admin-suspicious" class="adm-home-tile" style="border-color:#fde68a;background:rgba(255,251,235,0.95);">
+          <div class="min-w-0"><div class="adm-tile-title text-amber-900">الحسابات المشبوهة <span id="home-badge-suspicious" class="hidden px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-black">0</span></div><div class="adm-tile-sub text-amber-700">مراجعة، فك حظر، أو حذف</div></div>
+          <span class="adm-tile-icon">🕵️</span>
+        </button>
+        <button type="button" data-adm-home-go="#btn-nav-admin-banned" class="adm-home-tile" style="border-color:#fecdd3;background:rgba(255,241,242,0.95);">
+          <div class="min-w-0"><div class="adm-tile-title text-rose-900">الحسابات المحظورة <span id="home-badge-banned" class="hidden px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">0</span></div><div class="adm-tile-sub text-rose-700">فك الحظر أو الحذف النهائي</div></div>
+          <span class="adm-tile-icon">🚫</span>
         </button>
         <button type="button" data-adm-home-go="#tab-admin-reports" class="adm-home-tile">
           <div class="min-w-0"><div class="adm-tile-title">البلاغات</div><div class="adm-tile-sub">متابعة شكاوى الطلبة</div></div>
@@ -702,7 +710,7 @@
           <span class="adm-tile-icon">💬</span>
         </button>
         <button type="button" data-adm-home-go="#btn-nav-admin-sec" class="adm-home-tile" style="border-color:#fecdd3;background:rgba(255,241,242,0.94);">
-          <div class="min-w-0"><div class="adm-tile-title text-rose-800">تنبيهات الحماية والحظر</div><div class="adm-tile-sub text-rose-600">سجل الحظر التلقائي</div></div>
+          <div class="min-w-0"><div class="adm-tile-title text-rose-800">تنبيهات الحماية والحظر</div><div class="adm-tile-sub text-rose-600">سجل التنبيهات والمراجعة</div></div>
           <span class="adm-tile-icon">🛡️</span>
         </button>
         <button type="button" data-adm-home-go="#tab-admin-designer" class="adm-home-tile">
@@ -1340,6 +1348,47 @@
           تحديث بيانات قسم المصمم (مقفل)
         </button>
       </form>
+    </section>
+
+  
+    <!-- PANEL: الحسابات المشبوهة -->
+    <section id="panel-admin-suspicious" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl border border-amber-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-amber-900 flex items-center gap-2">
+              <span>🕵️</span> الحسابات المشبوهة
+              <span id="susp-panel-count" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-black">0</span>
+            </h2>
+            <p class="text-[11px] font-bold text-slate-500 mt-0.5">تم إلغاء الحظر التلقائي — تظهر هنا الحسابات المشبوهة لمراجعتك اليدوية (حظر، فك حظر، حذف، أو إزالة الشبهة).</p>
+          </div>
+          <button id="btn-refresh-suspicious" type="button" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black hover:bg-amber-100 active:scale-95 transition">تحديث ↻</button>
+        </div>
+        <input id="susp-search-input" type="search" placeholder="ابحث بالاسم أو الهاتف أو سبب الشبهة..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:outline-none focus:border-amber-400">
+        <div id="susp-accounts-list" class="space-y-2.5">
+          <div class="text-center text-slate-400 font-bold text-xs py-8">اضغط «تحديث ↻» أو افتح القسم لعرض الحسابات المشبوهة.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL: قائمة الحسابات المحظورة -->
+    <section id="panel-admin-banned" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl border border-rose-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-rose-900 flex items-center gap-2">
+              <span>🚫</span> قائمة الحسابات المحظورة
+              <span id="banned-panel-count" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-black">0</span>
+            </h2>
+            <p class="text-[11px] font-bold text-slate-500 mt-0.5">تظهر هنا جميع الحسابات المحظورة مع خيارات فك الحظر الفوري أو الحذف النهائي.</p>
+          </div>
+          <button id="btn-refresh-banned" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-black hover:bg-rose-100 active:scale-95 transition">تحديث ↻</button>
+        </div>
+        <input id="banned-search-input" type="search" placeholder="ابحث بالاسم أو الهاتف أو سبب الحظر..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold focus:outline-none focus:border-rose-400">
+        <div id="banned-accounts-list" class="space-y-2.5">
+          <div class="text-center text-slate-400 font-bold text-xs py-8">اضغط «تحديث ↻» أو افتح القسم لعرض الحسابات المحظورة.</div>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -4035,17 +4084,32 @@
             firestoreDb.collection('student_profiles').get(),
             firestoreDb.collection('deleted_accounts').get().catch(() => null)
           ]);
-          const rows = [];
-          snap.forEach(doc => { const dd = doc.data() || {}; rows.push({ ...dd, id: doc.id, deviceId: dd.deviceId || doc.id }); });
-          rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-          cachedAccounts = rows;
-
           const delRows = [];
+          const delIdSet = new Set();
           if (delSnap) {
-            delSnap.forEach(doc => { const dd = doc.data() || {}; delRows.push({ ...dd, id: doc.id, deviceId: dd.deviceId || doc.id }); });
+            delSnap.forEach(doc => {
+              const dd = doc.data() || {};
+              delRows.push({ ...dd, id: doc.id, deviceId: dd.deviceId || doc.id });
+              delIdSet.add(doc.id);
+              if (dd.deviceId) delIdSet.add(String(dd.deviceId));
+              if (dd.studentId) delIdSet.add(String(dd.studentId).toLowerCase());
+            });
             delRows.sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
           }
           cachedDeletedAccounts = delRows;
+
+          const rows = [];
+          snap.forEach(doc => {
+            const dd = doc.data() || {};
+            const devKey = String(dd.deviceId || doc.id || '').trim();
+            const sidKey = String(dd.studentId || '').trim().toLowerCase();
+            const isDeleted = Boolean(dd.deleted === true || dd.archivedByAdmin === true || delIdSet.has(doc.id) || (devKey && delIdSet.has(devKey)) || (sidKey && delIdSet.has(sidKey)));
+            const isBanned = Boolean(dd.banned === true || dd.disabled === true);
+            if (isDeleted || isBanned) return; // قائمة الحسابات تقتصر على الحسابات النشطة فقط
+            rows.push({ ...dd, id: doc.id, deviceId: dd.deviceId || doc.id });
+          });
+          rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          cachedAccounts = rows;
 
           const total = rows.length;
           const byY = { 1: 0, 2: 0, 3: 0, 4: 0 };
@@ -4349,10 +4413,20 @@
       const box = document.getElementById('admin-acc-controls-list');
       if (!box || !firestoreDb) return;
       try {
-        const [accSnap, codeSnap] = await Promise.all([
+        const [accSnap, codeSnap, delSnap] = await Promise.all([
           firestoreDb.collection('student_profiles').get(),
-          firestoreDb.collection('activation_codes').get()
+          firestoreDb.collection('activation_codes').get(),
+          firestoreDb.collection('deleted_accounts').get().catch(() => null)
         ]);
+        const delIds = new Set();
+        if (delSnap && delSnap.forEach) {
+          delSnap.forEach(dd => {
+            delIds.add(dd.id);
+            const xd = dd.data() || {};
+            if (xd.deviceId) delIds.add(String(xd.deviceId));
+            if (xd.studentId) delIds.add(String(xd.studentId).toLowerCase());
+          });
+        }
         const codeByDev = {};
         codeSnap.forEach(d => {
           const c = d.data() || {};
@@ -4360,7 +4434,15 @@
         });
         const now = Date.now();
         const items = [];
-        accSnap.forEach(d => items.push({ docId: d.id, ...(d.data() || {}) }));
+        accSnap.forEach(d => {
+          const dd = d.data() || {};
+          const devKey = String(dd.deviceId || d.id || '').trim();
+          const sidKey = String(dd.studentId || '').trim().toLowerCase();
+          const isDeleted = Boolean(dd.deleted === true || dd.archivedByAdmin === true || delIds.has(d.id) || (devKey && delIds.has(devKey)) || (sidKey && delIds.has(sidKey)));
+          const isBanned = Boolean(dd.banned === true || dd.disabled === true);
+          if (isDeleted || isBanned) return; // الحسابات النشطة فقط
+          items.push({ docId: d.id, ...dd });
+        });
         items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
         if (!items.length) { box.innerHTML = '<p class="text-slate-400 font-bold">لا توجد حسابات بعد.</p>'; return; }
         box.innerHTML = items.map(a => {
@@ -7193,7 +7275,7 @@
   <div id="admin-sec-alerts-modal" class="hidden fixed inset-0 z-[10070] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="bg-white rounded-3xl border border-rose-200 shadow-2xl w-full max-w-lg max-h-[86vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3 bg-gradient-to-l from-rose-600 to-red-700 text-white flex items-center justify-between">
-        <div class="font-black text-sm">🛡️ سجل الحظر التلقائي وتنبيهات الحماية (<span id="admin-sec-cnt">0</span>)</div>
+        <div class="font-black text-sm">🛡️ سجل تنبيهات الحماية والمراجعة (<span id="admin-sec-cnt">0</span>)</div>
         <button id="btn-close-admin-sec" type="button" class="px-2.5 py-1 rounded-lg bg-white/20 font-black text-xs">إغلاق</button>
       </div>
       <div id="admin-sec-list" class="flex-1 overflow-y-auto p-3 space-y-2.5 text-xs"></div>
@@ -7528,6 +7610,362 @@
       }
     }, 600);
     setTimeout(() => clearInterval(_waitInt), 30000);
+  })();
+  </script>
+
+
+  <div class="hidden" aria-hidden="true">
+    <button id="btn-nav-admin-suspicious" type="button"></button>
+    <button id="btn-nav-admin-banned" type="button"></button>
+  </div>
+
+  <script id="admin-susp-banned-views-js">
+  (function(){
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function notify(msg, isErr) {
+      if (typeof window.__adminShowBanToast === 'function') window.__adminShowBanToast(msg, isErr);
+    }
+
+    let cachedAllProfiles = [];
+    let cachedDeletedSet = new Set();
+    let cachedAlertsByDev = {};
+    let cachedDupPhones = new Set();
+
+    function hideAllMainPanels() {
+      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById('admin-home-dashboard')?.classList.add('hidden');
+      document.getElementById('admin-home-pinned-banner')?.classList.add('hidden');
+      document.getElementById('admin-nav-menu')?.classList.add('hidden');
+    }
+
+    function openAdminPanel(panelId, titleText) {
+      hideAllMainPanels();
+      const target = document.getElementById(panelId);
+      if (target) target.classList.remove('hidden');
+      const lbl = document.getElementById('admin-active-section-name');
+      if (lbl) lbl.textContent = titleText;
+      document.body.classList.remove('adm-home-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      loadSuspAndBannedData();
+    }
+
+    function isBadName(name) {
+      const n = String(name || '').trim();
+      if (!n) return false;
+      if (n.length < 3) return true;
+      if (/(.)\1{3,}/.test(n)) return true;
+      if (/^(test|aaa|bbb|xxx|asdf|qwerty|123)/i.test(n)) return true;
+      return false;
+    }
+
+    function getSuspiciousReasons(a) {
+      const reasons = [];
+      const devKey = String(a.deviceId || a.docId || '').trim();
+      const ph = String(a.phone || '').replace(/\D/g, '');
+      if (a.flaggedSuspicious === true) {
+        reasons.push(a.suspiciousReason ? String(a.suspiciousReason) : 'نشاط مشبوه مُبلَّغ');
+      }
+      if (devKey && cachedAlertsByDev[devKey] && cachedAlertsByDev[devKey].length) {
+        const msg = cachedAlertsByDev[devKey][0].reason || 'تنبيه حماية';
+        if (!reasons.includes(msg)) reasons.push(msg);
+      }
+      if (ph && cachedDupPhones.has(ph)) reasons.push('رقم هاتف مكرر');
+      if (isBadName(a.fullName)) reasons.push('اسم غير معتاد');
+      return reasons;
+    }
+
+    function renderHomeBadges(suspCount, bannedCount) {
+      const sb = document.getElementById('home-badge-suspicious');
+      if (sb) { sb.textContent = String(suspCount); sb.classList.toggle('hidden', suspCount <= 0); }
+      const bb = document.getElementById('home-badge-banned');
+      if (bb) { bb.textContent = String(bannedCount); bb.classList.toggle('hidden', bannedCount <= 0); }
+    }
+
+    function renderSuspiciousList() {
+      const box = document.getElementById('susp-accounts-list');
+      const cntEl = document.getElementById('susp-panel-count');
+      const q = String(document.getElementById('susp-search-input')?.value || '').trim().toLowerCase();
+
+      const list = [];
+      cachedAllProfiles.forEach(a => {
+        const reasons = getSuspiciousReasons(a);
+        if (!reasons.length) return;
+        list.push({ acc: a, reasons });
+      });
+
+      if (cntEl) cntEl.textContent = String(list.length);
+      if (!box) return;
+
+      const filtered = q ? list.filter(x => {
+        const hay = `${x.acc.fullName || ''} ${x.acc.phone || ''} ${x.acc.year || ''} ${x.reasons.join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      }) : list;
+
+      if (!filtered.length) {
+        box.innerHTML = '<div class="text-center text-slate-400 font-bold text-xs py-8">لا توجد حسابات مشبوهة حالياً ✓</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(({ acc: a, reasons }) => {
+        const dev = String(a.deviceId || a.docId || '').trim();
+        const isBanned = Boolean(a.banned === true || a.disabled === true);
+        const yearLbl = a.year ? `السنة ${esc(a.year)}` : 'سنة غير محددة';
+        const tagsHtml = reasons.map(r => `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black">${esc(r)}</span>`).join(' ');
+        const banBadge = isBanned ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black">محظور</span>' : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black">نشط</span>';
+        return `<div class="p-3.5 rounded-2xl bg-amber-50/40 border ${isBanned ? 'border-rose-200' : 'border-amber-200'} space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-black text-slate-900 flex flex-wrap items-center gap-1.5">${esc(a.fullName || 'طالب بدون اسم')} ${banBadge}</div>
+              <div class="text-[11px] font-bold text-slate-500 mt-0.5">${yearLbl} • <span dir="ltr" class="font-mono">${esc(a.phone || 'بلا هاتف')}</span></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+          <div class="grid ${isBanned ? 'grid-cols-3' : 'grid-cols-3'} gap-1.5 pt-1">
+            <button type="button" data-sb-unban="${esc(dev)}" class="py-2 px-2 rounded-xl text-[11px] font-black text-center bg-emerald-600 text-white hover:bg-emerald-700 active:scale-95 transition">فك الحظر</button>
+            <button type="button" data-sb-delete="${esc(dev)}" class="py-2 px-2 rounded-xl text-[11px] font-black text-center bg-rose-600 text-white hover:bg-rose-700 active:scale-95 transition">حذف الحساب</button>
+            <button type="button" data-sb-clear="${esc(dev)}" class="py-2 px-2 rounded-xl text-[11px] font-black text-center bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 active:scale-95 transition">${isBanned ? 'إزالة الشبهة' : 'تجاهل الشبهة'}</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderBannedList() {
+      const box = document.getElementById('banned-accounts-list');
+      const cntEl = document.getElementById('banned-panel-count');
+      const q = String(document.getElementById('banned-search-input')?.value || '').trim().toLowerCase();
+
+      const list = cachedAllProfiles.filter(a => Boolean(a.banned === true || a.disabled === true));
+      if (cntEl) cntEl.textContent = String(list.length);
+      if (!box) return;
+
+      const filtered = q ? list.filter(a => {
+        const hay = `${a.fullName || ''} ${a.phone || ''} ${a.year || ''} ${a.banReason || ''}`.toLowerCase();
+        return hay.includes(q);
+      }) : list;
+
+      if (!filtered.length) {
+        box.innerHTML = '<div class="text-center text-slate-400 font-bold text-xs py-8">لا توجد حسابات محظورة حالياً ✓</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(a => {
+        const dev = String(a.deviceId || a.docId || '').trim();
+        const yearLbl = a.year ? `السنة ${esc(a.year)}` : 'سنة غير محددة';
+        const reasonTxt = a.banReason ? esc(a.banReason) : 'حظر من قِبل الإدارة';
+        const whenTxt = (a.bannedAt || a.updatedAt) ? new Date(a.bannedAt || a.updatedAt).toLocaleString('ar-SY', { dateStyle: 'short', timeStyle: 'short' }) : '';
+        return `<div class="p-3.5 rounded-2xl bg-rose-50/40 border border-rose-200 space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-black text-slate-900 flex flex-wrap items-center gap-1.5">${esc(a.fullName || 'طالب بدون اسم')} <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black">محظور</span></div>
+              <div class="text-[11px] font-bold text-slate-500 mt-0.5">${yearLbl} • <span dir="ltr" class="font-mono">${esc(a.phone || 'بلا هاتف')}</span>${whenTxt ? ` • ${esc(whenTxt)}` : ''}</div>
+              <div class="text-[11px] font-bold text-rose-700 mt-1">السبب: ${reasonTxt}</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" data-sb-unban="${esc(dev)}" class="py-2 px-3 rounded-xl text-[11px] font-black text-center bg-emerald-600 text-white hover:bg-emerald-700 active:scale-95 transition">✅ فك الحظر</button>
+            <button type="button" data-sb-delete="${esc(dev)}" class="py-2 px-3 rounded-xl text-[11px] font-black text-center bg-rose-600 text-white hover:bg-rose-700 active:scale-95 transition">🗑️ حذف الحساب</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    async function loadSuspAndBannedData() {
+      if (typeof firestoreDb === 'undefined' || !firestoreDb) return;
+      try {
+        const [profSnap, delSnap, alertSnap] = await Promise.all([
+          firestoreDb.collection('student_profiles').get(),
+          firestoreDb.collection('deleted_accounts').get().catch(() => null),
+          firestoreDb.collection('security_alerts').get().catch(() => null)
+        ]);
+
+        const delSet = new Set();
+        if (delSnap && delSnap.forEach) {
+          delSnap.forEach(d => {
+            delSet.add(d.id);
+            const xd = d.data() || {};
+            if (xd.deviceId) delSet.add(String(xd.deviceId));
+            if (xd.studentId) delSet.add(String(xd.studentId).toLowerCase());
+          });
+        }
+        cachedDeletedSet = delSet;
+
+        const alertsMap = {};
+        if (alertSnap && alertSnap.forEach) {
+          alertSnap.forEach(d => {
+            const ad = d.data() || {};
+            if (ad.status === 'dismissed') return;
+            const k = String(ad.deviceId || '').trim();
+            if (!k) return;
+            if (!alertsMap[k]) alertsMap[k] = [];
+            alertsMap[k].push({ id: d.id, ...ad });
+          });
+        }
+        cachedAlertsByDev = alertsMap;
+
+        const activeAndBanned = [];
+        const phoneCount = {};
+        profSnap.forEach(d => {
+          const dd = d.data() || {};
+          const devKey = String(dd.deviceId || d.id || '').trim();
+          const sidKey = String(dd.studentId || '').trim().toLowerCase();
+          const isDeleted = Boolean(dd.deleted === true || dd.archivedByAdmin === true || delSet.has(d.id) || (devKey && delSet.has(devKey)) || (sidKey && delSet.has(sidKey)));
+          if (isDeleted) return;
+          activeAndBanned.push({ docId: d.id, ...dd });
+          const ph = String(dd.phone || '').replace(/\D/g, '');
+          if (ph) phoneCount[ph] = (phoneCount[ph] || 0) + 1;
+        });
+
+        cachedDupPhones = new Set(Object.keys(phoneCount).filter(ph => phoneCount[ph] > 1));
+        activeAndBanned.sort((a, b) => (b.suspiciousAt || b.bannedAt || b.updatedAt || 0) - (a.suspiciousAt || a.bannedAt || a.updatedAt || 0));
+        cachedAllProfiles = activeAndBanned;
+
+        renderSuspiciousList();
+        renderBannedList();
+
+        const suspCnt = cachedAllProfiles.filter(a => getSuspiciousReasons(a).length > 0).length;
+        const banCnt = cachedAllProfiles.filter(a => Boolean(a.banned === true || a.disabled === true)).length;
+        renderHomeBadges(suspCnt, banCnt);
+      } catch (e) {
+        notify('تعذر تحميل البيانات: ' + (e?.code || e?.message || 'خطأ في الاتصال'), true);
+      }
+    }
+    window.loadSuspAndBannedData = loadSuspAndBannedData;
+
+    function armButton(btn, label) {
+      if (btn.getAttribute('data-armed') === '1') {
+        clearTimeout(btn._armTimer);
+        btn.removeAttribute('data-armed');
+        return true;
+      }
+      btn.setAttribute('data-armed', '1');
+      const origText = btn.textContent;
+      btn.textContent = label;
+      clearTimeout(btn._armTimer);
+      btn._armTimer = setTimeout(() => {
+        if (btn.isConnected) {
+          btn.removeAttribute('data-armed');
+          btn.textContent = origText;
+        }
+      }, 4500);
+      return false;
+    }
+
+    async function doUnban(dev, btn) {
+      if (!dev || typeof firestoreDb === 'undefined' || !firestoreDb) return;
+      if (!armButton(btn, 'تأكيد فك الحظر؟')) return;
+      btn.disabled = true;
+      btn.textContent = 'جارٍ الفك...';
+      try {
+        const now = Date.now();
+        await Promise.allSettled([
+          firestoreDb.collection('student_profiles').doc(dev).set({ banned: false, disabled: false, banReason: '', updatedAt: now }, { merge: true }),
+          firestoreDb.collection('public_profiles').doc(dev).set({ banned: false, updatedAt: now }, { merge: true })
+        ]);
+        if (window.logAdminAudit) window.logAdminAudit('فك حظر حساب', dev);
+        notify('تم فك الحظر وإرجاع الحساب لقائمة النشطين والتوثيق ✓', false);
+        await loadSuspAndBannedData();
+        if (window.__scheduleAdminAccountsLiveSync) window.__scheduleAdminAccountsLiveSync(120);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'فك الحظر';
+        notify('تعذر فك الحظر: ' + (err?.code || err?.message || 'خطأ'), true);
+      }
+    }
+
+    async function doDelete(dev, btn) {
+      if (!dev || typeof firestoreDb === 'undefined' || !firestoreDb) return;
+      if (!armButton(btn, 'تأكيد الحذف؟')) return;
+      btn.disabled = true;
+      btn.textContent = 'جارٍ الحذف...';
+      try {
+        const snap = await firestoreDb.collection('student_profiles').doc(dev).get();
+        const data = snap.exists ? (snap.data() || {}) : { deviceId: dev };
+        const deletedAt = Date.now();
+        await firestoreDb.collection('deleted_accounts').doc(dev).set({ ...data, deviceId: dev, deleted: true, deletedAt }, { merge: true });
+        await Promise.allSettled([
+          firestoreDb.collection('student_profiles').doc(dev).set({ deleted: true, deletedAt }, { merge: true }),
+          firestoreDb.collection('public_profiles').doc(dev).delete()
+        ]);
+        await firestoreDb.collection('student_profiles').doc(dev).delete().catch(() => {});
+        if (window.logAdminAudit) window.logAdminAudit('حذف حساب', data.fullName || dev);
+        notify('تم حذف الحساب ونقله لسجل المحذوفات ✓', false);
+        await loadSuspAndBannedData();
+        if (window.__scheduleAdminAccountsLiveSync) window.__scheduleAdminAccountsLiveSync(120);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'حذف الحساب';
+        notify('تعذر الحذف: ' + (err?.code || err?.message || 'خطأ'), true);
+      }
+    }
+
+    async function doClearSuspicion(dev, btn) {
+      if (!dev || typeof firestoreDb === 'undefined' || !firestoreDb) return;
+      btn.disabled = true;
+      try {
+        await firestoreDb.collection('student_profiles').doc(dev).set({
+          flaggedSuspicious: false,
+          suspiciousReason: '',
+          updatedAt: Date.now()
+        }, { merge: true });
+        const alerts = cachedAlertsByDev[dev] || [];
+        await Promise.allSettled(alerts.map(al => firestoreDb.collection('security_alerts').doc(al.id).set({ status: 'dismissed' }, { merge: true })));
+        notify('تمت إزالة الحساب من قائمة المشبوهة ✓', false);
+        await loadSuspAndBannedData();
+      } catch (err) {
+        btn.disabled = false;
+        notify('تعذر التنفيذ: ' + (err?.code || err?.message || 'خطأ'), true);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const t = e.target; if (!t || !t.closest) return;
+      if (t.closest('#btn-nav-admin-suspicious')) {
+        openAdminPanel('panel-admin-suspicious', 'الحسابات المشبوهة');
+        return;
+      }
+      if (t.closest('#btn-nav-admin-banned')) {
+        openAdminPanel('panel-admin-banned', 'قائمة الحسابات المحظورة');
+        return;
+      }
+      if (t.closest('#btn-refresh-suspicious') || t.closest('#btn-refresh-banned')) {
+        loadSuspAndBannedData();
+        return;
+      }
+      const ub = t.closest('[data-sb-unban]');
+      if (ub) { doUnban(ub.getAttribute('data-sb-unban'), ub); return; }
+      const dl = t.closest('[data-sb-delete]');
+      if (dl) { doDelete(dl.getAttribute('data-sb-delete'), dl); return; }
+      const cl = t.closest('[data-sb-clear]');
+      if (cl) { doClearSuspicion(cl.getAttribute('data-sb-clear'), cl); return; }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'susp-search-input') renderSuspiciousList();
+      if (e.target && e.target.id === 'banned-search-input') renderBannedList();
+    });
+
+    // Real-time sync for suspicious, banned, and home badge counts
+    let _sbRt = false;
+    function startSbRealtime() {
+      if (_sbRt || typeof firestoreDb === 'undefined' || !firestoreDb) return;
+      _sbRt = true;
+      let timer = null;
+      const trig = () => { clearTimeout(timer); timer = setTimeout(loadSuspAndBannedData, 320); };
+      try { firestoreDb.collection('student_profiles').onSnapshot(trig, () => {}); } catch {}
+      try { firestoreDb.collection('deleted_accounts').onSnapshot(trig, () => {}); } catch {}
+      try { firestoreDb.collection('security_alerts').onSnapshot(trig, () => {}); } catch {}
+    }
+
+    const _sbInt = setInterval(() => {
+      if (typeof firestoreDb !== 'undefined' && firestoreDb) {
+        startSbRealtime();
+        loadSuspAndBannedData();
+        clearInterval(_sbInt);
+      }
+    }, 700);
+    setTimeout(() => clearInterval(_sbInt), 30000);
   })();
   </script>
 
