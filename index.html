@@ -3757,10 +3757,20 @@
         setCnt('acc-cnt-group', classified.filter(x => x._isGroup).length);
         setCnt('acc-cnt-suspicious', classified.filter(x => x._isSuspicious).length);
         setCnt('acc-cnt-deleted', deletedList.length);
+        // Keep header/year counters strictly synced with active accounts immediately
+        setCnt('admin-accounts-badge', classified.length);
+        setCnt('stat-acc-total', classified.length);
+        const _byY = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        classified.forEach(x => { if (_byY[x.year] !== undefined) _byY[x.year] += 1; });
+        setCnt('stat-acc-y1', _byY[1]);
+        setCnt('stat-acc-y2', _byY[2]);
+        setCnt('stat-acc-y3', _byY[3]);
+        setCnt('stat-acc-y4', _byY[4]);
 
+        // قائمة الحسابات النشطة (الكل) تقتصر حصراً على الحسابات النشطة بدون المحظورة أو المحذوفة
         const sourceList = activeAccCat === 'deleted'
           ? deletedList
-          : (activeAccCat === 'all' ? [...classified, ...deletedList] : classified);
+          : classified;
         const filtered = sourceList.filter(a => {
           if (yrFilter !== 'all' && String(a.year || '') !== yrFilter) return false;
           if (activeAccCat !== 'deleted' && activeAccCat !== 'all') {
@@ -3790,7 +3800,7 @@
             : '<span class="inline-flex px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold whitespace-nowrap">نشط ✓</span>';
           const actionCell = a._deleted
             ? `<button type="button" data-restore-acc-dev="${escapeHtml(a._devId)}" data-restore-acc-name="${escapeHtml(a.fullName || 'الطالب')}" class="btn-adm-restore-acc px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold whitespace-nowrap">إرجاع الحساب</button>`
-            : `<div class="inline-flex items-center gap-1.5 whitespace-nowrap"><button type="button" data-adm-open-edit-stu="${escapeHtml(a._devId)}" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold whitespace-nowrap">✏️ تعديل الحساب</button><button type="button" data-del-acc-dev="${escapeHtml(a._devId)}" data-del-acc-name="${escapeHtml(a.fullName || 'الطالب')}" class="btn-adm-delete-acc px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-extrabold whitespace-nowrap">مسح الحساب</button></div>`;
+            : `<div class="inline-flex items-center gap-1.5 whitespace-nowrap"><button type="button" data-adm-open-edit-stu="${escapeHtml(a._devId)}" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold whitespace-nowrap">✏️ تعديل الحساب</button><button type="button" data-ban-dev="${escapeHtml(a._devId)}" data-ban-val="1" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold whitespace-nowrap">🚫 حظر</button><button type="button" data-del-acc-dev="${escapeHtml(a._devId)}" data-del-acc-name="${escapeHtml(a.fullName || 'الطالب')}" class="btn-adm-delete-acc px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-extrabold whitespace-nowrap">مسح الحساب</button></div>`;
           return `<tr class="${a._deleted ? 'bg-rose-50/40' : 'hover:bg-slate-50'}">
             <td class="px-2.5 py-2.5 font-bold text-slate-500 whitespace-nowrap">${i + 1}</td>
             <td class="px-2.5 py-2.5 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(a.fullName || '—')}</td>
@@ -3948,6 +3958,7 @@
 
               // 6) Signal live deletion to student app & remove profile + deletion request
               await firestoreDb.collection('student_profiles').doc(dev).set({ deleted: true, deletedAt }, { merge: true }).catch(() => {});
+              await firestoreDb.collection('public_profiles').doc(dev).delete().catch(() => {});
               await firestoreDb.collection('student_profiles').doc(dev).delete();
               await firestoreDb.collection('account_deletion_requests').doc(dev).delete().catch(() => {});
 
@@ -3958,7 +3969,10 @@
             if (window.logAdminAudit) window.logAdminAudit('مسح حساب شامل', `${nm} (${codesSnapshot.length} كود)`);
             cachedAccounts = cachedAccounts.filter(x => (x.deviceId || x.id || '') !== dev);
             renderAccountsTable();
-            const okMsg = `تم مسح حساب «${nm}» بنجاح ✓ — يمكنك إرجاعه الآن من زر «إرجاع الحساب».`;
+            if (window.refreshAccountControls) window.refreshAccountControls();
+            if (window.renderVerifyAndDupPanel) window.renderVerifyAndDupPanel();
+            if (window.loadSuspAndBannedData) window.loadSuspAndBannedData();
+            const okMsg = `تم حذف حساب «${nm}» ونقله فوراً إلى واجهة الحسابات المحذوفة ✓`;
             const stEl = document.getElementById('accounts-action-status');
             if (stEl) {
               stEl.className = 'rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 px-3.5 py-2.5 text-xs font-extrabold';
@@ -4001,14 +4015,33 @@
             const rec = cachedDeletedAccounts.find(x => (x.deviceId || x.id) === dev);
             if (!rec) throw new Error('لم يُعثر على نسخة الحساب المحذوف');
             if (firestoreDb) {
-              const prof = { ...(rec.profile || {}) };
+              const baseProf = (rec.profile && typeof rec.profile === 'object') ? rec.profile : rec;
+              const prof = { ...baseProf };
               delete prof.deleted;
               delete prof.deletedAt;
-              prof.restoredAt = Date.now();
-              prof.updatedAt = Date.now();
+              delete prof.archivedByAdmin;
+              delete prof.codesSnapshot;
+              delete prof.leaderboardSnapshot;
+              delete prof.giftSnapshot;
+              delete prof.profile;
+              const nowTs = Date.now();
+              prof.deviceId = prof.deviceId || dev;
+              prof.banned = false;
+              prof.disabled = false;
+              prof.banReason = '';
+              prof.restoredAt = nowTs;
+              prof.updatedAt = nowTs;
               prof.sessionActive = false;
               prof.activeDeviceId = '';
               await firestoreDb.collection('student_profiles').doc(dev).set(prof, { merge: false });
+              await firestoreDb.collection('public_profiles').doc(dev).set({
+                fullName: prof.fullName || nm,
+                year: prof.year || 1,
+                studentId: prof.studentId || '',
+                deviceId: dev,
+                banned: false,
+                updatedAt: nowTs
+              }, { merge: true }).catch(() => {});
 
               for (const cs of (rec.codesSnapshot || [])) {
                 if (cs && cs.id && cs.previous) {
@@ -4027,8 +4060,19 @@
                 await firestoreDb.collection('gift_rewards').doc(dev).set(rec.giftSnapshot, { merge: true }).catch(() => {});
               }
               await firestoreDb.collection('deleted_accounts').doc(dev).delete();
+
+              // Instant optimistic move from Deleted -> Active + sync all views
+              cachedDeletedAccounts = cachedDeletedAccounts.filter(x => (x.deviceId || x.id) !== dev);
+              cachedAccounts = [{ ...prof, id: dev, deviceId: dev }, ...cachedAccounts.filter(x => (x.deviceId || x.id) !== dev)];
+              renderAccountsTable();
               if (window.logAdminAudit) window.logAdminAudit('إرجاع حساب محذوف', nm);
-              await _loadRegisteredAccountsInner();
+              if (window.__adminShowBanToast) window.__adminShowBanToast(`تمت استعادة حساب «${nm}» ونقله فوراً إلى الحسابات النشطة والتوثيق ✓`, false);
+              await Promise.allSettled([
+                _loadRegisteredAccountsInner(),
+                window.refreshAccountControls ? window.refreshAccountControls() : Promise.resolve(),
+                window.renderVerifyAndDupPanel ? window.renderVerifyAndDupPanel() : Promise.resolve(),
+                window.loadSuspAndBannedData ? window.loadSuspAndBannedData() : Promise.resolve()
+              ]);
             } else {
               const prof = { ...(rec.profile || {}) };
               delete prof.deleted; delete prof.deletedAt;
@@ -4072,6 +4116,12 @@
       window.loadRegisteredAccounts = loadRegisteredAccounts;
       window.__getCachedAccounts = () => cachedAccounts;
       window._loadRegisteredAccountsInner = _loadRegisteredAccountsInner;
+      window.__removeAccFromActiveCache = (devId) => {
+        const key = String(devId || '').trim();
+        if (!key) return;
+        cachedAccounts = cachedAccounts.filter(x => String(x.deviceId || x.id || '').trim() !== key);
+        renderAccountsTable();
+      };
 
       async function _loadRegisteredAccountsInner() {
         const tbody = document.getElementById('accounts-table-tbody');
@@ -4574,12 +4624,14 @@
             firestoreDb.collection('public_profiles').doc(dev).set({ banned: ban, updatedAt: now }, { merge: true })
           ]);
           if (profRes.status !== 'fulfilled') throw profRes.reason || new Error('write_failed');
+          if (ban && window.__removeAccFromActiveCache) window.__removeAccFromActiveCache(dev);
           if (window.logAdminAudit) window.logAdminAudit(ban ? 'حظر حساب' : 'إلغاء حظر حساب', dev);
-          if (window.__adminShowBanToast) window.__adminShowBanToast(ban ? 'تم حظر الحساب ومزامنته لحظياً ✓' : 'تم إلغاء الحظر وإظهار الحساب في التوثيق ✓', false);
+          if (window.__adminShowBanToast) window.__adminShowBanToast(ban ? 'تم حظر الحساب ونقله فوراً إلى قائمة الحسابات المحظورة ✓' : 'تم إلغاء الحظر وإرجاعه فوراً إلى الحسابات النشطة والتوثيق ✓', false);
           await Promise.allSettled([
             refreshAccountControls(),
             window._loadRegisteredAccountsInner ? window._loadRegisteredAccountsInner() : Promise.resolve(),
-            window.renderVerifyAndDupPanel ? window.renderVerifyAndDupPanel() : Promise.resolve()
+            window.renderVerifyAndDupPanel ? window.renderVerifyAndDupPanel() : Promise.resolve(),
+            window.loadSuspAndBannedData ? window.loadSuspAndBannedData() : Promise.resolve()
           ]);
         } catch (err) {
           b.disabled = false;
@@ -7863,10 +7915,17 @@
           firestoreDb.collection('student_profiles').doc(dev).set({ banned: false, disabled: false, banReason: '', updatedAt: now }, { merge: true }),
           firestoreDb.collection('public_profiles').doc(dev).set({ banned: false, updatedAt: now }, { merge: true })
         ]);
+        cachedAllProfiles = cachedAllProfiles.map(x => (String(x.deviceId || x.docId || '').trim() === dev) ? { ...x, banned: false, disabled: false, banReason: '' } : x);
+        renderBannedList();
+        renderSuspiciousList();
         if (window.logAdminAudit) window.logAdminAudit('فك حظر حساب', dev);
-        notify('تم فك الحظر وإرجاع الحساب لقائمة النشطين والتوثيق ✓', false);
-        await loadSuspAndBannedData();
-        if (window.__scheduleAdminAccountsLiveSync) window.__scheduleAdminAccountsLiveSync(120);
+        notify('تم فك الحظر وإرجاع الحساب فوراً إلى قائمة النشطين والتوثيق ✓', false);
+        await Promise.allSettled([
+          loadSuspAndBannedData(),
+          window._loadRegisteredAccountsInner ? window._loadRegisteredAccountsInner() : Promise.resolve(),
+          window.refreshAccountControls ? window.refreshAccountControls() : Promise.resolve(),
+          window.renderVerifyAndDupPanel ? window.renderVerifyAndDupPanel() : Promise.resolve()
+        ]);
       } catch (err) {
         btn.disabled = false;
         btn.textContent = 'فك الحظر';
@@ -7883,16 +7942,24 @@
         const snap = await firestoreDb.collection('student_profiles').doc(dev).get();
         const data = snap.exists ? (snap.data() || {}) : { deviceId: dev };
         const deletedAt = Date.now();
-        await firestoreDb.collection('deleted_accounts').doc(dev).set({ ...data, deviceId: dev, deleted: true, deletedAt }, { merge: true });
+        await firestoreDb.collection('deleted_accounts').doc(dev).set({ deviceId: dev, deleted: true, deletedAt, profile: { ...data, deviceId: dev }, codesSnapshot: [], leaderboardSnapshot: [], giftSnapshot: null }, { merge: true });
         await Promise.allSettled([
           firestoreDb.collection('student_profiles').doc(dev).set({ deleted: true, deletedAt }, { merge: true }),
           firestoreDb.collection('public_profiles').doc(dev).delete()
         ]);
         await firestoreDb.collection('student_profiles').doc(dev).delete().catch(() => {});
         if (window.logAdminAudit) window.logAdminAudit('حذف حساب', data.fullName || dev);
-        notify('تم حذف الحساب ونقله لسجل المحذوفات ✓', false);
-        await loadSuspAndBannedData();
-        if (window.__scheduleAdminAccountsLiveSync) window.__scheduleAdminAccountsLiveSync(120);
+        cachedAllProfiles = cachedAllProfiles.filter(x => String(x.deviceId || x.docId || '').trim() !== dev);
+        renderBannedList();
+        renderSuspiciousList();
+        if (window.__removeAccFromActiveCache) window.__removeAccFromActiveCache(dev);
+        notify('تم حذف الحساب ونقله فوراً إلى واجهة الحسابات المحذوفة ✓', false);
+        await Promise.allSettled([
+          loadSuspAndBannedData(),
+          window._loadRegisteredAccountsInner ? window._loadRegisteredAccountsInner() : Promise.resolve(),
+          window.refreshAccountControls ? window.refreshAccountControls() : Promise.resolve(),
+          window.renderVerifyAndDupPanel ? window.renderVerifyAndDupPanel() : Promise.resolve()
+        ]);
       } catch (err) {
         btn.disabled = false;
         btn.textContent = 'حذف الحساب';
