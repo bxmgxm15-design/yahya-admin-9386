@@ -4022,6 +4022,7 @@
       }
       window.loadRegisteredAccounts = loadRegisteredAccounts;
       window.__getCachedAccounts = () => cachedAccounts;
+      window._loadRegisteredAccountsInner = _loadRegisteredAccountsInner;
 
       async function _loadRegisteredAccountsInner() {
         const tbody = document.getElementById('accounts-table-tbody');
@@ -4343,6 +4344,7 @@
     }
 
     async function refreshAccountControls() {
+      window.refreshAccountControls = refreshAccountControls;
       await injectAccountActionsBar();
       const box = document.getElementById('admin-acc-controls-list');
       if (!box || !firestoreDb) return;
@@ -4388,6 +4390,7 @@
         box.innerHTML = `<p class="text-rose-600 font-bold">تعذر التحميل (${escapeHtml(e.code || 'error')}).</p>`;
       }
     }
+    window.refreshAccountControls = refreshAccountControls;
 
     async function archiveHallOfFame() {
       if (!firestoreDb) return;
@@ -4450,20 +4453,57 @@
         }
       } else if (t.closest('[data-ban-dev]')) {
         const b = t.closest('[data-ban-dev]');
-        const dev = b.getAttribute('data-ban-dev');
+        const dev = (b.getAttribute('data-ban-dev') || '').trim();
         const ban = b.getAttribute('data-ban-val') === '1';
-        const msg = ban
-          ? 'هل أنت متأكد من حظر هذا الطالب؟ سيتم إغلاق تطبيق مكتبتي لديه فوراً حتى تلغي الحظر.'
-          : 'هل تريد إلغاء الحظر عن هذا الطالب والسماح له بالدخول مجدداً؟';
-        if (!confirm(msg)) return;
+        if (!dev) return;
+        if (!firestoreDb) {
+          if (window.__adminShowBanToast) window.__adminShowBanToast('لا يوجد اتصال بقاعدة البيانات حالياً.', true);
+          return;
+        }
+        if (b.getAttribute('data-armed') !== '1') {
+          b.setAttribute('data-armed', '1');
+          b.dataset.origLabel = b.textContent;
+          b.dataset.origClass = b.className;
+          b.textContent = ban ? 'تأكيد الحظر؟' : 'تأكيد الفك؟';
+          b.className = 'w-full py-2 px-1.5 rounded-xl text-[10px] font-black text-center whitespace-nowrap transition active:scale-95 bg-rose-600 text-white border border-rose-700 shadow-sm';
+          clearTimeout(b._armTimer);
+          b._armTimer = setTimeout(() => {
+            if (b.isConnected) {
+              b.removeAttribute('data-armed');
+              b.textContent = b.dataset.origLabel || (ban ? 'حظر' : 'إلغاء الحظر');
+              if (b.dataset.origClass) b.className = b.dataset.origClass;
+            }
+          }, 4500);
+          return;
+        }
+        clearTimeout(b._armTimer);
+        b.removeAttribute('data-armed');
         b.disabled = true;
+        b.textContent = ban ? 'جارٍ الحظر...' : 'جارٍ الفك...';
         try {
-          await firestoreDb.collection('student_profiles').doc(dev).set({ banned: ban, updatedAt: Date.now() }, { merge: true });
+          const now = Date.now();
+          const payload = {
+            banned: ban,
+            banReason: ban ? 'تم الحظر من قبل الإدارة' : '',
+            updatedAt: now
+          };
+          const [profRes] = await Promise.allSettled([
+            firestoreDb.collection('student_profiles').doc(dev).set(payload, { merge: true }),
+            firestoreDb.collection('public_profiles').doc(dev).set({ banned: ban, updatedAt: now }, { merge: true })
+          ]);
+          if (profRes.status !== 'fulfilled') throw profRes.reason || new Error('write_failed');
           if (window.logAdminAudit) window.logAdminAudit(ban ? 'حظر حساب' : 'إلغاء حظر حساب', dev);
-          await refreshAccountControls();
+          if (window.__adminShowBanToast) window.__adminShowBanToast(ban ? 'تم حظر الحساب ومزامنته لحظياً ✓' : 'تم إلغاء الحظر وإظهار الحساب في التوثيق ✓', false);
+          await Promise.allSettled([
+            refreshAccountControls(),
+            window._loadRegisteredAccountsInner ? window._loadRegisteredAccountsInner() : Promise.resolve(),
+            window.renderVerifyAndDupPanel ? window.renderVerifyAndDupPanel() : Promise.resolve()
+          ]);
         } catch (err) {
-          alert('تعذر تنفيذ العملية: ' + (err.code || err.message || 'خطأ في الاتصال'));
           b.disabled = false;
+          b.textContent = ban ? 'حظر' : 'إلغاء الحظر';
+          if (b.dataset.origClass) b.className = b.dataset.origClass;
+          if (window.__adminShowBanToast) window.__adminShowBanToast('تعذر تنفيذ العملية: ' + (err?.code || err?.message || 'خطأ في الاتصال'), true);
         }
       } else if (t.closest('[data-unlink-code]')) {
         const b = t.closest('[data-unlink-code]');
@@ -4716,6 +4756,7 @@
     };
 
     async function renderVerifyAndDupPanel() {
+      window.renderVerifyAndDupPanel = renderVerifyAndDupPanel;
       const panel = document.getElementById('panel-admin-accounts');
       if (!panel || typeof firestoreDb === 'undefined' || !firestoreDb) return;
 
@@ -4744,11 +4785,29 @@
       }
 
       try {
-        const snap = await firestoreDb.collection('student_profiles').get();
+        const [snap, delSnap] = await Promise.all([
+          firestoreDb.collection('student_profiles').get(),
+          firestoreDb.collection('deleted_accounts').get().catch(() => null)
+        ]);
+        const deletedIds = new Set();
+        if (delSnap && delSnap.forEach) {
+          delSnap.forEach(dd => {
+            deletedIds.add(dd.id);
+            const xd = dd.data() || {};
+            if (xd.deviceId) deletedIds.add(String(xd.deviceId));
+            if (xd.studentId) deletedIds.add(String(xd.studentId).toLowerCase());
+          });
+        }
         const rows = [];
         const byPhone = {};
         snap.forEach(d => {
           const r = { docId: d.id, ...(d.data() || {}) };
+          const devKey = String(r.deviceId || r.docId || '').trim();
+          const sidKey = String(r.studentId || '').trim().toLowerCase();
+          const isDeleted = Boolean(r.deleted === true || r.archivedByAdmin === true || deletedIds.has(r.docId) || (devKey && deletedIds.has(devKey)) || (sidKey && deletedIds.has(sidKey)));
+          const isBanned = Boolean(r.banned === true || r.disabled === true);
+          if (isDeleted || isBanned) return; // إظهار الحسابات المسجلة النشطة فقط في قائمة التوثيق
+          if (!String(r.fullName || '').trim()) return;
           rows.push(r);
           const ph = String(r.phone || '').replace(/\D/g, '');
           if (ph) {
@@ -4765,7 +4824,7 @@
           dupBox.classList.add('hidden');
         }
 
-        verBox.innerHTML = `<div class="font-extrabold text-sky-900">✓ توثيق الحسابات الحقيقية (الشارة الزرقاء)</div>` +
+        verBox.innerHTML = `<div class="font-extrabold text-sky-900">✓ توثيق الحسابات المسجلة النشطة (${rows.length}) — الشارة الزرقاء</div>` +
           (rows.length ? rows.map(a => {
             const dev = a.deviceId || a.docId;
             return `<div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-white border border-sky-100">
@@ -4787,6 +4846,7 @@
         auditBox.innerHTML = `<p class="text-rose-600 font-bold">تعذر تحميل السجل (${escapeHtml(e.code || 'error')}).</p>`;
       }
     }
+    window.renderVerifyAndDupPanel = renderVerifyAndDupPanel;
 
     async function renderMonthlyRevenueChart() {
       const panel = document.getElementById('panel-admin-analytics') || document.getElementById('panel-admin-codes');
@@ -7384,6 +7444,90 @@
     }, true);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showEntryLock);
     else showEntryLock();
+  })();
+  </script>
+
+
+  <script id="admin-verify-live-refresh-js">
+  (function(){
+    // Lightweight inline toast (avoids blocked alert/confirm on WebView/APK)
+    window.__adminShowBanToast = function(msg, isErr) {
+      try {
+        let el = document.getElementById('admin-ban-live-toast');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'admin-ban-live-toast';
+          el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[10120] max-w-[92vw] px-4 py-2.5 rounded-2xl shadow-xl text-xs font-black text-white transition-all duration-200 pointer-events-none';
+          document.body.appendChild(el);
+        }
+        el.textContent = String(msg || '');
+        el.style.background = isErr ? '#be123c' : '#059669';
+        el.style.opacity = '1';
+        el.style.transform = 'translate(-50%, 0)';
+        clearTimeout(el._t);
+        el._t = setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translate(-50%, 10px)';
+        }, 2800);
+      } catch {}
+    };
+
+    let _syncTimer = null;
+    function scheduleAllAccountViewsRefresh(delay) {
+      clearTimeout(_syncTimer);
+      _syncTimer = setTimeout(() => {
+        try {
+          const accPanel = document.getElementById('panel-admin-accounts');
+          const isOpen = accPanel && !accPanel.classList.contains('hidden');
+          if (window._loadRegisteredAccountsInner && isOpen) window._loadRegisteredAccountsInner();
+          if (window.refreshAccountControls && isOpen) window.refreshAccountControls();
+          if (window.renderVerifyAndDupPanel && isOpen) window.renderVerifyAndDupPanel();
+        } catch {}
+      }, typeof delay === 'number' ? delay : 300);
+    }
+    window.__scheduleAdminAccountsLiveSync = scheduleAllAccountViewsRefresh;
+
+    // Immediate refresh after action buttons
+    document.addEventListener('click', (e) => {
+      const t = e.target; if (!t || !t.closest) return;
+      if (t.closest('[data-sec-unban], [data-ban-account], [data-unban-account], [data-restore-account], [data-exec-del-account], [data-unban-dev], [data-restore-dev]')) {
+        scheduleAllAccountViewsRefresh(500);
+      }
+      // Always refresh verification & ban controls when opening Accounts tab
+      if (t.closest('#tab-admin-accounts, #btn-refresh-accounts, [data-admin-home-nav="panel-admin-accounts"]')) {
+        scheduleAllAccountViewsRefresh(220);
+      }
+    });
+
+    // Real-time Firestore sync for student_profiles and deleted_accounts
+    let _rtStarted = false;
+    function startRealtimeAccountSync() {
+      if (_rtStarted) return;
+      if (typeof firestoreDb === 'undefined' || !firestoreDb) return;
+      _rtStarted = true;
+      let firstProf = true;
+      let firstDel = true;
+      try {
+        firestoreDb.collection('student_profiles').onSnapshot(() => {
+          if (firstProf) { firstProf = false; return; }
+          scheduleAllAccountViewsRefresh(260);
+        }, () => {});
+      } catch {}
+      try {
+        firestoreDb.collection('deleted_accounts').onSnapshot(() => {
+          if (firstDel) { firstDel = false; return; }
+          scheduleAllAccountViewsRefresh(260);
+        }, () => {});
+      } catch {}
+    }
+
+    const _waitInt = setInterval(() => {
+      if (typeof firestoreDb !== 'undefined' && firestoreDb) {
+        startRealtimeAccountSync();
+        clearInterval(_waitInt);
+      }
+    }, 600);
+    setTimeout(() => clearInterval(_waitInt), 30000);
   })();
   </script>
 
